@@ -6,10 +6,17 @@ import numpy as np
 import pandas as pd
 
 from kpler_vs_soh.config import Settings
-from kpler_vs_soh.util import infer_cargo, map_afra_class, normalize_imo, parse_dmy, to_number
+from kpler_vs_soh.util import (
+    attach_hull_class,
+    infer_cargo,
+    normalize_imo,
+    parse_dmy,
+    summarize_class_resolution,
+    to_number,
+)
 
 
-def load_crossings(settings: Settings) -> pd.DataFrame:
+def load_crossings(settings: Settings, *, print_class_audit: bool = False) -> pd.DataFrame:
     raw = pd.read_excel(settings.crossing_path, sheet_name="SoH Crossing")
     afra = pd.read_excel(settings.afra_path)
     ofac_iran = pd.read_csv(settings.ofac_iran_path)
@@ -21,7 +28,11 @@ def load_crossings(settings: Settings) -> pd.DataFrame:
     df["Quantity"] = to_number(df["Quantity"]).fillna(0.0)
     df["Deadweight"] = to_number(df["Deadweight"])
     df["dwt_kdwt"] = df["Deadweight"] / 1000.0
-    df["afra_class"] = df["dwt_kdwt"].map(lambda x: map_afra_class(x, afra))
+    # Primary hull class = Kpler Vessel Classification; AFRA DWT band is fallback + audit.
+    df = attach_hull_class(df, afra)
+
+    if print_class_audit:
+        print_class_resolution_summary(df)
 
     cargo = df.apply(infer_cargo, axis=1, result_type="expand")
     cargo.columns = ["cargo_group", "cargo_source"]
@@ -40,6 +51,21 @@ def load_crossings(settings: Settings) -> pd.DataFrame:
     df["fleet"] = np.where(df["is_dark_fleet"], "dark fleet", "clean fleet")
     df["crossing_ts"] = df["Crossing Date"]
     return df.dropna(subset=["IMO", "crossing_ts"]).sort_values(["IMO", "crossing_ts"])
+
+
+def print_class_resolution_summary(df: pd.DataFrame) -> None:
+    """Stdout audit of Kpler-vs-AFRA class resolution (for notebooks / CLI)."""
+    pairs = summarize_class_resolution(df)
+    source_counts = pairs.attrs.get("source_counts")
+    n_kpler = pairs.attrs.get("n_kpler", 0)
+    n_disagree = pairs.attrs.get("n_disagree", 0)
+    print("Hull class resolution (Kpler first, AFRA DWT fallback)")
+    if source_counts is not None:
+        print(source_counts.to_string())
+    print(f"Kpler rows with DWT-AFRA disagreement: {n_disagree:,} / {n_kpler:,}")
+    if not pairs.empty:
+        print("Top Kpler vs AFRA-DWT pairs:")
+        print(pairs.head(15).to_string(index=False))
 
 
 def ofac_imo_sets(settings: Settings) -> tuple[set[int], set[int]]:

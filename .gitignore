@@ -7,3 +7,10 @@ __pycache__/
 inventory_soh_residual/cache/
 kpler_vs_soh/cache/
 kpler_vs_soh/data/
+crossing_snapshots/
+output/
+_scratch/
+pgsa_kpler_cache/
+*.parquet
+port_loading_gaps/reports/
+port_loading_gaps/.cache/

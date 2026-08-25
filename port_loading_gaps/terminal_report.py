@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import base64
 import io
+import json
 import html
+import sys
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -34,6 +36,7 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_REGISTRY = HERE / "terminals.yaml"
 DEFAULT_ENV = HERE.parent / ".env"
 DEFAULT_CACHE = HERE / ".cache" / "sentinel"
+_RESIDUAL_DIR = HERE.parent / "inventory_soh_residual"
 
 EVALSCRIPT_RGB = """
 //VERSION=3
@@ -101,6 +104,8 @@ class SatellitePanel:
     ndwi: np.ndarray | None = None
     debug_fig: Any = None
     note: str = ""
+    unchanged: bool = False
+    from_cache: bool = False
 
     @property
     def title(self) -> str:
@@ -148,6 +153,89 @@ def _satellite_skipped(note: str = "Satellite fetch skipped.") -> SatelliteScene
     return SatelliteScene(note=note)
 
 
+def _last_used_path(cache_dir: Path) -> Path:
+    return Path(cache_dir) / "last_used.json"
+
+
+def _load_last_used(cache_dir: Path) -> dict[str, Any]:
+    path = _last_used_path(cache_dir)
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _save_last_used_scene(cache_dir: Path, aoi_key: str, scene_date: date) -> None:
+    # Persist what the last report showed so the next run can skip Process API
+    # and caption the scene as unchanged.
+    data = _load_last_used(cache_dir)
+    data[aoi_key] = {
+        "scene_date": scene_date.isoformat(),
+        "used_at": datetime.now(timezone.utc).isoformat(),
+    }
+    path = _last_used_path(cache_dir)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def _residual_module():
+    if str(_RESIDUAL_DIR) not in sys.path:
+        sys.path.insert(0, str(_RESIDUAL_DIR))
+    import importlib
+
+    import residual as residual_mod  # noqa: PLC0415
+
+    # Notebook kernels cache imports; reload so plot tweaks apply without restart.
+    return importlib.reload(residual_mod)
+
+
+def _inventory_figure_for_location(
+    location: LocationSpec,
+    *,
+    asof: date,
+    email: str,
+    password: str,
+    product: str,
+    lookback_days: int,
+    residual_cfg: dict[str, Any] | None,
+    kayrros_session: Any | None,
+) -> tuple[Any | None, str]:
+    """Kayrros vs Kpler triple-plot when residual config has tank ids for this Kpler name."""
+    if residual_cfg is None:
+        return None, ""
+    try:
+        R = _residual_module()
+    except Exception as exc:  # noqa: BLE001
+        return None, f"Inventory chart skipped (residual import): {exc}"
+    spec = R.residual_terminal_by_kpler(location.name, location.kind, cfg=residual_cfg)
+    if spec is None:
+        return None, ""
+    if kayrros_session is None:
+        return None, "Inventory chart skipped: Kayrros session unavailable."
+    start = asof - timedelta(days=lookback_days)
+    try:
+        _wide, compare = R.tank_draw_vs_kpler(
+            shape_ids=spec["kayrros_ids"],
+            kpler_name=location.name,
+            kpler_kind=location.kind,
+            start=start,
+            end=asof,
+            email=email,
+            password=password,
+            session=kayrros_session,
+            product=product,
+            refresh=False,
+        )
+        fig = R.plot_tank_draw_vs_kpler(compare, title=location.name)
+    except Exception as exc:  # noqa: BLE001
+        return None, f"Inventory chart skipped: {exc}"
+    if fig is None:
+        return None, "Inventory chart skipped: not enough Kayrros observation days."
+    return fig, ""
+
+
 @dataclass
 class TerminalSection:
     terminal_id: str
@@ -161,6 +249,8 @@ class TerminalSection:
     export_ma_latest: float | None = None
     events: list[tuple[date, str]] = field(default_factory=list)
     unallocated_installation: bool = False
+    inventory_fig: Any | None = None
+    inventory_note: str = ""
 
 
 def load_registry(path: Path | None = None) -> dict[str, Any]:
@@ -806,14 +896,26 @@ def _fetch_one_satellite_panel(
 
     hit = hits[0]
     scene_date = _parse_date(hit["date"])
+    scene_key = (
+        hit["date"] if isinstance(hit["date"], str) else scene_date.isoformat()
+    )
+    cache_dir = DEFAULT_CACHE
+    rgb_path = cache_dir / "s2" / aoi_key / f"{scene_key}_report_rgb.npy"
+    from_cache = rgb_path.exists()
+    prev = _load_last_used(cache_dir).get(aoi_key) or {}
+    unchanged = from_cache and prev.get("scene_date") in {
+        scene_key,
+        scene_date.isoformat(),
+    }
     try:
         rgb, ndwi = fetch_rgb_ndwi_scene(
             geojson,
-            hit["date"],
+            scene_key,
             env=env,
             aoi_key=aoi_key,
             resolution_m=resolution_m,
             want_ndwi=show_debug,
+            cache_dir=cache_dir,
         )
     except Exception as exc:  # noqa: BLE001
         return SatellitePanel(
@@ -837,10 +939,13 @@ def _fetch_one_satellite_panel(
                 rgb,
                 ndwi,
                 slots_px,
-                title=f"{label} {hit['date']}",
+                title=f"{label} {scene_key}",
             )
         except Exception as exc:  # noqa: BLE001
             note = f"Debug NDWI panel failed: {exc}"
+
+    if rgb is not None:
+        _save_last_used_scene(cache_dir, aoi_key, scene_date)
 
     return SatellitePanel(
         aoi_key=aoi_key,
@@ -852,6 +957,8 @@ def _fetch_one_satellite_panel(
         ndwi=ndwi,
         debug_fig=debug_fig,
         note=note,
+        unchanged=unchanged,
+        from_cache=from_cache,
     )
 
 
@@ -889,6 +996,8 @@ def build_terminal_section(
     env: dict[str, str] | None = None,
     registry: dict[str, Any] | None = None,
     fetch_satellite: bool = True,
+    residual_cfg: dict[str, Any] | None = None,
+    kayrros_session: Any | None = None,
 ) -> TerminalSection:
     registry = registry or load_registry()
     env = env if env is not None else parse_env(DEFAULT_ENV)
@@ -976,6 +1085,20 @@ def build_terminal_section(
     else:
         satellite = _satellite_skipped()
 
+    inventory_lookback = int(
+        registry.get("inventory_lookback_days", registry.get("sat_lookback_days", 45))
+    )
+    inventory_fig, inventory_note = _inventory_figure_for_location(
+        location,
+        asof=asof,
+        email=email,
+        password=password,
+        product=product,
+        lookback_days=inventory_lookback,
+        residual_cfg=residual_cfg,
+        kayrros_session=kayrros_session,
+    )
+
     idle_7d = None
     if include_gap_chart and not analysis["daily_idle_hours"].empty:
         idle_7d = float(analysis["daily_idle_hours"].tail(7).sum())
@@ -1003,6 +1126,8 @@ def build_terminal_section(
         export_ma_latest=export_latest,
         events=events,
         unallocated_installation=require_blank,
+        inventory_fig=inventory_fig,
+        inventory_note=inventory_note,
     )
 
 
@@ -1019,6 +1144,19 @@ def build_report(
     asof = asof or date.today()
     registry = load_registry(registry_path)
     env = env if env is not None else parse_env(DEFAULT_ENV)
+    residual_cfg = None
+    kayrros_session = None
+    residual_mod = None
+    try:
+        residual_mod = _residual_module()
+        residual_cfg = residual_mod.load_config()
+    except Exception:
+        residual_cfg = None
+    if residual_mod is not None:
+        try:
+            kayrros_session = residual_mod.kayrros_session()
+        except Exception:
+            kayrros_session = None
     return [
         build_terminal_section(
             tid,
@@ -1028,6 +1166,8 @@ def build_report(
             env=env,
             registry=registry,
             fetch_satellite=fetch_satellite,
+            residual_cfg=residual_cfg,
+            kayrros_session=kayrros_session,
         )
         for tid in terminal_ids
     ]
@@ -1088,6 +1228,19 @@ def render_html(
                 f'<img class="chart" alt="chart" '
                 f'src="data:image/png;base64,{_fig_to_base64(sec.chart_fig)}"/>'
             )
+        if sec.inventory_fig is not None:
+            parts.append("<h3>Inventory draw vs Kpler loadings</h3>")
+            parts.append(
+                '<p class="note">Kayrros tank COI vs realized Kpler export flows. '
+                "Observation windows are Kayrros update days "
+                "(union across tank farms at this zone).</p>"
+            )
+            parts.append(
+                f'<img class="chart" alt="inventory" '
+                f'src="data:image/png;base64,{_fig_to_base64(sec.inventory_fig)}"/>'
+            )
+        elif sec.inventory_note:
+            parts.append(f'<p class="note">{html.escape(sec.inventory_note)}</p>')
         sat = sec.satellite
         rgb_panels = [p for p in sat.panels if p.rgb is not None and p.scene_date is not None]
         if rgb_panels:
@@ -1108,11 +1261,17 @@ def render_html(
                     if p.cloud_cover is not None
                     else ""
                 )
+                if p.unchanged:
+                    cache_bit = " · unchanged since last report (not re-fetched)"
+                elif p.from_cache:
+                    cache_bit = " · cached (not re-fetched)"
+                else:
+                    cache_bit = ""
                 parts.append('<div class="sat-col">')
                 parts.append(f"<h4>{html.escape(p.title)}</h4>")
                 parts.append(
                     f'<p class="meta">{html.escape(p.aoi_key)} — '
-                    f"{p.scene_date:%Y-%m-%d} · age {p.age_days}d{cloud}</p>"
+                    f"{p.scene_date:%Y-%m-%d} · age {p.age_days}d{cloud}{cache_bit}</p>"
                 )
                 parts.append(
                     f'<img class="sat" alt="{html.escape(p.title)}" '

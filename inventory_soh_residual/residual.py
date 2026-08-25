@@ -8,7 +8,7 @@ import sys
 import warnings
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 import numpy as np
 import pandas as pd
@@ -57,8 +57,24 @@ class SatelliteFetchBlocked(RuntimeError):
 
 
 def load_config(path: Path | None = None) -> dict[str, Any]:
+    """Study settings from config.yaml; terminal rows from the report registry.
+
+    Residual keeps countries / bypass / Kayrros units here. Identity, Kpler,
+    tank ids, and imagery live in port_loading_gaps/terminals.yaml so adding
+    a zone is one edit. Rows without ``role`` or ``kayrros_ids`` (CPC, Jask)
+    stay out of the SoH study.
+    """
     path = path or (HERE / "config.yaml")
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
+    rel = cfg.get("terminals_registry", "../port_loading_gaps/terminals.yaml")
+    registry_path = (path.parent / rel).resolve()
+    registry = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    study: dict[str, Any] = {}
+    for tid, spec in (registry.get("terminals") or {}).items():
+        if spec.get("role") or spec.get("kayrros_ids"):
+            study[tid] = spec
+    cfg["terminals"] = study
+    return cfg
 
 
 def _guard_no_satellite(cfg: dict[str, Any]) -> None:
@@ -282,9 +298,47 @@ def pull_tbt_bundle(
     return out
 
 
+def residual_terminal_by_kpler(
+    kpler_name: str,
+    kpler_kind: str | None = None,
+    cfg: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
+    """Match a residual terminal that has Kayrros tank ids, by Kpler name.
+
+    Kind is a preference, not a hard filter: zone vs installation labels
+    differ across registries, but ``kpler.name`` is the join key.
+    """
+    cfg = cfg or load_config()
+    matches: list[dict[str, Any]] = []
+    for tid, spec in (cfg.get("terminals") or {}).items():
+        k = spec.get("kpler") or {}
+        if str(k.get("name") or "") != kpler_name:
+            continue
+        ids = [s for s in (spec.get("kayrros_ids") or []) if s]
+        if not ids:
+            continue
+        matches.append(
+            {
+                "terminal_id": tid,
+                "display_name": spec.get("display_name", kpler_name),
+                "kayrros_ids": ids,
+                "kpler_kind": str(k.get("kind") or "zone"),
+                "role": spec.get("role", ""),
+            }
+        )
+    if not matches:
+        return None
+    if kpler_kind:
+        kind_hits = [m for m in matches if m["kpler_kind"] == kpler_kind]
+        if kind_hits:
+            return kind_hits[0]
+    return matches[0]
+
+
 def tank_draw_vs_kpler(
     *,
-    shape_id: str,
+    shape_id: str | None = None,
+    shape_ids: Sequence[str] | None = None,
     kpler_name: str,
     kpler_kind: str = "zone",
     start: date,
@@ -298,6 +352,10 @@ def tank_draw_vs_kpler(
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Excel-style compare: Kayrros tank draws vs Kpler loadings (kb).
 
+    Pass ``shape_id`` for one farm, or ``shape_ids`` to concat several
+    (Ras Tanura + Juaymah, Al Basrah south tanks). Observation windows
+    are the union of Kayrros update days; draws are not double-counted.
+
     Returns
     -------
     wide : date x tank_id + total_build + total_draw (kb)
@@ -306,13 +364,22 @@ def tank_draw_vs_kpler(
     ``gap_kb = |tank_draw_kb| - kpler_loadings_kb``. Positive gap ⇒ Kayrros saw
     more offtake than Kpler booked (possible missed loading).
     """
+    ids = [s for s in (list(shape_ids) if shape_ids else [shape_id]) if s]
+    if not ids:
+        raise ValueError("Pass shape_id or shape_ids.")
+
     session = session or kayrros_session()
     fetch_start = start - timedelta(days=3)
-    tbt = fetch_tbt_series(
-        session, shape_id, start=fetch_start, end=end, daily=daily, refresh=refresh
-    )
-    if tbt.empty:
-        raise ValueError(f"No tank-level COI for Kayrros shape {shape_id!r}")
+    frames = [
+        fetch_tbt_series(
+            session, sid, start=fetch_start, end=end, daily=daily, refresh=refresh
+        )
+        for sid in ids
+    ]
+    frames = [f for f in frames if f is not None and not f.empty]
+    if not frames:
+        raise ValueError(f"No tank-level COI for Kayrros shape(s) {ids!r}")
+    tbt = pd.concat(frames, ignore_index=True)
 
     wide = tank_change_wide(tbt, start=start, end=end, display_unit="kb")
 
@@ -320,7 +387,7 @@ def tank_draw_vs_kpler(
     obs_dates = list(wide.index[(wide["total_build"] + wide["total_draw"].abs()) > 0.5])
     if len(obs_dates) < 2:
         raise ValueError(
-            f"Not enough tank-change days for {shape_id!r} between {start} and {end}. "
+            f"Not enough tank-change days for {ids!r} between {start} and {end}. "
             "Try refresh=True or a wider window."
         )
 
@@ -364,6 +431,111 @@ def tank_draw_vs_kpler(
     if not compare.empty:
         compare = compare.set_index("date")
     return wide, compare
+
+
+def plot_tank_draw_vs_kpler(compare: pd.DataFrame, *, title: str):
+    """Same three-panel figure as inventory_soh_residual.ipynb §5."""
+    import matplotlib.pyplot as plt
+
+    if compare is None or compare.empty:
+        return None
+
+    x = compare.index
+    abs_draw = compare["tank_draw_kb"].abs()
+    # kb -> kbd using length of each observation window (union of overpass days).
+    window_days = (compare.index.to_series() - compare["from_date"]).dt.days.clip(lower=1)
+    build_kbd = compare["tank_build_kb"] / window_days
+    draw_kbd = abs_draw / window_days
+    kpler_kbd = compare["kpler_loadings_kb"] / window_days
+
+    fig, axes = plt.subplots(3, 1, figsize=(11, 10.5), sharex=False)
+
+    axes[0].bar(x, abs_draw, width=2.0, color="#c62828", alpha=0.55, label="|tank_draw|")
+    axes[0].bar(
+        x,
+        compare["kpler_loadings_kb"],
+        width=1.0,
+        color="#1f4e79",
+        alpha=0.8,
+        label="Kpler loadings",
+    )
+    axes[0].plot(x, compare["gap_kb"], color="0.2", marker="o", ms=3, lw=1.0, label="gap (|draw| - Kpler)")
+    axes[0].axhline(0, color="0.7", lw=0.8)
+    axes[0].set_ylabel("kb / observation window")
+    axes[0].set_title(f"{title} — inventory draw vs Kpler loadings")
+    axes[0].legend(loc="upper left")
+
+    # Bars are window totals at the observation end-date. Put latest non-zero
+    # windows at title height OUTSIDE the axes so they never cover the bars.
+    def _fmt_window(row) -> str:
+        start = pd.Timestamp(row["from_date"]).strftime("%d %b")
+        end = pd.Timestamp(row.name).strftime("%d %b")
+        return f"{start} → {end}"
+
+    note_bits = []
+    draw_hits = compare.loc[abs_draw > 0]
+    if not draw_hits.empty:
+        latest_draw = draw_hits.iloc[-1]
+        note_bits.append(
+            f"Latest draw: {_fmt_window(latest_draw)} "
+            f"({abs(latest_draw['tank_draw_kb']):,.0f} kb)"
+        )
+    kpler_hits = compare.loc[compare["kpler_loadings_kb"] > 0]
+    if not kpler_hits.empty:
+        latest_kpler = kpler_hits.iloc[-1]
+        note_bits.append(
+            f"Latest Kpler: {_fmt_window(latest_kpler)} "
+            f"({latest_kpler['kpler_loadings_kb']:,.0f} kb)"
+        )
+    if note_bits:
+        # y > 1.0 is above the plot frame (same band as the title); clip_on=False
+        # keeps it visible after tight_layout.
+        axes[0].text(
+            1.0,
+            1.12,
+            "\n".join(note_bits),
+            transform=axes[0].transAxes,
+            ha="right",
+            va="bottom",
+            fontsize=8,
+            color="0.25",
+            clip_on=False,
+            linespacing=1.35,
+        )
+
+    axes[1].plot(x, abs_draw.cumsum(), color="#c62828", lw=1.5, label="cumulative |tank_draw|")
+    axes[1].plot(
+        x,
+        compare["kpler_loadings_kb"].cumsum(),
+        color="#1f4e79",
+        lw=1.5,
+        label="cumulative Kpler loadings",
+    )
+    axes[1].plot(
+        x,
+        compare["gap_kb"].cumsum(),
+        color="0.25",
+        lw=1.2,
+        ls="--",
+        marker="o",
+        ms=3,
+        label="cumulative gap",
+    )
+    axes[1].axhline(0, color="0.7", lw=0.8)
+    axes[1].set_ylabel("kb cumulative")
+    axes[1].set_title(f"{title} — cumulative draw vs Kpler (lag check)")
+    axes[1].legend(loc="upper left")
+
+    axes[2].plot(x, build_kbd, color="#2e7d32", lw=1.5, marker="o", ms=3, label="build rate")
+    axes[2].plot(x, draw_kbd, color="#c62828", lw=1.5, marker="o", ms=3, label="draw rate")
+    axes[2].plot(x, kpler_kbd, color="#1f4e79", lw=1.5, marker="o", ms=3, label="Kpler loading rate")
+    axes[2].axhline(0, color="0.7", lw=0.8)
+    axes[2].set_ylabel("kbd")
+    axes[2].set_title(f"{title} — build / draw / loading rates (kb per day in window)")
+    axes[2].legend(loc="upper left")
+    # Extra top margin so the out-of-axes "latest draw/Kpler" note is not clipped.
+    fig.tight_layout(rect=[0, 0, 1, 0.97])
+    return fig
 
 
 def fetch_floating_series(
@@ -453,18 +625,25 @@ def fetch_kpler_flow_mbbl(
     return last_empty
 
 
+def _imagery_aoi_keys(spec: dict[str, Any]) -> list[str]:
+    imagery = spec.get("imagery") or {}
+    if imagery.get("aoi_key"):
+        return [str(imagery["aoi_key"])]
+    return [str(p["aoi_key"]) for p in (imagery.get("panels") or []) if p.get("aoi_key")]
+
+
 def mapping_table(cfg: dict[str, Any]) -> pd.DataFrame:
     rows = []
     for tid, spec in cfg["terminals"].items():
         rows.append(
             {
                 "terminal_id": tid,
-                "display_name": spec["display_name"],
-                "role": spec["role"],
-                "kpler": spec["kpler"]["name"],
+                "display_name": spec.get("display_name", tid),
+                "role": spec.get("role", ""),
+                "kpler": (spec.get("kpler") or {}).get("name", ""),
                 "kayrros_n": len(spec.get("kayrros_ids") or []),
                 "kayrros_ids": ", ".join(spec.get("kayrros_ids") or []),
-                "sat_aois": ", ".join(spec.get("sat_aois") or []),
+                "sat_aois": ", ".join(spec.get("sat_aois") or _imagery_aoi_keys(spec)),
                 "note": spec.get("note", ""),
             }
         )
@@ -473,6 +652,14 @@ def mapping_table(cfg: dict[str, Any]) -> pd.DataFrame:
 
 def load_soh_crude_daily(cfg: dict[str, Any], *, start: date, end: date) -> pd.DataFrame:
     """Laden crude (+ VLCC-inferred) SoH exits, barrels/day."""
+    # Prefer shared Kpler-first class resolution (AFRA DWT as fallback).
+    import sys
+
+    if str(BASE) not in sys.path:
+        sys.path.insert(0, str(BASE))
+    from kpler_vs_soh.config import CRUDE_LIKE_CLASSES, CRUDE_TAGS
+    from kpler_vs_soh.util import attach_hull_class, to_number
+
     crossing_path = BASE / cfg["paths"]["crossing"]
     afra_path = BASE / cfg["paths"]["afra"]
     raw = pd.read_excel(crossing_path, sheet_name="SoH Crossing")
@@ -481,42 +668,22 @@ def load_soh_crude_daily(cfg: dict[str, Any], *, start: date, end: date) -> pd.D
     def parse_dmy(series: pd.Series) -> pd.Series:
         return pd.to_datetime(series, dayfirst=True, errors="coerce")
 
-    def to_number(series: pd.Series) -> pd.Series:
-        return pd.to_numeric(
-            series.astype(str).str.replace(",", "", regex=False).str.strip(),
-            errors="coerce",
-        )
-
-    def map_afra_class(dwt_kdwt: float) -> str | None:
-        if pd.isna(dwt_kdwt):
-            return None
-        table = afra.sort_values("capacity_lower_bound")
-        for _, row in table.iterrows():
-            if row["capacity_lower_bound"] <= dwt_kdwt <= row["capacity_upper_bound"]:
-                return row["vessel_class"]
-        if dwt_kdwt < table["capacity_lower_bound"].min():
-            return "Below GP"
-        return "Above ULCC"
-
     df = raw.copy()
     df["Crossing Date"] = parse_dmy(df["Crossing Date"])
     df["Quantity"] = to_number(df["Quantity"]).fillna(0.0)
     df["Deadweight"] = to_number(df["Deadweight"])
     df["dwt_kdwt"] = df["Deadweight"] / 1000.0
-    df["afra_class"] = df["dwt_kdwt"].map(map_afra_class)
-
-    crude_tags = {"Crude/Co"}
-    crude_like = {"VLCC", "ULCC", "Above ULCC"}
+    df = attach_hull_class(df, afra)
 
     def cargo_group(row: pd.Series) -> str:
         if row["Loading State"] == "Ballast":
             return "ballast"
         tag = row["Cargo Type"]
         if pd.notna(tag):
-            if tag in crude_tags:
+            if tag in CRUDE_TAGS:
                 return "crude"
             return "other"
-        if row["afra_class"] in crude_like:
+        if row["afra_class"] in CRUDE_LIKE_CLASSES:
             return "likely_crude"
         return "unknown"
 
@@ -550,7 +717,9 @@ def load_cached_sat(cfg: dict[str, Any]) -> pd.DataFrame:
     det = det.loc[ok].copy()
     aoi_to_term = {}
     for tid, spec in cfg["terminals"].items():
-        for aoi in spec.get("sat_aois") or []:
+        # sat_aois = detection-CSV keys when they differ from report imagery aoi_key.
+        aois = spec.get("sat_aois") or _imagery_aoi_keys(spec)
+        for aoi in aois:
             aoi_to_term[aoi] = tid
     det["terminal_id"] = det["aoi"].map(aoi_to_term)
     return det.dropna(subset=["date", "terminal_id"])
@@ -785,8 +954,8 @@ def build_terminal_panel(
         df["residual_ma"] = df["residual"].rolling(ma_days, min_periods=1).mean()
         df["kpler_ma"] = df["kpler_mbbl"].rolling(ma_days, min_periods=1).mean()
         df["implied_ma"] = df["implied_offtake"].rolling(ma_days, min_periods=1).mean()
-        df.attrs["role"] = spec["role"]
-        df.attrs["display_name"] = spec["display_name"]
+        df.attrs["role"] = spec.get("role", "")
+        df.attrs["display_name"] = spec.get("display_name", tid)
         out[tid] = df
     return out
 

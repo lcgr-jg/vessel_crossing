@@ -1,17 +1,19 @@
-# Terminal report registry.
+# Terminal registry (report HTML + residual notebook).
 #
 # How to add another terminal (e.g. zirku, das, um_lulu):
 # 1. Add a top-level key under `terminals:` (snake_case id).
 # 2. Set kpler.name / kpler.kind to the zone or installation used in Kpler UI.
 # 3. Set imagery.aoi_key + geojson for one crop, OR imagery.panels: [...] for
-#    multi-SPM facilities (Das / Zirku) — side-by-side raw + NDWI in the HTML.
-# 4. Optional: imagery.show_debug (+ berth_slots_px per panel) for NDWI appendix.
-# 5. Optional zone "installation TBD" section (see yanbu_unallocated):
-#      kpler: { name: <Zone>, kind: zone }
-#      slate: { require_blank_installation: true }
-#      report: { include_gap_chart: false, include_flows: false, include_satellite: false }
-# 6. Optionally add terminal-specific events; shared events apply to all.
-# 7. Re-run terminal_report.ipynb with TERMINALS including the new id.
+#    multi-crop zones (Yanbu, Ras Tanura) — side-by-side raw + NDWI in the HTML.
+# 4. Optional kayrros_ids + role — residual notebook and the inventory chart
+#    join on kpler.name; role includes the row in the SoH residual study
+#    (tank_fed / offshore_weak / no_kayrros / bypass). Omit both for
+#    report-only places (CPC, Jask).
+# 5. Optional: imagery.show_debug (+ berth_slots_px per panel) for NDWI appendix.
+# 6. Optional zone "installation TBD" section (see yanbu_unallocated).
+# 7. Add the id to `email_terminals` in this file (scheduled pack) and to
+#    TERMINALS in terminal_report.ipynb (interactive draft).
+# 8. Re-run the notebook or `python email_report.py --save-only`.
 #
 # Imagery detection counts are intentionally NOT used in the client-facing blurb.
 
@@ -24,29 +26,69 @@ slate_forward: 3
 sat_lookback_days: 45
 sat_max_cloud: 30
 
+# Pack sent by email_report.py (notebook TERMINALS can differ for drafts).
+email_terminals:
+  - yanbu
+  - ras_tanura
+  - khafji  
+  - das
+  - zirku
+  - umm_lulu
+  - al_basrah
+  - mesaieed
+  - halul
+  - shaheen
+  - mina_al_ahmadi
+  - kharg
+  - cpc
+
 # Shared vertical markers on gap charts (edit freely).
 events:
   - date: 2026-02-28
     label: Iran war started
 
 terminals:
-  # Consolidated zone view (Yanbu Crude + Muajjiz + installation TBD).
-  # Satellite stays on the installation sections only.
+  # Zone-level Kpler (gap chart + flows + slate) with both installation crops
+  # as satellite panels — same pattern as ras_tanura (berth + Juaymah).
   yanbu:
     display_name: Yanbu (zone)
+    role: bypass
     kpler:
       name: Yanbu
       kind: zone
+    kayrros_ids:
+      - yanbuTerminal_saudiAramco
+      - muajjizTerminal_saudiAramco
     slate:
       back: 2
       forward: 8
-    report:
-      include_gap_chart: true
-      include_flows: true
-      include_satellite: false
-    related_installations: [Yanbu Crude, Muajjiz]
+    imagery:
+      resolution_m: 10
+      panels:
+        - aoi_key: yanbu_north_crude_terminal
+          label: Yanbu Crude
+          geojson:
+            type: Polygon
+            coordinates:
+              - - [38.221478, 23.945802]
+                - [38.239846, 23.936839]
+                - [38.237851, 23.933348]
+                - [38.219182, 23.942566]
+                - [38.221478, 23.945802]
+        - aoi_key: muajjiz
+          label: Muajjiz
+          geojson:
+            type: Polygon
+            coordinates:
+              - - [38.395264, 23.810083]
+                - [38.398311, 23.812399]
+                - [38.410499, 23.801935]
+                - [38.407516, 23.799462]
+                - [38.395264, 23.810083]
     events: []
 
+  # Standalone installation blocks kept for other notebooks / optional
+  # one-off sections; the HTML report uses the Yanbu zone panels above.
   yanbu_crude:
     display_name: Yanbu Crude
     kpler:
@@ -130,9 +172,12 @@ terminals:
   
   umm_lulu:
     display_name: Umm Lulu
+    role: no_kayrros
     kpler:
       name: Umm Lulu
       kind: installation
+    kayrros_ids: []
+    sat_aois: [um_lulu_spm]
     imagery:
       aoi_key: umm_lulu
       show_debug: true
@@ -149,9 +194,14 @@ terminals:
 
   das:
     display_name: Das Island
+    role: offshore_weak
     kpler:
       name: Das Island
       kind: zone
+    kayrros_ids:
+      - dasIslandTerminal_adnoc
+    # Detection CSV keys (copernicus notebook); report crop is das_island.
+    sat_aois: [das_spm_1, das_spm_2]
     imagery:
       aoi_key: das_island
       show_debug: true
@@ -168,9 +218,13 @@ terminals:
 
   zirku:
     display_name: Zirku
+    role: offshore_weak
     kpler:
       name: Zirku
       kind: zone
+    kayrros_ids:
+      - zirkuIslandTerminal_adnoc
+    sat_aois: [zirku_spm_1, zirku_spm_2]
     imagery:
       aoi_key: zirku_island
       show_debug: true
@@ -187,9 +241,12 @@ terminals:
 
   mesaieed:
     display_name: Mesaieed
+    role: tank_fed
     kpler:
       name: Mesaieed
       kind: zone
+    kayrros_ids:
+      - mesaieedTerminal_qatar
     imagery:
       show_debug: true
       resolution_m: 10
@@ -216,11 +273,14 @@ terminals:
                 - [51.551832,24.893998]
     events: []
 
-  halul_island:
+  halul:
     display_name: Halul Island
+    role: offshore_weak
     kpler:
       name: Halul Island
       kind: installation
+    kayrros_ids:
+      - halulIslandTerminal_qatar
     imagery:
       aoi_key: halul_island
       show_debug: true
@@ -239,9 +299,11 @@ terminals:
 
   shaheen:
     display_name: Shaheen
+    role: no_kayrros
     kpler:
       name: Al Shaheen
       kind: zone
+    kayrros_ids: []
     imagery:
       show_debug: true
       resolution_m: 10
@@ -268,11 +330,15 @@ terminals:
                 - [52.007217,26.578395]
     events: []
 
-  ras_tanura_zone:
+  ras_tanura:
     display_name: Ras Tanura Zone
+    role: tank_fed
     kpler:
       name: Ras Tanura
       kind: zone
+    kayrros_ids:
+      - rasTanuraTerminal_saudiAramco
+      - juaymahTerminal_saudiAramco
     imagery:
       show_debug: true
       resolution_m: 10
@@ -301,9 +367,13 @@ terminals:
 
   khafji:
     display_name: Khafji
+    role: offshore_weak
+    note: Kayrros site is the Ras al-Khafji refinery, not the SPM tanks.
     kpler:
       name: Khafji
       kind: zone
+    kayrros_ids:
+      - rasAl-khafjiRefinery_aramcooc
     imagery:
       aoi_key: khafji
       resolution_m: 10
@@ -319,9 +389,13 @@ terminals:
   
   mina_al_ahmadi:
     display_name: Mina Al-Ahmadi
+    role: tank_fed
     kpler:
       name: Mina Al-Ahmadi
       kind: zone
+    kayrros_ids:
+      - ahmadiNorthTankfarm_kuwait
+      - ahmadiSouthTankfarm_kuwait
     imagery:
       aoi_key: mina_al_ahmadi
       resolution_m: 10
@@ -337,9 +411,17 @@ terminals:
 
   al_basrah:
     display_name: Al Basrah
+    role: tank_fed
     kpler:
       name: Al Basrah
       kind: zone
+    kayrros_ids:
+      - faoTerminal_inoc
+      - tubaTerminal_inoc
+      - zubairTerminal_inoc
+      - zubair2Terminal_inoc
+      - ps1Terminal_inoc
+      - buzurganTerminal_inoc
     imagery:
       aoi_key: al_basrah
       resolution_m: 10
@@ -366,11 +448,14 @@ terminals:
                 - [48.819208,29.671796]
     events: []
 
-  kharg_island:
+  kharg:
     display_name: Kharg Island
+    role: tank_fed
     kpler:
       name: Kharg Island
       kind: zone
+    kayrros_ids:
+      - khargIslandTerminal_nioc
     imagery:
       aoi_key: kharg_island
       resolution_m: 10
@@ -397,6 +482,17 @@ terminals:
                 - [50.277987,29.218853]
     events: []
 
+  # Residual-only today (no Copernicus crop in the HTML pack).
+  jebel_dhanna:
+    display_name: Jebel Dhanna
+    role: tank_fed
+    kpler:
+      name: Jebel Dhanna
+      alt_names: [Jebel Dhana, Jebel Dhanna Terminal]
+      kind: zone
+    kayrros_ids:
+      - jebelDhannaTerminal_adnoc
+    events: []
 
   jask:
     display_name: Jask Oil Terminal

@@ -89,8 +89,35 @@ RED_SEA_ORIGIN_KEYWORDS = (
 
 PRODUCT_TAGS = {"CPP", "DPP", "Chemicals", "Methanol", "Chemicals, Methanol"}
 CRUDE_TAGS = {"Crude/Co"}
-CRUDE_LIKE_CLASSES = {"VLCC", "ULCC", "Above ULCC"}
-CRUDE_CAPABLE_CLASSES = {"LR1", "AFRA", "LR2", "VLCC", "ULCC", "Above ULCC"}
+# Hull-class sets accept Kpler Vessel Classification labels plus AFRA-band fallbacks.
+CRUDE_LIKE_CLASSES = {
+    "VLCC",  # Kpler (ULCCs are usually tagged VLCC there)
+    "ULCC",
+    "Above ULCC",  # AFRA DWT fallback only
+}
+CRUDE_CAPABLE_CLASSES = {
+    # Kpler
+    "VLCC",
+    "Aframax/LR2",
+    "Suezmax/LR3",
+    "Panamax/LR1",
+    # AFRA DWT fallback
+    "LR1",
+    "AFRA",
+    "LR2",
+    "ULCC",
+    "Above ULCC",
+}
+# Default focus list for large crude-capable pulse / inventory views.
+FOCUS_CLASSES = [
+    "VLCC",
+    "Aframax/LR2",
+    "Suezmax/LR3",
+    "ULCC",
+    "AFRA",
+    "LR2",
+    "Above ULCC",
+]
 
 LOADING_STATUSES = {"loading", "scheduled"}
 COMPLETED_STATUSES = {"in transit", "delivered"}
