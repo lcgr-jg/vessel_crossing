@@ -11,9 +11,10 @@
 #    report-only places (CPC, Jask).
 # 5. Optional: imagery.show_debug (+ berth_slots_px per panel) for NDWI appendix.
 # 6. Optional zone "installation TBD" section (see yanbu_unallocated).
-# 7. Add the id to `email_terminals` in this file (scheduled pack) and to
+# 7. Set country: (used to group facilities in the HTML report).
+# 8. Add the id to `email_terminals` in this file (scheduled pack) and to
 #    TERMINALS in terminal_report.ipynb (interactive draft).
-# 8. Re-run the notebook or `python email_report.py --save-only`.
+# 9. Re-run the notebook or `python email_report.py --save-only`.
 #
 # Imagery detection counts are intentionally NOT used in the client-facing blurb.
 
@@ -27,19 +28,27 @@ sat_lookback_days: 45
 sat_max_cloud: 30
 
 # Pack sent by email_report.py (notebook TERMINALS can differ for drafts).
+# Order within a country is preserved; country headings follow first appearance.
 email_terminals:
+  # Saudi Arabia
   - yanbu
   - ras_tanura
-  - khafji  
+  - khafji
+  # UAE
   - das
   - zirku
   - umm_lulu
-  - al_basrah
+  # Qatar
   - mesaieed
   - halul
   - shaheen
+  # Kuwait
   - mina_al_ahmadi
+  # Iraq
+  - al_basrah
+  # Iran
   - kharg
+  # Russia
   - cpc
 
 # Shared vertical markers on gap charts (edit freely).
@@ -52,6 +61,7 @@ terminals:
   # as satellite panels — same pattern as ras_tanura (berth + Juaymah).
   yanbu:
     display_name: Yanbu (zone)
+    country: Saudi Arabia
     role: bypass
     kpler:
       name: Yanbu
@@ -91,6 +101,7 @@ terminals:
   # one-off sections; the HTML report uses the Yanbu zone panels above.
   yanbu_crude:
     display_name: Yanbu Crude
+    country: Saudi Arabia
     kpler:
       name: Yanbu Crude
       kind: installation
@@ -109,6 +120,7 @@ terminals:
 
   muajjiz:
     display_name: Muajjiz
+    country: Saudi Arabia
     kpler:
       name: Muajjiz
       kind: installation
@@ -145,6 +157,7 @@ terminals:
 
   cpc:
     display_name: CPC
+    country: Russia
     kpler:
       name: CPC Terminal
       kind: installation
@@ -172,6 +185,7 @@ terminals:
   
   umm_lulu:
     display_name: Umm Lulu
+    country: UAE
     role: no_kayrros
     kpler:
       name: Umm Lulu
@@ -194,6 +208,7 @@ terminals:
 
   das:
     display_name: Das Island
+    country: UAE
     role: offshore_weak
     kpler:
       name: Das Island
@@ -218,6 +233,7 @@ terminals:
 
   zirku:
     display_name: Zirku
+    country: UAE
     role: offshore_weak
     kpler:
       name: Zirku
@@ -241,6 +257,7 @@ terminals:
 
   mesaieed:
     display_name: Mesaieed
+    country: Qatar
     role: tank_fed
     kpler:
       name: Mesaieed
@@ -275,6 +292,7 @@ terminals:
 
   halul:
     display_name: Halul Island
+    country: Qatar
     role: offshore_weak
     kpler:
       name: Halul Island
@@ -299,6 +317,7 @@ terminals:
 
   shaheen:
     display_name: Shaheen
+    country: Qatar
     role: no_kayrros
     kpler:
       name: Al Shaheen
@@ -332,6 +351,7 @@ terminals:
 
   ras_tanura:
     display_name: Ras Tanura Zone
+    country: Saudi Arabia
     role: tank_fed
     kpler:
       name: Ras Tanura
@@ -367,6 +387,7 @@ terminals:
 
   khafji:
     display_name: Khafji
+    country: Saudi Arabia
     role: offshore_weak
     note: Kayrros site is the Ras al-Khafji refinery, not the SPM tanks.
     kpler:
@@ -389,6 +410,7 @@ terminals:
   
   mina_al_ahmadi:
     display_name: Mina Al-Ahmadi
+    country: Kuwait
     role: tank_fed
     kpler:
       name: Mina Al-Ahmadi
@@ -411,6 +433,7 @@ terminals:
 
   al_basrah:
     display_name: Al Basrah
+    country: Iraq
     role: tank_fed
     kpler:
       name: Al Basrah
@@ -450,6 +473,7 @@ terminals:
 
   kharg:
     display_name: Kharg Island
+    country: Iran
     role: tank_fed
     kpler:
       name: Kharg Island
@@ -485,6 +509,7 @@ terminals:
   # Residual-only today (no Copernicus crop in the HTML pack).
   jebel_dhanna:
     display_name: Jebel Dhanna
+    country: UAE
     role: tank_fed
     kpler:
       name: Jebel Dhanna
@@ -496,6 +521,7 @@ terminals:
 
   jask:
     display_name: Jask Oil Terminal
+    country: Iran
     kpler:
       name: Jask Oil Terminal
       kind: zone

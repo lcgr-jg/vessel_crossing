@@ -251,6 +251,7 @@ class TerminalSection:
     unallocated_installation: bool = False
     inventory_fig: Any | None = None
     inventory_note: str = ""
+    country: str = ""
 
 
 def load_registry(path: Path | None = None) -> dict[str, Any]:
@@ -1009,6 +1010,7 @@ def build_terminal_section(
         )
     cfg = terminals[terminal_id]
     display = cfg.get("display_name", terminal_id)
+    country = str(cfg.get("country") or "").strip()
     location = _location_from_cfg(cfg)
     chart_start = _parse_date(registry.get("chart_start", date(2026, 2, 1)))
     product = registry.get("product", "crude")
@@ -1128,6 +1130,7 @@ def build_terminal_section(
         unallocated_installation=require_blank,
         inventory_fig=inventory_fig,
         inventory_note=inventory_note,
+        country=country,
     )
 
 
@@ -1173,6 +1176,21 @@ def build_report(
     ]
 
 
+def _group_sections_by_country(
+    sections: list[TerminalSection],
+) -> list[tuple[str, list[TerminalSection]]]:
+    """Preserve first-seen country order; sections without country go last as Other."""
+    groups: dict[str, list[TerminalSection]] = {}
+    order: list[str] = []
+    for sec in sections:
+        key = sec.country.strip() or "Other"
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(sec)
+    return [(country, groups[country]) for country in order]
+
+
 def render_html(
     sections: list[TerminalSection],
     *,
@@ -1187,7 +1205,11 @@ def render_html(
         f"<title>{html.escape(title)}</title>",
         "<style>",
         "body{font-family:Segoe UI,Helvetica,Arial,sans-serif;margin:24px;color:#222;}",
-        "h1{font-size:1.4rem;} h2{margin-top:2.2rem;border-bottom:1px solid #ccc;padding-bottom:4px;}",
+        "h1{font-size:1.4rem;}",
+        # Country band sits above facilities; facility title is the next level down.
+        "h2.country{margin-top:2.6rem;margin-bottom:0.4rem;font-size:1.25rem;"
+        "border-bottom:2px solid #333;padding-bottom:6px;}",
+        "h3.facility{margin-top:1.8rem;border-bottom:1px solid #ccc;padding-bottom:4px;}",
         "pre.blurb{background:#f6f8fa;padding:12px 14px;border-radius:6px;white-space:pre-wrap;}",
         "table.slate{border-collapse:collapse;width:100%;font-size:0.92rem;margin:8px 0 16px;}",
         "table.slate th,table.slate td{border:1px solid #ddd;padding:6px 8px;text-align:left;}",
@@ -1205,110 +1227,114 @@ def render_html(
         "Satellite auto-counts are not used.</p>",
     ]
 
-    for sec in sections:
-        parts.append(f"<h2>{html.escape(sec.display_name)}</h2>")
-        kpi = []
-        if sec.idle_hours_7d is not None:
-            kpi.append(f"idle hours (last 7d sum): {sec.idle_hours_7d:.0f}")
-        if sec.export_ma_latest is not None:
-            kpi.append(f"export 7d MA: {sec.export_ma_latest:.0f}")
-        if kpi:
-            parts.append(f'<p class="meta">{" · ".join(kpi)}</p>')
-        parts.append(f'<pre class="blurb">{html.escape(sec.blurb)}</pre>')
-        parts.append("<h3>Loading slate</h3>")
-        if sec.unallocated_installation:
-            parts.append(
-                '<p class="note">Zone cargos with blank installation in Kpler '
-                "(installation TBD).</p>"
-            )
-        parts.append(_slate_to_html(sec.slate))
-        if sec.chart_fig is not None:
-            parts.append("<h3>Breaks / occupancy / exports</h3>")
-            parts.append(
-                f'<img class="chart" alt="chart" '
-                f'src="data:image/png;base64,{_fig_to_base64(sec.chart_fig)}"/>'
-            )
-        if sec.inventory_fig is not None:
-            parts.append("<h3>Inventory draw vs Kpler loadings</h3>")
-            parts.append(
-                '<p class="note">Kayrros tank COI vs realized Kpler export flows. '
-                "Observation windows are Kayrros update days "
-                "(union across tank farms at this zone).</p>"
-            )
-            parts.append(
-                f'<img class="chart" alt="inventory" '
-                f'src="data:image/png;base64,{_fig_to_base64(sec.inventory_fig)}"/>'
-            )
-        elif sec.inventory_note:
-            parts.append(f'<p class="note">{html.escape(sec.inventory_note)}</p>')
-        sat = sec.satellite
-        rgb_panels = [p for p in sat.panels if p.rgb is not None and p.scene_date is not None]
-        if rgb_panels:
-            heading = (
-                "Latest Copernicus scenes (raw)"
-                if len(rgb_panels) > 1
-                else "Latest Copernicus scene (raw)"
-            )
-            parts.append(f"<h3>{heading}</h3>")
-            parts.append(
-                '<p class="note">Human eyeball only — approaching traffic outside '
-                "berths/SPMs is not scored.</p>"
-            )
-            parts.append('<div class="sat-row">')
-            for p in rgb_panels:
-                cloud = (
-                    f" · cloud {p.cloud_cover:.0f}%"
-                    if p.cloud_cover is not None
-                    else ""
-                )
-                if p.unchanged:
-                    cache_bit = " · unchanged since last report (not re-fetched)"
-                elif p.from_cache:
-                    cache_bit = " · cached (not re-fetched)"
-                else:
-                    cache_bit = ""
-                parts.append('<div class="sat-col">')
-                parts.append(f"<h4>{html.escape(p.title)}</h4>")
+    for country, country_sections in _group_sections_by_country(sections):
+        parts.append(f'<h2 class="country">{html.escape(country)}</h2>')
+        for sec in country_sections:
+            parts.append(f'<h3 class="facility">{html.escape(sec.display_name)}</h3>')
+            kpi = []
+            if sec.idle_hours_7d is not None:
+                kpi.append(f"idle hours (last 7d sum): {sec.idle_hours_7d:.0f}")
+            if sec.export_ma_latest is not None:
+                kpi.append(f"export 7d MA: {sec.export_ma_latest:.0f}")
+            if kpi:
+                parts.append(f'<p class="meta">{" · ".join(kpi)}</p>')
+            parts.append(f'<pre class="blurb">{html.escape(sec.blurb)}</pre>')
+            parts.append("<h4>Loading slate</h4>")
+            if sec.unallocated_installation:
                 parts.append(
-                    f'<p class="meta">{html.escape(p.aoi_key)} — '
-                    f"{p.scene_date:%Y-%m-%d} · age {p.age_days}d{cloud}{cache_bit}</p>"
+                    '<p class="note">Zone cargos with blank installation in Kpler '
+                    "(installation TBD).</p>"
+                )
+            parts.append(_slate_to_html(sec.slate))
+            if sec.chart_fig is not None:
+                parts.append("<h4>Breaks / occupancy / exports</h4>")
+                parts.append(
+                    f'<img class="chart" alt="chart" '
+                    f'src="data:image/png;base64,{_fig_to_base64(sec.chart_fig)}"/>'
+                )
+            if sec.inventory_fig is not None:
+                parts.append("<h4>Inventory draw vs Kpler loadings</h4>")
+                parts.append(
+                    '<p class="note">Kayrros tank COI vs realized Kpler export flows. '
+                    "Observation windows are Kayrros update days "
+                    "(union across tank farms at this zone).</p>"
                 )
                 parts.append(
-                    f'<img class="sat" alt="{html.escape(p.title)}" '
-                    f'src="data:image/png;base64,{_rgb_to_base64(p.rgb)}"/>'
+                    f'<img class="chart" alt="inventory" '
+                    f'src="data:image/png;base64,{_fig_to_base64(sec.inventory_fig)}"/>'
                 )
-                parts.append("</div>")
-            parts.append("</div>")
-
-            debug_panels = [p for p in rgb_panels if p.debug_fig is not None]
-            if debug_panels:
-                parts.append("<h3>Analyst appendix — NDWI debug</h3>")
+            elif sec.inventory_note:
+                parts.append(f'<p class="note">{html.escape(sec.inventory_note)}</p>')
+            sat = sec.satellite
+            rgb_panels = [
+                p for p in sat.panels if p.rgb is not None and p.scene_date is not None
+            ]
+            if rgb_panels:
+                heading = (
+                    "Latest Copernicus scenes (raw)"
+                    if len(rgb_panels) > 1
+                    else "Latest Copernicus scene (raw)"
+                )
+                parts.append(f"<h4>{heading}</h4>")
                 parts.append(
-                    '<p class="note">Low-NDWI mask aids eyeballing; '
-                    "not used for the cover blurb or auto counts.</p>"
+                    '<p class="note">Human eyeball only — approaching traffic outside '
+                    "berths/SPMs is not scored.</p>"
                 )
                 parts.append('<div class="sat-row">')
-                for p in debug_panels:
+                for p in rgb_panels:
+                    cloud = (
+                        f" · cloud {p.cloud_cover:.0f}%"
+                        if p.cloud_cover is not None
+                        else ""
+                    )
+                    if p.unchanged:
+                        cache_bit = " · unchanged since last report (not re-fetched)"
+                    elif p.from_cache:
+                        cache_bit = " · cached (not re-fetched)"
+                    else:
+                        cache_bit = ""
                     parts.append('<div class="sat-col">')
-                    parts.append(f"<h4>{html.escape(p.title)} — NDWI</h4>")
+                    parts.append(f"<h5>{html.escape(p.title)}</h5>")
                     parts.append(
-                        f'<img class="sat" alt="ndwi-{html.escape(p.title)}" '
-                        f'src="data:image/png;base64,{_fig_to_base64(p.debug_fig)}"/>'
+                        f'<p class="meta">{html.escape(p.aoi_key)} — '
+                        f"{p.scene_date:%Y-%m-%d} · age {p.age_days}d{cloud}{cache_bit}</p>"
+                    )
+                    parts.append(
+                        f'<img class="sat" alt="{html.escape(p.title)}" '
+                        f'src="data:image/png;base64,{_rgb_to_base64(p.rgb)}"/>'
                     )
                     parts.append("</div>")
                 parts.append("</div>")
-            if sat.note:
-                parts.append(f'<p class="note">{html.escape(sat.note)}</p>')
-            for p in sat.panels:
-                if p.note:
+
+                debug_panels = [p for p in rgb_panels if p.debug_fig is not None]
+                if debug_panels:
+                    parts.append("<h4>Analyst appendix — NDWI debug</h4>")
                     parts.append(
-                        f'<p class="note">{html.escape(p.title)}: '
-                        f"{html.escape(p.note)}</p>"
+                        '<p class="note">Low-NDWI mask aids eyeballing; '
+                        "not used for the cover blurb or auto counts.</p>"
                     )
-        elif sat.note and sat.note != "Satellite fetch skipped.":
-            parts.append(
-                f"<p><em>{html.escape(sat.note)}</em></p>"
-            )
+                    parts.append('<div class="sat-row">')
+                    for p in debug_panels:
+                        parts.append('<div class="sat-col">')
+                        parts.append(f"<h5>{html.escape(p.title)} — NDWI</h5>")
+                        parts.append(
+                            f'<img class="sat" alt="ndwi-{html.escape(p.title)}" '
+                            f'src="data:image/png;base64,{_fig_to_base64(p.debug_fig)}"/>'
+                        )
+                        parts.append("</div>")
+                    parts.append("</div>")
+                if sat.note:
+                    parts.append(f'<p class="note">{html.escape(sat.note)}</p>')
+                for p in sat.panels:
+                    if p.note:
+                        parts.append(
+                            f'<p class="note">{html.escape(p.title)}: '
+                            f"{html.escape(p.note)}</p>"
+                        )
+            elif sat.note and sat.note != "Satellite fetch skipped.":
+                parts.append(
+                    f"<p><em>{html.escape(sat.note)}</em></p>"
+                )
 
     parts.append("</body></html>")
     return "\n".join(parts)

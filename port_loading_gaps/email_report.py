@@ -66,6 +66,7 @@ DEFAULT_TERMINALS = [
     "shaheen",
     "mina_al_ahmadi",
     "al_basrah",
+    "kharg",
     "cpc",
 ]
 
