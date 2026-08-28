@@ -183,6 +183,7 @@ def fetch_tbt_series(
         end_date=end.isoformat(),
         daily=daily,
         tbt=True,
+        hf=True,
     )
     if df is None or df.empty or "tank_id" not in df.columns:
         empty = pd.DataFrame(columns=["value_date", "tank_id", "stock", "stock_change"])
@@ -234,6 +235,159 @@ def tank_change_wide(
     wide["total_draw"] = wide[tank_cols].clip(upper=0).sum(axis=1)
     wide.index.name = "date"
     return wide
+
+
+# Operator / registry tokens that appear after the last ``_`` in a Kayrros shape id.
+_KAYRROS_COUNTRY_TOKENS: dict[str, str] = {
+    "saudiaramco": "Saudi Arabia",
+    "samref": "Saudi Arabia",
+    "yasref": "Saudi Arabia",
+    "petrorabigh": "Saudi Arabia",
+    "aramcooc": "Saudi Arabia",
+    "jubail": "Saudi Arabia",
+    "khafji": "Saudi Arabia",
+    "adnoc": "United Arab Emirates",
+    "adcop": "United Arab Emirates",
+    "vitol": "United Arab Emirates",
+    "inoc": "Iraq",
+    "southoil": "Iraq",
+    "k1": "Iraq",
+    "daura": "Iraq",
+    "nasiriyah": "Iraq",
+    "basrah": "Iraq",
+    "kuwait": "Kuwait",
+    "knpc": "Kuwait",
+    "qatar": "Qatar",
+    "nioc": "Iran",
+    "pedec": "Iran",
+    "iooc": "Iran",
+    "niordc": "Iran",
+}
+
+# Kayrros HF endpoint tags rows with source=HF (high-freq) or source=COI (cadence).
+_SOURCE_TO_FREQUENCY = {"HF": "HF", "COI": "COI"}
+
+
+def kayrros_country(shape_id: str, overrides: dict[str, str] | None = None) -> str:
+    """Best-effort country from an explicit map or the shape-id operator suffix."""
+    if overrides and shape_id in overrides:
+        return overrides[shape_id]
+    token = str(shape_id).rsplit("_", 1)[-1].lower()
+    return _KAYRROS_COUNTRY_TOKENS.get(token, "")
+
+
+def kayrros_frequency_label(tbt: pd.DataFrame) -> str:
+    """Whether Kayrros returned HF rows or COI cadence (Tableau: daily / weekly).
+
+    Reads the ``source`` column from the HF TBT pull (``HF`` vs ``COI``). Mode across
+    the window — sites with mostly high-freq updates label as daily.
+    """
+    if tbt is None or tbt.empty or "source" not in tbt.columns:
+        return "unknown"
+    modes = tbt["source"].dropna().astype(str).str.upper().mode()
+    if modes.empty:
+        return "unknown"
+    return _SOURCE_TO_FREQUENCY.get(modes.iloc[0], modes.iloc[0].lower())
+
+
+def monthly_build_draw_table(
+    shape_ids: Sequence[str],
+    *,
+    start: date,
+    end: date,
+    session=None,
+    refresh: bool = False,
+    daily: bool = True,
+    country_map: dict[str, str] | None = None,
+    csv_path: Path | str | bool | None = None,
+) -> pd.DataFrame:
+    """Calendar-month build/draw rates for Kayrros sites — long table for Tableau.
+
+    One row per ``(kayrros_id, month, side)`` with ``side`` in {build, draw}.
+    ``kbd`` is monthly volume (kb) divided by days in that calendar month.
+    ``frequency_of_kayrros`` reflects whether the pull was dominated by HF or COI
+    measurements (mapped to daily / weekly).
+
+    Also writes ``build_kb`` / ``draw_kb`` on every row (same month totals) so
+    Tableau can chart volumes without a pivot.
+
+    Parameters
+    ----------
+    csv_path :
+        Destination CSV. Default ``output/refinery_monthly_build_draw.csv``.
+        Pass ``False`` to skip writing.
+    """
+    ids = [s for s in shape_ids if s]
+    if not ids:
+        raise ValueError("Pass at least one Kayrros shape id.")
+
+    session = session or kayrros_session()
+    fetch_start = start - timedelta(days=3)
+    rows: list[dict[str, Any]] = []
+
+    for sid in ids:
+        tbt = fetch_tbt_series(
+            session,
+            sid,
+            start=fetch_start,
+            end=end,
+            daily=daily,
+            refresh=refresh,
+        )
+        freq = kayrros_frequency_label(tbt)
+        country = kayrros_country(sid, country_map)
+        wide = tank_change_wide(tbt, start=start, end=end, display_unit="kb")
+        if wide.empty or "total_build" not in wide.columns:
+            continue
+
+        monthly = pd.DataFrame(
+            {
+                "build_kb": wide["total_build"].resample("ME").sum(),
+                "draw_kb": wide["total_draw"].resample("ME").sum(),
+            }
+        )
+        # Partial first/last months still divide by full calendar length — matches
+        # a simple Tableau month rate; clip empty months out below.
+        days = np.asarray(monthly.index.days_in_month, dtype=float)
+        days = np.clip(days, 1.0, None)
+        monthly["build_kbd"] = monthly["build_kb"] / days
+        monthly["draw_kbd"] = monthly["draw_kb"].abs() / days
+
+        for month_end, r in monthly.iterrows():
+            if abs(r["build_kb"]) < 1e-9 and abs(r["draw_kb"]) < 1e-9:
+                continue
+            month_str = pd.Timestamp(month_end).strftime("%d/%m/%Y")
+            base = {
+                "month": month_str,
+                "frequency_of_kayrros": freq,
+                "country": country,
+                "kayrros_id": sid,
+                "build_kb": float(r["build_kb"]),
+                "draw_kb": float(r["draw_kb"]),
+            }
+            rows.append({**base, "side": "build", "kbd": float(r["build_kbd"])})
+            rows.append({**base, "side": "draw", "kbd": float(r["draw_kbd"])})
+
+    out = pd.DataFrame(
+        rows,
+        columns=[
+            "month",
+            "kbd",
+            "frequency_of_kayrros",
+            "side",
+            "country",
+            "kayrros_id",
+            "build_kb",
+            "draw_kb",
+        ],
+    )
+    if csv_path is not False:
+        path = Path(csv_path) if csv_path else (OUT / "refinery_monthly_build_draw.csv")
+        OUT.mkdir(parents=True, exist_ok=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        out.to_csv(path, index=False)
+
+    return out
 
 
 def resolve_kayrros_shape_ids(cfg: dict[str, Any], names: list[str]) -> list[tuple[str, list[str]]]:

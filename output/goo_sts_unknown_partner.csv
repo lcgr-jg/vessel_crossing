@@ -1,28 +1,26 @@
 vessel_name,vessel_imo,zone_name,location_name,installation_name,start,end,is_sts,cargo_origin_barrels_split_by_product,closest_ancestor_grade,closest_ancestor_product,port_call_id,voyage_id,vessel_key,pc_volume_bbl,sts_zone,matched_named_pair,receiver_in_soh_exits
-Xin Han Yang,9389784,Gulf of Oman,Gulf of Oman,,2026-08-24,2026-08-25 00:00:00,True,1991070,ME,Crude,400906640,49954215,XIN HAN YANG,1991070,Gulf of Oman,False,False
 Nantucket,9600865,Gulf of Oman,Gulf of Oman,,2026-08-23,2026-08-24 00:00:00,True,999998,ME,Crude,400906598,49954194,NANTUCKET,999998,Gulf of Oman,False,False
-Izki,9500924,Gulf of Oman,Gulf of Oman,,2026-08-23,2026-08-24 00:00:00,True,1999996,ME,Crude,400906639,49954212,IZKI,1999996,Gulf of Oman,False,False
-Nissos Keros,9856074,Gulf of Oman,Gulf of Oman,,2026-08-20,2026-08-21 00:00:00,True,-1999996,Basrah,Crude,400722199,49867468,NISSOS KEROS,-1999996,Gulf of Oman,False,True
+Angola B,9623685,Gulf of Oman,Gulf of Oman,,2026-08-21,2026-08-22 00:00:00,True,1999996,ME,Crude,401047438,50019737,ANGOLA B,1999996,Gulf of Oman,False,True
+Nissos Keros,9856074,Gulf of Oman,Gulf of Oman,,2026-08-20,2026-08-21 00:00:00,True,-999998,Basrah,Crude,400722199,49867468,NISSOS KEROS,-999998,Gulf of Oman,False,True
 Xin Tong Yang,9389758,Gulf of Oman,Gulf of Oman,,2026-08-18,2026-08-19 00:00:00,True,1990335,ME,Crude,400092211,49572425,XIN TONG YANG,1990335,Gulf of Oman,False,False
 Al Bahyah,9937799,Gulf of Oman,Gulf of Oman,,2026-08-16,2026-08-17 00:00:00,True,1996461,ME,Crude,400226322,49635337,AL BAHYAH,1996461,Gulf of Oman,False,True
 Olympic Life,9844277,Gulf of Oman,Gulf of Oman,,2026-08-15,2026-08-16 00:00:00,True,2000002,ME,Crude,399560544,49323456,OLYMPIC LIFE,2000002,Gulf of Oman,False,False
-Umm Al Aish,9534781,Gulf of Oman,Gulf of Oman,,2026-08-15,2026-08-16 00:00:00,True,1999996,ME,Crude,400226221,49635246,UMM AL AISH,1999996,Gulf of Oman,False,True
 New Strength,9515929,Gulf of Oman,Gulf of Oman,,2026-08-15,2026-08-16 00:00:00,True,1999996,ME,Crude,399598552,49341378,NEW STRENGTH,1999996,Gulf of Oman,False,True
+Umm Al Aish,9534781,Gulf of Oman,Gulf of Oman,,2026-08-15,2026-08-16 00:00:00,True,1999996,ME,Crude,400226221,49635246,UMM AL AISH,1999996,Gulf of Oman,False,True
 Greece Prosperity,9723112,Gulf of Oman,Gulf of Oman,,2026-08-14,2026-08-15 00:00:00,True,2000002,ME,Crude,400044206,49549831,GREECE PROSPERITY,2000002,Gulf of Oman,False,False
 Mombasa B,9739501,Gulf of Oman,Gulf of Oman,,2026-08-14,2026-08-15 00:00:00,True,1999996,ME,Crude,400226290,49635320,MOMBASA B,1999996,Gulf of Oman,False,True
 Universal Frontier,9829382,Gulf of Oman,Gulf of Oman,,2026-08-13,2026-08-14 00:00:00,True,1999996,ME,Crude,397431364,49346827,UNIVERSAL FRONTIER,1999996,Gulf of Oman,False,True
 Advantage Verdict,9933535,Gulf of Oman,Gulf of Oman,,2026-08-13,2026-08-14 00:00:00,True,2000002,ME,Crude,399088562,49101986,ADVANTAGE VERDICT,2000002,Gulf of Oman,False,False
-Novo,9633446,Gulf of Oman,Gulf of Oman,,2026-08-09,2026-08-10 00:00:00,True,508883,ME,Crude,398394651,48781285,NOVO,508883,Gulf of Oman,False,False
-Novo,9633446,Gulf of Oman,Gulf of Oman,,2026-08-09,2026-08-10 00:00:00,True,508877,Basrah Med.,Crude,398394651,48781285,NOVO,508877,Gulf of Oman,False,False
+Novo,9633446,Gulf of Oman,Gulf of Oman,,2026-08-09,2026-08-10 00:00:00,True,1017760,ME,Crude,398394651,48781285,NOVO,1017760,Gulf of Oman,False,False
 Africa,9905320,Gulf of Oman,Gulf of Oman,,2026-08-05,2026-08-06 00:00:00,True,999998,Qatar Mar.,Crude,397473072,48347834,AFRICA,999998,Gulf of Oman,False,False
 Dar Salwa,9534779,Gulf of Oman,Gulf of Oman,,2026-08-04,2026-08-05 00:00:00,True,2000002,ME,Crude,398566047,48861634,DAR SALWA,2000002,Gulf of Oman,False,True
-Fpmc C Noble,9419955,Gulf of Oman,Gulf of Oman,,2026-08-01,2026-08-02 00:00:00,True,2000002,ME,Crude,397251956,48244362,FPMC C NOBLE,2000002,Gulf of Oman,False,True
 Hafeet,9928009,Gulf of Oman,Gulf of Oman,,2026-08-01,2026-08-02 00:00:00,True,1996461,ME,Crude,400743674,49877685,HAFEET,1996461,Gulf of Oman,False,True
+Fpmc C Noble,9419955,Gulf of Oman,Gulf of Oman,,2026-08-01,2026-08-02 00:00:00,True,2000002,ME,Crude,397251956,48244362,FPMC C NOBLE,2000002,Gulf of Oman,False,True
 Fujairah Energy,9723071,Gulf of Oman,Gulf of Oman,,2026-07-30,2026-07-31 00:00:00,True,1999996,ME,Crude,397716542,48462361,FUJAIRAH ENERGY,1999996,Gulf of Oman,False,True
 G.Dream,9931329,Gulf of Oman,Gulf of Oman,,2026-07-30,2026-07-31 00:00:00,True,2000002,ME,Crude,395330763,47347056,G.DREAM,2000002,Gulf of Oman,False,False
-Universal Leader,9837597,Gulf of Oman,Gulf of Oman,,2026-07-29,2026-07-30 00:00:00,True,2000002,ME,Crude,397253497,48244928,UNIVERSAL LEADER,2000002,Gulf of Oman,False,True
 Caspar,9926661,Gulf of Oman,Gulf of Oman,,2026-07-29,2026-07-30 00:00:00,True,1999996,ME,Crude,396722345,47951980,CASPAR,1999996,Gulf of Oman,False,False
 Nissos Nikouria,9920760,Gulf of Oman,Gulf of Oman,,2026-07-29,2026-07-30 00:00:00,True,2000002,Kuwait,Crude,395382544,47976888,NISSOS NIKOURIA,2000002,Gulf of Oman,False,True
+Universal Leader,9837597,Gulf of Oman,Gulf of Oman,,2026-07-29,2026-07-30 00:00:00,True,2000002,ME,Crude,397253497,48244928,UNIVERSAL LEADER,2000002,Gulf of Oman,False,True
 Sanmar Herald,9330563,Gulf of Oman,Gulf of Oman,,2026-07-27,2026-07-28 00:00:00,True,1999996,ME,Crude,397410681,49557886,SANMAR HERALD,1999996,Gulf of Oman,False,True
 Front Clyde,1116038,Gulf of Oman,Gulf of Oman,,2026-07-26,2026-07-27 00:00:00,True,2000002,ME,Crude,399107185,48597808,FRONT CLYDE,2000002,Gulf of Oman,False,False
 Al Bahyah,9937799,Gulf of Oman,Gulf of Oman,,2026-07-25,2026-07-26 00:00:00,True,-1796810,Das,Crude,400272256,46678398,AL BAHYAH,-1796810,Gulf of Oman,False,True
@@ -32,12 +30,12 @@ Al Yarmouk,9653422,Gulf of Oman,Gulf of Oman,,2026-07-14,2026-07-15 00:00:00,Tru
 Maran Artemis,9753002,Gulf of Oman,Gulf of Oman,,2026-07-06,2026-07-07 00:00:00,True,2154442,ME,Crude,400257007,49650199,MARAN ARTEMIS,2154442,Gulf of Oman,False,False
 Seatriumph,9783722,Gulf of Oman,Gulf of Oman,,2026-07-04,2026-07-05 00:00:00,True,2000002,Kuwait,Crude,392369166,45969176,SEATRIUMPH,2000002,Gulf of Oman,False,False
 Kazimah III,9329693,Gulf of Oman,Gulf of Oman,,2026-07-02,2026-07-03 00:00:00,True,-2000002,Kuwait,Crude,395390414,45391128,KAZIMAH III,-2000002,Gulf of Oman,False,True
-Maran Leo,9602473,Gulf of Oman,Gulf of Oman,,2026-07-01,2026-07-02 00:00:00,True,1999996,ME,Crude,391406111,45633765,MARAN LEO,1999996,Gulf of Oman,False,False
+Maran Leo,9602473,Gulf of Oman,Gulf of Oman,,2026-07-01,2026-07-02 00:00:00,True,1999996,Kuwait,Crude,391406111,45633765,MARAN LEO,1999996,Gulf of Oman,False,False
 Gem No.1,9735361,Gulf of Oman,Gulf of Oman,,2026-06-30,2026-06-30 12:00:00,True,1999996,ME,Crude,391395004,45571489,GEM NO.1,1999996,Gulf of Oman,False,False
 Caribbean Glory,9788875,Gulf of Oman,Gulf of Oman,,2026-06-24,2026-06-25 00:00:00,True,1999996,ME,Crude,391116141,45447771,CARIBBEAN GLORY,1999996,Gulf of Oman,False,False
-Front Castor,9780251,Gulf of Oman,Gulf of Oman,,2026-06-24,2026-06-25 00:00:00,True,266241,ME,Crude,391362390,45558708,FRONT CASTOR,266241,Gulf of Oman,False,False
-Seaking,9602916,Gulf of Oman,Gulf of Oman,,2026-06-24,2026-06-25 00:00:00,True,1999996,ME,Crude,391124213,45450702,SEAKING,1999996,Gulf of Oman,False,True
-Malaysia Prosperity,9395305,Gulf of Oman,Gulf of Oman,,2026-06-24,2026-06-25 00:00:00,True,2000002,ME,Crude,391126288,49650443,MALAYSIA PROSPERITY,2000002,Gulf of Oman,False,False
+Front Castor,9780251,Gulf of Oman,Gulf of Oman,,2026-06-24,2026-06-25 00:00:00,True,500002,Murban,Crude,391362390,45558708,FRONT CASTOR,500002,Gulf of Oman,False,False
+Seaking,9602916,Gulf of Oman,Gulf of Oman,,2026-06-24,2026-06-25 00:00:00,True,1999996,Das,Crude,391124213,45450702,SEAKING,1999996,Gulf of Oman,False,True
+Malaysia Prosperity,9395305,Gulf of Oman,Gulf of Oman,,2026-06-24,2026-06-25 00:00:00,True,2000002,ME,Crude,391126288,49650443,MALAYSIA PROSPERITY,2000002,Gulf of Oman,False,True
 Harbour Splendor,9575096,Gulf of Oman,Gulf of Oman,,2026-06-23,2026-06-24 00:00:00,True,2000002,ME,Crude,390846157,45447753,HARBOUR SPLENDOR,2000002,Gulf of Oman,False,False
 Angola B,9623685,Gulf of Oman,Gulf of Oman,,2026-06-23,2026-06-25 00:00:00,True,-2009185,Das,Crude,391241765,45417469,ANGOLA B,-2009185,Gulf of Oman,False,True
 C.Galaxy,9404924,Gulf of Oman,Gulf of Oman,,2026-06-21,2026-06-22 00:00:00,True,1000004,ME,Crude,391069301,45430885,C.GALAXY,1000004,Gulf of Oman,False,False
