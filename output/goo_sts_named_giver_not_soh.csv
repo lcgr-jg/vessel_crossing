@@ -1,8 +1,5 @@
 event_date,event_ts,component,vessel,vessel_imo,counterparty,counterparty_imo,sts_zone,grade,origin_bucket,volume_bbl,notes
-2026-08-26,2026-08-26 18:19:00,named_sts_giver_not_soh,Plata Singapore,9323936,Samail,9503237.0,Sohar Light,Basrah,unknown,205462,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-08-16,2026-08-16 02:39:00,named_sts_giver_not_soh,Gulf Loyalty,9441245,Ocean Loyalty,9375238.0,Sohar Light,Basrah,unknown,668795,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-08-10,2026-08-10 00:59:00,named_sts_giver_not_soh,Gulf Loyalty,9441245,Tamba,9343405.0,Sohar Light,Basrah,unknown,1291203,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-08-28,2026-08-28 22:17:00,named_sts_giver_not_soh,Plata Singapore,9323936,Fearless Warrior,1028736.0,Sohar Light,Basrah,unknown,1053694,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-08-26,2026-08-26 18:19:00,named_sts_giver_not_soh,Plata Singapore,9323936,Samail,9503237.0,Sohar Light,Basrah,unknown,1000922,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
 2026-08-07,2026-08-07 12:18:00,named_sts_giver_not_soh,Baltic Loyalty,9411953,Poliegos,9746621.0,Sohar Light,Basrah,unknown,881667,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
 2026-08-06,2026-08-06 22:18:00,named_sts_giver_not_soh,Gelor,9185528,Bobcat,9422457.0,Sohar Light,Urals,unknown,1047096,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-07-19,2026-07-19 00:00:00,named_sts_giver_not_soh,Al Yarmouk,9653422,Maran Atalanta,9810393.0,Fujairah Light,ME,hormuz_side_load,1999996,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-07-03,2026-07-03 00:00:00,named_sts_giver_not_soh,Al Yarmouk,9653422,Zourva,9679593.0,Fujairah Light,Kuwait,hormuz_side_load,2000002,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
