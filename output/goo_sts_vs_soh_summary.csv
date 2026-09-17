@@ -1,17 +1,17 @@
 metric,mbbl,notes
-SOH crude exit volume (all),443.636987,2026-06-17 -> 2026-09-03
-UNACCOUNTED Hormuz candidates (primary),46.425928,§8c decision metric
-Unaccounted / SoH exits (%),10.464846115276679,"value is percent share, not mbbl"
-SOH exits excl. east-coast load origin,443.636987,comparable Hormuz flow
+SOH crude exit volume (all),536.012118,2026-06-17 -> 2026-09-15
+UNACCOUNTED Hormuz candidates (primary),58.334435,§8c decision metric
+Unaccounted / SoH exits (%),10.88304406580599,"value is percent share, not mbbl"
+SOH exits excl. east-coast load origin,536.012118,comparable Hormuz flow
 SOH exits with east-coast load origin,0.0,loaded east of strait; review shuttles
-Regional STS total (all zones),281.188318,Fujairah/Sohar/GoO named pairs
-STS with giver (discharge) IMO in SoH exits,250.723741,downstream of counted exits; not additive
-Unmatched STS — east-coast load origin,14.28078,exclude from SoH compare
-Unmatched STS — hormuz-side load origin,3.200003,undercount candidate
-Unmatched STS — unknown origin,12.983794,undercount candidate / review
-Undercount candidate (hormuz+unknown unmatched),16.183797,named ShipToShips only
-Unknown-partner PortCall STS (total),74.025688,is_sts with no ShipToShips pair
-Unknown-partner — receiver also SoH exit,31.583139,dark signal; not additive to SoH
-Unknown-partner — receiver NOT in SoH exits,42.442549,strongest SoH undercount candidate
-SOH exit volume that later STS,198.812172,lag<=15d; attributed once
-SOH exit volume with no STS hop,244.824815,direct sail-away or STS outside pull
+Regional STS total (all zones),366.742118,Fujairah/Sohar/GoO named pairs
+STS with giver (discharge) IMO in SoH exits,321.550887,downstream of counted exits; not additive
+Unmatched STS — east-coast load origin,10.366294,exclude from SoH compare
+Unmatched STS — hormuz-side load origin,6.271234,undercount candidate
+Unmatched STS — unknown origin,28.553703,undercount candidate / review
+Undercount candidate (hormuz+unknown unmatched),34.824937,named ShipToShips only
+Unknown-partner PortCall STS (total),94.998592,is_sts with no ShipToShips pair
+Unknown-partner — receiver also SoH exit,52.59217,dark signal; not additive to SoH
+Unknown-partner — receiver NOT in SoH exits,42.406422,strongest SoH undercount candidate
+SOH exit volume that later STS,265.71527,lag<=15d; attributed once
+SOH exit volume with no STS hop,270.296848,direct sail-away or STS outside pull

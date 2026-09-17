@@ -117,6 +117,7 @@ class Settings:
     runs_path: Path = HERE / "cache" / "runs.parquet"
     snapshots_path: Path = HERE / "cache" / "vessel_snapshots.parquet"
     events_store_path: Path = HERE / "cache" / "zone_events.parquet"
+    dest_revisions_path: Path = HERE / "cache" / "destination_revisions.parquet"
     db_path: Path = HERE / "cache" / "polygon_tracker.duckdb"
     env_path: Path = BASE / ".env"
     ofac_iran_path: Path = BASE / "ofac_iran_vessels_history.csv"

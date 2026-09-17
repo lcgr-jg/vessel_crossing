@@ -14,6 +14,7 @@ Polygon geometry was copied from
 | `zones/maritime_zones.geojson` | Full AOI set (IHO seas from Marine Regions + Hormuz corridor) |
 | `zones/hormuz_corridor.geojson` | Same content (compat copy) |
 | `store.py` | Append-only history: `runs`, `vessel_snapshots`, `zone_events` (+ DuckDB views) |
+| `outbound_range.py` | Date-range panels; STS/PortCall/Trade volume backfill; load origin class (inside Hormuz / STS / GoO ex-STS) |
 | `compare_snapshots.py` | Fresh BBG pull vs last `zone_state` (real movement test) |
 | `zones/usa_blockade.geojson` | Legacy single-AOI copy (kept for reference) |
 | `assign.py` | Shapely point-in-polygon (priority order) |
@@ -81,6 +82,8 @@ Open `polygon_tracker/polygon_tracker.ipynb`:
 - **§2** — synthetic demos (clearly labelled; not real movement)  
 - **§3** — **real compare** between two `enriched_*.csv` files or history-store runs + map  
 - **§5** — **dark fleet monitor** (OFAC concentrations, Laccadive pulse, zone-move tracks)  
+- **§6** — **range panels** (daily volume: outbound / enter blockade / enter·exit SoH)
+- **§7** — **destinations** (realized → forecast → trade → AIS; firm vs provisional; grade matrix; revision log)  
 
 For §3 with CSV mode you need at least two `enriched_*.csv` in `output/`. With store mode set `USE_STORE = True` after two Bloomberg/compare runs.
 

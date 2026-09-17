@@ -478,6 +478,206 @@ def latest_trade_by_imo(trades: pd.DataFrame) -> pd.DataFrame:
     return df.drop_duplicates(subset=["imo"], keep="first")
 
 
+# ShipToShips: load_vessel = receiver (daughter); discharge_vessel = giver (mother).
+STS_COLUMNS = [
+    "load_vessel_name",
+    "load_vessel_imo",
+    "discharge_vessel_name",
+    "discharge_vessel_imo",
+    "cargo_origin_barrels_split_by_product",
+    "closest_ancestor_product",
+    "closest_ancestor_grade",
+    "zone_name",
+    "start",
+    "end",
+    "ship_to_ship_id",
+]
+
+
+def fetch_sts_for_imos(
+    settings: Settings,
+    imos: Iterable[int | str],
+    *,
+    lookback_days: int | None = None,
+    refresh: bool = False,
+    products: list[str] | None = None,
+) -> pd.DataFrame:
+    """
+    Named↔named STS transfers involving any of the given IMOs.
+
+    Kpler roles (same as goo_sts_vs_soh):
+      load_vessel      = receiver / daughter (takes cargo on)
+      discharge_vessel = giver / mother (discharges cargo)
+    """
+    settings.ensure_dirs()
+    lookback = lookback_days if lookback_days is not None else settings.trade_lookback_days
+    end = date.today()
+    start = end - timedelta(days=lookback)
+    imo_list = sorted(
+        {str(int(x)) for x in pd.to_numeric(list(imos), errors="coerce") if pd.notna(x)}
+    )
+    if not imo_list:
+        return pd.DataFrame(columns=STS_COLUMNS)
+
+    cache_tag = f"sts_{start}_{end}_{len(imo_list)}_{hash(tuple(imo_list)) & 0xFFFFFFFF:x}"
+    cache_path = settings.cache_dir / f"kpler_{cache_tag}.parquet"
+    if not refresh:
+        cached = _read_cache(cache_path)
+        if cached is not None:
+            return cached
+
+    from kpler.sdk.resources.ship_to_ships import ShipToShips
+
+    client = ShipToShips(_sdk_config(settings))
+    columns = _available_columns(client, STS_COLUMNS)
+    products = products or list(settings.kpler_products)
+
+    frames: list[pd.DataFrame] = []
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for batch in _chunked(imo_list, settings.trade_imo_batch_size):
+            for product in products:
+                try:
+                    chunk = client.get(
+                        vessels=batch,
+                        products=[product],
+                        start_date=start,
+                        end_date=end,
+                        columns=columns,
+                        size=10000,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning(
+                        "Kpler STS skipped product=%s batch=%s: %s",
+                        product,
+                        len(batch),
+                        exc,
+                    )
+                    continue
+                if chunk is None or chunk.empty:
+                    continue
+                chunk = chunk.copy()
+                chunk["_product_query"] = product
+                frames.append(chunk)
+
+    if not frames:
+        empty = pd.DataFrame(columns=columns)
+        _write_cache(empty, cache_path)
+        return empty
+
+    df = pd.concat(frames, ignore_index=True)
+    for col in ("load_vessel_imo", "discharge_vessel_imo"):
+        if col in df.columns:
+            df[col] = _normalize_imo(df[col])
+    if "ship_to_ship_id" in df.columns:
+        df = df.drop_duplicates(subset=["ship_to_ship_id"], keep="first")
+    _write_cache(df, cache_path)
+    logger.info("Kpler STS for %s IMOs: %s rows", len(imo_list), len(df))
+    return df
+
+
+PORTCALL_COLUMNS = [
+    "vessel_name",
+    "vessel_imo",
+    "start",
+    "end",
+    "zone_name",
+    "location_name",
+    "country_name",
+    "is_sts",
+    "is_forecasted",
+    "confidence",
+    "cargo_origin_barrels_split_by_product",
+    "closest_ancestor_product",
+    "closest_ancestor_grade",
+]
+
+
+def fetch_port_calls_for_imos(
+    settings: Settings,
+    imos: Iterable[int | str],
+    *,
+    lookback_days: int | None = None,
+    lookahead_days: int = 0,
+    refresh: bool = False,
+    with_forecast: bool = False,
+) -> pd.DataFrame:
+    """
+    PortCalls for IMOs (loads + discharges).
+
+    Default ``with_forecast=False`` — forecast rows revise often; callers that
+    want them must opt in and check ``is_forecasted``.
+
+    ``lookahead_days`` extends ``end_date`` past today so planned future
+    discharges are visible (needed when ``with_forecast=True``).
+    """
+    settings.ensure_dirs()
+    lookback = lookback_days if lookback_days is not None else settings.trade_lookback_days
+    today = date.today()
+    start = today - timedelta(days=lookback)
+    end = today + timedelta(days=max(0, int(lookahead_days)))
+    imo_list = sorted(
+        {str(int(x)) for x in pd.to_numeric(list(imos), errors="coerce") if pd.notna(x)}
+    )
+    if not imo_list:
+        return pd.DataFrame(columns=PORTCALL_COLUMNS)
+
+    cache_tag = (
+        f"pc_{start}_{end}_{int(with_forecast)}_{len(imo_list)}_"
+        f"{hash(tuple(imo_list)) & 0xFFFFFFFF:x}"
+    )
+    cache_path = settings.cache_dir / f"kpler_{cache_tag}.parquet"
+    if not refresh:
+        cached = _read_cache(cache_path)
+        if cached is not None:
+            return cached
+
+    from kpler.sdk.resources.port_calls import PortCalls
+
+    client = PortCalls(_sdk_config(settings))
+    columns = _available_columns(client, PORTCALL_COLUMNS)
+
+    frames: list[pd.DataFrame] = []
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for batch in _chunked(imo_list, settings.trade_imo_batch_size):
+            try:
+                chunk = client.get(
+                    vessels=batch,
+                    start_date=start,
+                    end_date=end,
+                    columns=columns,
+                    size=10000,
+                    with_forecast=with_forecast,
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Kpler PortCalls skipped batch=%s: %s", len(batch), exc)
+                continue
+            if chunk is None or chunk.empty:
+                continue
+            frames.append(chunk.copy())
+
+    if not frames:
+        empty = pd.DataFrame(columns=columns)
+        _write_cache(empty, cache_path)
+        return empty
+
+    df = pd.concat(frames, ignore_index=True)
+    imo_col = "vessel_imo" if "vessel_imo" in df.columns else "imo"
+    if imo_col in df.columns:
+        df["imo"] = _normalize_imo(df[imo_col])
+        # API sometimes ignores vessels= — keep only requested IMOs.
+        wanted = {int(x) for x in imo_list}
+        df = df.loc[df["imo"].isin(wanted)].copy()
+    if "is_sts" in df.columns:
+        df["is_sts"] = df["is_sts"].fillna(False).astype(bool)
+    if "is_forecasted" in df.columns:
+        df["is_forecasted"] = df["is_forecasted"].fillna(False).astype(bool)
+    _write_cache(df, cache_path)
+    logger.info("Kpler PortCalls for %s IMOs: %s rows", len(imo_list), len(df))
+    return df
+
+
 def _loading_state(trade_status: object, volume: float | None) -> str:
     s = str(trade_status or "").strip().lower()
     if s in {"", "nan", "none"}:

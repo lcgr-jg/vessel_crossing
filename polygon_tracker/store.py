@@ -52,6 +52,7 @@ SNAPSHOT_COLUMNS = [
     "cargo_product",
     "loading_state",
     "volume_bbl",
+    "deadweight",
     "origin_country",
     "destination_country",
     "destination",
@@ -163,6 +164,9 @@ def _snapshots_from_positions(
             "cargo_product": col("cargo_product"),
             "loading_state": col("loading_state"),
             "volume_bbl": pd.to_numeric(col("volume_bbl"), errors="coerce"),
+            "deadweight": pd.to_numeric(
+                col("deadweight", col("dwt")), errors="coerce"
+            ),
             "origin_country": col("origin_country"),
             "destination_country": col("destination_country"),
             "destination": col("destination"),

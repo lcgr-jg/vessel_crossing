@@ -1,57 +1,159 @@
 as_of,imo,vessel_name,alert_type,from_bucket,to_bucket,fleet,origin,volume_bbl,days_since_load,detail
-2026-08-31,9329796,KIKU,bucket_change,inside_ballast,exit_no_load,clean fleet,Halul Island,2011727.0,33.0,inside_ballast → exit_no_load. SoH laden crude exit on 2026-08-28 with no matching inside-gulf Kpler load in the 21d before the crossing.
-2026-08-31,9390927,KERALA,new_vessel,,exit_no_load,clean fleet,,510468.0,,First seen in exit_no_load.
-2026-08-31,9226968,Sarak,bucket_change,inside_loading,inside_laden,dark fleet,Kharg Island,989997.0,6.0,inside_loading → inside_laden. Kpler loaded at Kharg Island on 2026-08-25 (In Transit); no SoH exit after that (6d since load end).
-2026-08-31,9653422,Al Yarmouk,bucket_change,loaded_no_exit,inside_laden,clean fleet,Mina Al-Ahmadi,2000002.0,6.0,loaded_no_exit → inside_laden. Kpler loaded at Mina Al-Ahmadi on 2026-08-25 (Delivered); no SoH exit after that (6d since load end).
-2026-08-31,9732577,Al Maqam,bucket_change,inside_ballast,inside_laden,clean fleet,Al Basrah,1959999.0,5.0,inside_ballast → inside_laden. Kpler loaded at Al Basrah on 2026-08-26 (In Transit); no SoH exit after that (5d since load end).
-2026-08-31,9830800,Nafees,bucket_change,inside_ballast,inside_laden,clean fleet,Ras Tanura,2128660.0,5.0,inside_ballast → inside_laden. Kpler loaded at Ras Tanura on 2026-08-26 (In Transit); no SoH exit after that (5d since load end).
-2026-08-31,9310654,Hestia,bucket_change,inside_ballast,inside_laden,clean fleet,Al Basrah,1959999.0,4.0,inside_ballast → inside_laden. Kpler loaded at Al Basrah on 2026-08-27 (In Transit); no SoH exit after that (4d since load end).
-2026-08-31,9534781,Umm Al Aish,bucket_change,inside_ballast,inside_laden,clean fleet,Mina Al-Ahmadi,2000002.0,4.0,inside_ballast → inside_laden. Kpler loaded at Mina Al-Ahmadi on 2026-08-27 (In Transit); no SoH exit after that (4d since load end).
-2026-08-31,9597240,Monaco Prosperity,bucket_change,inside_loading,inside_laden,clean fleet,Al Basrah,1959999.0,4.0,inside_loading → inside_laden. Kpler loaded at Al Basrah on 2026-08-27 (PortCall); no SoH exit after that (4d since load end).
-2026-08-31,9830812,Majra,bucket_change,inside_ballast,inside_laden,clean fleet,Ras Tanura,2000002.0,4.0,inside_ballast → inside_laden. Kpler loaded at Ras Tanura on 2026-08-27 (In Transit); no SoH exit after that (4d since load end).
-2026-08-31,9854715,Sidr,bucket_change,inside_ballast,inside_laden,clean fleet,Juaymah,2000002.0,4.0,inside_ballast → inside_laden. Kpler loaded at Juaymah on 2026-08-27 (In Transit); no SoH exit after that (4d since load end).
-2026-08-31,9532757,Senegal Prosperity,new_vessel,,inside_laden,clean fleet,Juaymah,1999996.0,3.0,First seen in inside_laden.
-2026-08-31,9258674,Eni,bucket_change,inside_ballast,inside_laden,dark fleet,Kharg Island Light.,314062.0,2.0,inside_ballast → inside_laden. Kpler loaded at Kharg Island Light. on 2026-08-29 (PortCall); no SoH exit after that (2d since load end).
-2026-08-31,9258674,Eni,sts_flag,,sts_inside,dark fleet,Kharg Island Light.,314062.0,2.0,"STS — → sts_inside (Kharg Island Light., <NA>)"
-2026-08-31,9327554,Mersin Prosperity,bucket_change,loaded_no_exit,inside_laden,clean fleet,Al Basrah,2011418.0,2.0,loaded_no_exit → inside_laden. Kpler loaded at Al Basrah on 2026-08-29 (In Transit); no SoH exit after that (2d since load end).
-2026-08-31,9399478,Stallion,bucket_change,intra_gulf,inside_laden,clean fleet,Al Basrah,980002.0,2.0,intra_gulf → inside_laden. Kpler loaded at Al Basrah on 2026-08-29 (PortCall); no SoH exit after that (2d since load end).
-2026-08-31,9243150,Grit,bucket_change,inside_ballast,inside_laden,clean fleet,Halul Island,565252.0,1.0,inside_ballast → inside_laden. Kpler loaded at Halul Island on 2026-08-30 (In Transit); no SoH exit after that (1d since load end).
-2026-08-31,9315082,Erecter,new_vessel,,inside_laden,clean fleet,Al Basrah,1959999.0,1.0,First seen in inside_laden.
-2026-08-31,9384617,Mongolia Prosperity,bucket_change,bypass,inside_laden,clean fleet,Al Basrah,1959999.0,1.0,bypass → inside_laden. Kpler loaded at Al Basrah on 2026-08-30 (In Transit); no SoH exit after that (1d since load end).
-2026-08-31,9686637,Front Cheetah,bucket_change,inside_ballast,inside_laden,clean fleet,Fateh,743468.0,1.0,inside_ballast → inside_laden. Kpler loaded at Fateh on 2026-08-30 (In Transit); no SoH exit after that (1d since load end).
-2026-08-31,9753363,Antigua I,bucket_change,bypass,inside_laden,clean fleet,Mina Al-Ahmadi,1064500.0,1.0,bypass → inside_laden. Kpler loaded at Mina Al-Ahmadi on 2026-08-30 (In Transit); no SoH exit after that (1d since load end).
-2026-08-31,9753363,Antigua I,sts_flag,giver_no_soh,,clean fleet,Mina Al-Ahmadi,1064500.0,1.0,STS giver_no_soh → —
-2026-08-31,9845697,Nissos Despotiko,bucket_change,inside_ballast,inside_laden,clean fleet,Al Basrah,1959999.0,1.0,inside_ballast → inside_laden. Kpler loaded at Al Basrah on 2026-08-30 (In Transit); no SoH exit after that (1d since load end).
-2026-08-31,9299446,Bellagio,new_vessel,,inside_laden,dark fleet,Dubai Light.,207393.0,0.0,First seen in inside_laden.
-2026-08-31,9302994,Orinocco,new_vessel,,inside_laden,clean fleet,Dubai Light.,207393.0,0.0,First seen in inside_laden.
-2026-08-31,9385843,HIPPOLYTA,bucket_change,inside_ballast,inside_laden,clean fleet,,207394.0,,inside_ballast → inside_laden. Last SoH event is entry on 2026-08-24 already laden; no later Kpler crude load.
-2026-08-31,9221970,Sobar,bucket_change,inside_laden,loaded_no_exit,dark fleet,Sirri,989997.0,10.0,inside_laden → loaded_no_exit. Kpler loaded at Sirri on 2026-08-21 (In Transit); no SoH exit after that (10d since load end).
-2026-08-31,9221970,Sobar,stale_load,inside_laden,loaded_no_exit,dark fleet,Sirri,989997.0,10.0,Days since load crossed 7 (5.0 → 10.0).
-2026-08-31,9588392,Sweden Prosperity,bucket_change,inside_laden,loaded_no_exit,clean fleet,FSO Qatar Petroleum Al Shaheen I,1999996.0,9.0,inside_laden → loaded_no_exit. Kpler loaded at FSO Qatar Petroleum Al Shaheen I on 2026-08-22 (In Transit); no SoH exit after that (9d since load end).
-2026-08-31,9588392,Sweden Prosperity,stale_load,inside_laden,loaded_no_exit,clean fleet,FSO Qatar Petroleum Al Shaheen I,1999996.0,9.0,Days since load crossed 7 (4.0 → 9.0).
-2026-08-31,9315161,ROMANIA PROSPERITY,resolved,loaded_no_exit,accounted,clean fleet,Das Island,2000002.0,17.0,loaded_no_exit → accounted. Kpler loaded at Das Island on 2026-08-14 then SoH laden exit on 2026-08-24.
-2026-08-31,9595228,INDONESIA PROSPERITY,resolved,loaded_no_exit,accounted,clean fleet,Al Basrah,1959999.0,16.0,loaded_no_exit → accounted. Kpler loaded at Al Basrah on 2026-08-15 then SoH laden exit on 2026-08-28.
-2026-08-31,9387566,BULGARIA PROSPERITY,resolved,loaded_no_exit,accounted,clean fleet,Ras Tanura,1990662.0,15.0,loaded_no_exit → accounted. Kpler loaded at Ras Tanura on 2026-08-16 then SoH laden exit on 2026-08-23.
-2026-08-31,9220964,ST3,bucket_change,intra_gulf,accounted,clean fleet,Al Basrah,1960049.0,12.0,intra_gulf → accounted. Kpler loaded at Al Basrah on 2026-08-19 then SoH laden exit on 2026-08-30.
-2026-08-31,9329693,KAZIMAH III,resolved,inside_laden,accounted,clean fleet,Mina Al-Ahmadi,1999996.0,11.0,inside_laden → accounted. Kpler loaded at Mina Al-Ahmadi on 2026-08-20 then SoH laden exit on 2026-08-25.
-2026-08-31,9722936,KUWAIT PROSPERITY,resolved,inside_laden,accounted,clean fleet,Al Basrah,979996.0,11.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-08-20 then SoH laden exit on 2026-08-26.
-2026-08-31,9723071,FUJAIRAH ENERGY,resolved,inside_laden,accounted,clean fleet,Das Island,2050000.0,10.0,inside_laden → accounted. Kpler loaded at Das Island on 2026-08-21 then SoH laden exit on 2026-08-25.
-2026-08-31,9783708,QAMRAN,bucket_change,inside_ballast,accounted,clean fleet,Ras Tanura,2080260.0,9.0,inside_ballast → accounted. Kpler loaded at Ras Tanura on 2026-08-22 then SoH laden exit on 2026-08-31.
-2026-08-31,1014876,IMOLA,resolved,inside_loading,accounted,clean fleet,Al Basrah,1054115.0,7.0,inside_loading → accounted. Kpler loaded at Al Basrah on 2026-08-24 then SoH laden exit on 2026-08-27.
-2026-08-31,9228655,LUCIA A,resolved,inside_laden,accounted,clean fleet,Al Basrah,980002.0,6.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-08-25 then SoH laden exit on 2026-08-27.
-2026-08-31,9419618,NISSOS HERACLEA,resolved,inside_laden,accounted,clean fleet,Al Basrah,1959999.0,6.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-08-25 then SoH laden exit on 2026-08-27.
-2026-08-31,9853589,QASBA,resolved,inside_laden,accounted,clean fleet,Juaymah,1859997.0,6.0,inside_laden → accounted. Kpler loaded at Juaymah on 2026-08-25 then SoH laden exit on 2026-08-31.
-2026-08-31,9410997,Plata East,sts_flag,,unknown_partner,clean fleet,Fujairah Light.,2002700.0,81.0,"STS — → unknown_partner (Gulf of Oman, <NA>)"
-2026-08-31,9909807,Grand Ambition,sts_flag,,giver_no_soh,clean fleet,ADCOP Fujairah,769099.0,42.0,"STS — → giver_no_soh (Fujairah Light, Suriname Prosperity)"
-2026-08-31,9323936,Plata Singapore,sts_flag,giver_no_soh,,clean fleet,Fujairah Light.,2054616.0,10.0,STS giver_no_soh → —
-2026-08-31,9327114,BAHAMAS PROSPERITY,bucket_change,accounted,inside_ballast,clean fleet,Al Basrah,1959999.0,42.0,accounted → inside_ballast. Last SoH event is entry on 2026-08-27 ballast/unknown; no Kpler crude load yet.
-2026-08-31,9418066,PERU PROSPERITY,bucket_change,accounted,inside_ballast,clean fleet,Al Basrah,1959999.0,32.0,accounted → inside_ballast. Last SoH event is entry on 2026-08-27 ballast/unknown; no Kpler crude load yet.
-2026-08-31,9391775,BASRAH ENERGY,bucket_change,accounted,inside_ballast,clean fleet,Das Island,1996461.0,27.0,accounted → inside_ballast. Last SoH event is entry on 2026-08-27 ballast/unknown; no Kpler crude load yet.
-2026-08-31,9534042,ALGERIA PROSPERITY,bucket_change,accounted,inside_ballast,clean fleet,Juaymah,1991070.0,17.0,accounted → inside_ballast. Last SoH event is entry on 2026-08-27 ballast/unknown; no Kpler crude load yet.
-2026-08-31,9856074,NISSOS KEROS,bucket_change,accounted,inside_ballast,clean fleet,Al Basrah,999998.0,17.0,accounted → inside_ballast. Last SoH event is entry on 2026-08-27 ballast/unknown; no Kpler crude load yet.
-2026-08-31,9419967,SINGAPORE PROSPERITY,bucket_change,accounted,inside_ballast,clean fleet,Juaymah,999998.0,15.0,accounted → inside_ballast. Last SoH event is entry on 2026-08-29 ballast/unknown; no Kpler crude load yet.
-2026-08-31,9514561,Panama Prosperity,resolved,loaded_no_exit,intra_gulf,clean fleet,Al Basrah,1959999.0,21.0,loaded_no_exit → intra_gulf. Kpler dest looks intra-gulf (Jebel Dhanna); no SoH exit required.
-2026-08-31,9853266,Navig8 Perseverance,resolved,inside_laden,intra_gulf,clean fleet,Das Island,749324.0,7.0,inside_laden → intra_gulf. Kpler dest looks intra-gulf (Jebel Dhanna); no SoH exit required.
-2026-08-31,9398072,Croatia Prosperity,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
-2026-08-31,9501150,Caribbean Loyalty,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
-2026-08-31,9893228,On Phoenix,dropped,inside_laden,,clean fleet,Ras Tanura,709993.0,1.0,Left the universe (no longer inside / no crude load or exit in window).
+2026-09-14,9329693,Kazimah III,bucket_change,accounted,inside_laden,clean fleet,Mina Al-Ahmadi,2000002.0,7.0,accounted → inside_laden. Kpler loaded at Mina Al-Ahmadi on 2026-09-07 (In Transit); no SoH exit after that (7d since load end).
+2026-09-14,9315159,Cameroon Prosperity,bucket_change,accounted,inside_laden,clean fleet,Das Island,2120131.0,6.0,accounted → inside_laden. Kpler loaded at Das Island on 2026-09-08 (In Transit); no SoH exit after that (6d since load end).
+2026-09-14,9387566,Bulgaria Prosperity,bucket_change,accounted,inside_laden,clean fleet,Ras Tanura,2000002.0,5.0,accounted → inside_laden. Kpler loaded at Ras Tanura on 2026-09-09 (In Transit); no SoH exit after that (5d since load end).
+2026-09-14,9414931,Tanzania Prosperity,bucket_change,loaded_no_exit,inside_laden,clean fleet,Juaymah,999998.0,5.0,loaded_no_exit → inside_laden. Kpler loaded at Juaymah on 2026-09-09 (In Transit); no SoH exit after that (5d since load end).
+2026-09-14,9568809,Tunisia Prosperity,bucket_change,outside_other,inside_laden,clean fleet,Juaymah,2000002.0,5.0,outside_other → inside_laden. Kpler loaded at Juaymah on 2026-09-09 (In Transit); no SoH exit after that (5d since load end).
+2026-09-14,9568809,Tunisia Prosperity,sts_flag,giver_no_soh,,clean fleet,Juaymah,2000002.0,5.0,STS giver_no_soh → —
+2026-09-14,9653434,Al Kout,bucket_change,inside_ballast,inside_laden,clean fleet,Mina Al-Ahmadi,2000002.0,5.0,inside_ballast → inside_laden. Kpler loaded at Mina Al-Ahmadi on 2026-09-09 (In Transit); no SoH exit after that (5d since load end).
+2026-09-14,9854507,Das,bucket_change,accounted,inside_laden,clean fleet,Al Basrah,1996429.0,5.0,accounted → inside_laden. Kpler loaded at Al Basrah on 2026-09-09 (In Transit); no SoH exit after that (5d since load end).
+2026-09-14,9722936,Kuwait Prosperity,bucket_change,accounted,inside_laden,clean fleet,Juaymah,1999612.0,3.0,accounted → inside_laden. Kpler loaded at Juaymah on 2026-09-11 (In Transit); no SoH exit after that (3d since load end).
+2026-09-14,9830795,Ajwad,bucket_change,inside_ballast,inside_laden,clean fleet,Ras Tanura,2000002.0,3.0,inside_ballast → inside_laden. Kpler loaded at Ras Tanura on 2026-09-11 (In Transit); no SoH exit after that (3d since load end).
+2026-09-14,9835836,Marlin Santorini,bucket_change,inside_ballast,inside_laden,clean fleet,FSO Qatar Petroleum Al Shaheen I,1059405.0,3.0,inside_ballast → inside_laden. Kpler loaded at FSO Qatar Petroleum Al Shaheen I on 2026-09-11 (In Transit); no SoH exit after that (3d since load end).
+2026-09-14,9653410,Al Derwazah,bucket_change,loaded_no_exit,inside_laden,clean fleet,Mina Al-Ahmadi,2000002.0,2.0,loaded_no_exit → inside_laden. Kpler loaded at Mina Al-Ahmadi on 2026-09-12 (In Transit); no SoH exit after that (2d since load end).
+2026-09-14,9329796,Kiku,bucket_change,exit_no_load,inside_laden,clean fleet,Al Basrah,1959999.0,1.0,exit_no_load → inside_laden. Kpler loaded at Al Basrah on 2026-09-13 (In Transit); no SoH exit after that (1d since load end).
+2026-09-14,9384203,Rain Cubic,new_vessel,,inside_laden,clean fleet,Al Basrah,1959999.0,1.0,First seen in inside_laden.
+2026-09-14,9529956,Jamaica Prosperity,bucket_change,accounted,inside_laden,clean fleet,Juaymah,2135000.0,1.0,accounted → inside_laden. Kpler loaded at Juaymah on 2026-09-13 (In Transit); no SoH exit after that (1d since load end).
+2026-09-14,9740330,Fiji Prosperity,bucket_change,accounted,inside_laden,clean fleet,Juaymah,2135290.0,1.0,accounted → inside_laden. Kpler loaded at Juaymah on 2026-09-13 (In Transit); no SoH exit after that (1d since load end).
+2026-09-14,9831294,Navig8 Precision,new_vessel,,inside_laden,clean fleet,Umm Lulu,749324.0,1.0,First seen in inside_laden.
+2026-09-14,9267118,Felicity,new_vessel,,inside_laden,clean fleet,Al Basrah,1959999.0,0.0,First seen in inside_laden.
+2026-09-14,9315070,Myanmar Prosperity,bucket_change,inside_ballast,inside_laden,clean fleet,Juaymah,2000002.0,0.0,inside_ballast → inside_laden. Kpler loaded at Juaymah on 2026-09-14 (In Transit); no SoH exit after that (0d since load end).
+2026-09-14,9439058,Norns,new_vessel,,inside_laden,clean fleet,Al Basrah,1959999.0,0.0,First seen in inside_laden.
+2026-09-14,9723071,Fujairah Energy,bucket_change,accounted,inside_laden,clean fleet,Das Island,2000002.0,0.0,accounted → inside_laden. Kpler loaded at Das Island on 2026-09-14 (In Transit); no SoH exit after that (0d since load end).
+2026-09-14,9845685,Nissos Rhenia,bucket_change,bypass,inside_laden,clean fleet,Al Basrah,1959999.0,0.0,bypass → inside_laden. Never in the SoH crossing file. Kpler loaded at Al Basrah on 2026-09-14 (In Transit); no SoH exit after that (0d since load end).
+2026-09-14,9404950,Ottoman Equity,bucket_change,accounted,load_without_reentry,clean fleet,Halul Island,662902.0,8.0,accounted → load_without_reentry. Last SoH event was exit on 2026-09-06; Kpler then shows an inside-gulf load at Halul Island on 2026-09-06 with no re-entry in the crossing file.
+2026-09-14,9391775,Basrah Energy,bucket_change,inside_ballast,load_without_reentry,clean fleet,Al Basrah,1959999.0,1.0,inside_ballast → load_without_reentry. Last SoH event was exit on 2026-09-02; Kpler then shows an inside-gulf load at Al Basrah on 2026-09-13 with no re-entry in the crossing file.
+2026-09-14,9212759,Olym,bucket_change,inside_laden,loaded_no_exit,dark fleet,Kharg Island,1074614.0,21.0,inside_laden → loaded_no_exit. Kpler loaded at Kharg Island on 2026-08-24 (In Transit); no SoH exit after that (21d since load end).
+2026-09-14,9212759,Olym,stale_load,inside_laden,loaded_no_exit,dark fleet,Kharg Island,1074614.0,21.0,Days since load crossed 7 (7.0 → 21.0).
+2026-09-14,9723112,Greece Prosperity,bucket_change,inside_laden,loaded_no_exit,clean fleet,Das Island,2000002.0,21.0,inside_laden → loaded_no_exit. Kpler loaded at Das Island on 2026-08-24 (In Transit); no SoH exit after that (21d since load end).
+2026-09-14,9723112,Greece Prosperity,stale_load,inside_laden,loaded_no_exit,clean fleet,Das Island,2000002.0,21.0,Days since load crossed 7 (7.0 → 21.0).
+2026-09-14,9226968,Sarak,bucket_change,inside_laden,loaded_no_exit,dark fleet,Kharg Island,989997.0,20.0,inside_laden → loaded_no_exit. Kpler loaded at Kharg Island on 2026-08-25 (In Transit); no SoH exit after that (20d since load end).
+2026-09-14,9226968,Sarak,stale_load,inside_laden,loaded_no_exit,dark fleet,Kharg Island,989997.0,20.0,Days since load crossed 7 (6.0 → 20.0).
+2026-09-14,9534793,Al Salmi,bucket_change,inside_laden,loaded_no_exit,clean fleet,Mina Al-Ahmadi,1979994.0,20.0,inside_laden → loaded_no_exit. Kpler loaded at Mina Al-Ahmadi on 2026-08-25 (Delivered); no SoH exit after that (20d since load end).
+2026-09-14,9534793,Al Salmi,stale_load,inside_laden,loaded_no_exit,clean fleet,Mina Al-Ahmadi,1979994.0,20.0,Days since load crossed 7 (6.0 → 20.0).
+2026-09-14,9830800,Nafees,bucket_change,inside_laden,loaded_no_exit,clean fleet,Ras Tanura,2128660.0,19.0,inside_laden → loaded_no_exit. Kpler loaded at Ras Tanura on 2026-08-26 (In Transit); no SoH exit after that (19d since load end).
+2026-09-14,9830800,Nafees,stale_load,inside_laden,loaded_no_exit,clean fleet,Ras Tanura,2128660.0,19.0,Days since load crossed 7 (5.0 → 19.0).
+2026-09-14,9653422,Al Yarmouk,bucket_change,inside_laden,loaded_no_exit,clean fleet,Mina Al-Ahmadi,2000002.0,18.0,inside_laden → loaded_no_exit. Kpler loaded at Mina Al-Ahmadi on 2026-08-27 (In Transit); no SoH exit after that (18d since load end).
+2026-09-14,9653422,Al Yarmouk,stale_load,inside_laden,loaded_no_exit,clean fleet,Mina Al-Ahmadi,2000002.0,18.0,Days since load crossed 7 (6.0 → 18.0).
+2026-09-14,9854715,Sidr,bucket_change,inside_laden,loaded_no_exit,clean fleet,Juaymah,2000002.0,18.0,inside_laden → loaded_no_exit. Kpler loaded at Juaymah on 2026-08-27 (In Transit); no SoH exit after that (18d since load end).
+2026-09-14,9854715,Sidr,stale_load,inside_laden,loaded_no_exit,clean fleet,Juaymah,2000002.0,18.0,Days since load crossed 7 (4.0 → 18.0).
+2026-09-14,9686637,Front Cheetah,bucket_change,inside_laden,loaded_no_exit,clean fleet,Fateh,743468.0,15.0,inside_laden → loaded_no_exit. Kpler loaded at Fateh on 2026-08-30 (Delivered); no SoH exit after that (15d since load end).
+2026-09-14,9686637,Front Cheetah,stale_load,inside_laden,loaded_no_exit,clean fleet,Fateh,743468.0,15.0,Days since load crossed 7 (1.0 → 15.0).
+2026-09-14,9854703,Zaynah,bucket_change,inside_ballast,loaded_no_exit,clean fleet,Ras Tanura,2000002.0,14.0,inside_ballast → loaded_no_exit. Kpler loaded at Ras Tanura on 2026-08-31 (In Transit); no SoH exit after that (14d since load end).
+2026-09-14,9418066,Peru Prosperity,bucket_change,inside_ballast,loaded_no_exit,clean fleet,Ras Tanura,2000002.0,13.0,inside_ballast → loaded_no_exit. Kpler loaded at Ras Tanura on 2026-09-01 (In Transit); no SoH exit after that (13d since load end).
+2026-09-14,9595216,Cyprus Prosperity,bucket_change,accounted,loaded_no_exit,clean fleet,Zirku,1999996.0,11.0,accounted → loaded_no_exit. Kpler loaded at Zirku on 2026-09-03 (In Transit); no SoH exit after that (11d since load end).
+2026-09-14,9389253,Noble,bucket_change,accounted,loaded_no_exit,clean fleet,Al Basrah,1980000.0,10.0,accounted → loaded_no_exit. Kpler loaded at Al Basrah on 2026-09-04 (In Transit); no SoH exit after that (10d since load end).
+2026-09-14,9534042,Algeria Prosperity,bucket_change,inside_ballast,loaded_no_exit,clean fleet,Al Basrah,1960181.0,10.0,inside_ballast → loaded_no_exit. Kpler loaded at Al Basrah on 2026-09-04 (PortCall); no SoH exit after that (10d since load end).
+2026-09-14,9853591,Rawaq,new_vessel,,loaded_no_exit,clean fleet,Juaymah,1994454.0,10.0,First seen in loaded_no_exit.
+2026-09-14,9282041,KAVIZ,resolved,loaded_no_exit,accounted,dark fleet,Kharg Island,779772.0,131.0,loaded_no_exit → accounted. Kpler loaded at Kharg Island on 2026-05-06 then SoH laden exit on 2026-08-04.
+2026-09-14,9406166,GRAND LADY,resolved,exit_no_load,accounted,clean fleet,Al Basrah,935106.0,58.0,exit_no_load → accounted. Kpler loaded at Al Basrah on 2026-07-18 then SoH laden exit on 2026-08-04.
+2026-09-14,9406166,GRAND LADY,sts_flag,giver_after_exit,unknown_partner,clean fleet,Al Basrah,935106.0,58.0,"STS giver_after_exit → unknown_partner (Gulf of Oman, <NA>)"
+2026-09-14,9376751,FINLAND PROSPERITY,resolved,loaded_no_exit,accounted,clean fleet,Al Basrah,1927877.0,44.0,loaded_no_exit → accounted. Kpler loaded at Al Basrah on 2026-08-01 then SoH laden exit on 2026-09-09.
+2026-09-14,9332535,SEA V,resolved,loaded_no_exit,accounted,clean fleet,Al Basrah,995532.0,29.0,loaded_no_exit → accounted. Kpler loaded at Al Basrah on 2026-08-16 then SoH laden exit on 2026-09-01.
+2026-09-14,9945318,ON PRIDE,bucket_change,inside_ballast,accounted,clean fleet,Ras Tanura,744122.0,28.0,inside_ballast → accounted. Kpler loaded at Ras Tanura on 2026-08-17 then SoH laden exit on 2026-09-12.
+2026-09-14,9588392,SWEDEN PROSPERITY,resolved,loaded_no_exit,accounted,clean fleet,FSO Qatar Petroleum Al Shaheen I,1999996.0,23.0,loaded_no_exit → accounted. Kpler loaded at FSO Qatar Petroleum Al Shaheen I on 2026-08-22 then SoH laden exit on 2026-09-03.
+2026-09-14,9534779,DAR SALWA,bucket_change,inside_ballast,accounted,clean fleet,Mina Al-Ahmadi,2000002.0,22.0,inside_ballast → accounted. Kpler loaded at Mina Al-Ahmadi on 2026-08-23 then SoH laden exit on 2026-08-28.
+2026-09-14,9508859,ROTTERDAM ENERGY,resolved,inside_laden,accounted,clean fleet,Al Basrah,1986825.0,20.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-08-25 then SoH laden exit on 2026-09-07.
+2026-09-14,9534004,EGYPT PROSPERITY,resolved,inside_laden,accounted,clean fleet,Al Basrah,965416.0,19.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-08-26 then SoH laden exit on 2026-09-02.
+2026-09-14,9310654,HESTIA,resolved,inside_laden,accounted,clean fleet,Al Basrah,1011728.0,18.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-08-27 then SoH laden exit on 2026-09-01.
+2026-09-14,9597240,MONACO PROSPERITY,resolved,inside_laden,accounted,clean fleet,Al Basrah,2015299.0,18.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-08-27 then SoH laden exit on 2026-09-02.
+2026-09-14,9830812,MAJRA,resolved,inside_laden,accounted,clean fleet,Ras Tanura,2000002.0,18.0,inside_laden → accounted. Kpler loaded at Ras Tanura on 2026-08-27 then SoH laden exit on 2026-09-11.
+2026-09-14,9532757,SENEGAL PROSPERITY,resolved,inside_laden,accounted,clean fleet,Juaymah,1999996.0,17.0,inside_laden → accounted. Kpler loaded at Juaymah on 2026-08-28 then SoH laden exit on 2026-09-04.
+2026-09-14,9327554,MERSIN PROSPERITY,resolved,inside_laden,accounted,clean fleet,Al Basrah,1959999.0,16.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-08-29 then SoH laden exit on 2026-09-03.
+2026-09-14,9243150,GRIT,resolved,inside_laden,accounted,clean fleet,Halul Island,1200001.0,15.0,inside_laden → accounted. Kpler loaded at Halul Island on 2026-08-30 then SoH laden exit on 2026-09-08.
+2026-09-14,9327114,BAHAMAS PROSPERITY,bucket_change,inside_ballast,accounted,clean fleet,Al Basrah,1915039.0,15.0,inside_ballast → accounted. Kpler loaded at Al Basrah on 2026-08-30 then SoH laden exit on 2026-09-08.
+2026-09-14,9384617,MONGOLIA PROSPERITY,resolved,inside_laden,accounted,clean fleet,Al Basrah,1924229.0,15.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-08-30 then SoH laden exit on 2026-09-03.
+2026-09-14,9753363,PHOTINI,resolved,inside_laden,accounted,clean fleet,Mina Al-Ahmadi,532250.0,15.0,inside_laden → accounted. Kpler loaded at Mina Al-Ahmadi on 2026-08-30 then SoH laden exit on 2026-09-07.
+2026-09-14,9845697,NISSOS DESPOTIKO,resolved,inside_laden,accounted,clean fleet,Al Basrah,1078073.0,15.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-08-30 then SoH laden exit on 2026-09-07.
+2026-09-14,9419967,SINGAPORE PROSPERITY,bucket_change,inside_ballast,accounted,clean fleet,FSO Qatar Petroleum Al Shaheen II,2021645.0,13.0,inside_ballast → accounted. Kpler loaded at FSO Qatar Petroleum Al Shaheen II on 2026-09-01 then SoH laden exit on 2026-09-12.
+2026-09-14,9772345,SAMOS,bucket_change,inside_ballast,accounted,clean fleet,Al Basrah,1017697.0,12.0,inside_ballast → accounted. Kpler loaded at Al Basrah on 2026-09-02 then SoH laden exit on 2026-09-04.
+2026-09-14,9315082,ERECTER,resolved,inside_laden,accounted,clean fleet,Al Basrah,1946652.0,11.0,inside_laden → accounted. Kpler loaded at Al Basrah on 2026-09-03 then SoH laden exit on 2026-09-07.
+2026-09-14,9596947,BAHRAIN PROSPERITY,resolved,loaded_no_exit,accounted,clean fleet,Zirku,1999996.0,11.0,loaded_no_exit → accounted. Kpler loaded at Zirku on 2026-09-03 then SoH laden exit on 2026-09-06.
+2026-09-14,9856074,NISSOS KEROS,bucket_change,inside_ballast,accounted,clean fleet,Al Basrah,2002266.0,9.0,inside_ballast → accounted. Kpler loaded at Al Basrah on 2026-09-05 then SoH laden exit on 2026-09-08.
+2026-09-14,9732541,GHANA PROSPERITY,bucket_change,bypass,accounted,clean fleet,Juaymah,1994882.0,8.0,bypass → accounted. Kpler loaded at Juaymah on 2026-09-06 then SoH laden exit on 2026-09-08.
+2026-09-14,1024998,SIMI,bucket_change,bypass,accounted,clean fleet,Dubai Light.,774992.0,6.0,bypass → accounted. Kpler loaded at Dubai Light. on 2026-09-08 then SoH laden exit on 2026-09-10.
+2026-09-14,9385843,PORTUGAL PROSPERITY,resolved,inside_laden,accounted,clean fleet,Ras Tanura,1999996.0,5.0,inside_laden → accounted. Kpler loaded at Ras Tanura on 2026-09-09 then SoH laden exit on 2026-09-12.
+2026-09-14,9411032,TOGO PROSPERITY,resolved,inside_laden,accounted,clean fleet,Das Island,2000002.0,5.0,inside_laden → accounted. Kpler loaded at Das Island on 2026-09-09 then SoH laden exit on 2026-09-12.
+2026-09-14,9421415,SILVER SHINE,bucket_change,bypass,accounted,clean fleet,Al Basrah,1980000.0,5.0,bypass → accounted. Kpler loaded at Al Basrah on 2026-09-09 then SoH laden exit on 2026-09-13.
+2026-09-14,9653408,AL FUNTAS,resolved,loaded_no_exit,accounted,clean fleet,Mina Al-Ahmadi,2000002.0,5.0,loaded_no_exit → accounted. Kpler loaded at Mina Al-Ahmadi on 2026-09-09 then SoH laden exit on 2026-09-12.
+2026-09-14,9398060,New Paradise,sts_flag,,giver_no_soh,clean fleet,ADCOP Fujairah,844444.0,149.0,"STS — → giver_no_soh (Fujairah Light, Ghana Prosperity)"
+2026-09-14,9878838,Silverstone,sts_flag,,unknown_partner,clean fleet,Fujairah Light.,1996429.0,95.0,"STS — → unknown_partner (Gulf of Oman, <NA>)"
+2026-09-14,9733961,Dht Leopard,sts_flag,,giver_no_soh,clean fleet,ADCOP Fujairah,1849996.0,88.0,"STS — → giver_no_soh (Fujairah Light, Caribbean Loyalty)"
+2026-09-14,9530228,Lucky Pioneer,sts_flag,,unknown_partner,clean fleet,Mina Al Fahal,2011041.0,80.0,"STS — → unknown_partner (Gulf of Oman, <NA>)"
+2026-09-14,9831816,Olympic Lyra,sts_flag,,unknown_partner,clean fleet,Mina Al Fahal,2126509.0,59.0,"STS — → unknown_partner (Gulf of Oman, <NA>)"
+2026-09-14,1097775,Aristotelis II,sts_flag,giver_no_soh,unknown_partner,clean fleet,Sohar Light.,2000002.0,57.0,"STS giver_no_soh → unknown_partner (Gulf of Oman, <NA>)"
+2026-09-14,9441245,Gulf Loyalty,sts_flag,giver_no_soh,,clean fleet,Fujairah Light.,2000002.0,19.0,STS giver_no_soh → —
+2026-09-14,9410997,Plata East,sts_flag,unknown_partner,giver_no_soh,clean fleet,Sohar Light.,1903969.0,14.0,"STS unknown_partner → giver_no_soh (Sohar Light, Tanzania Prosperity)"
+2026-09-14,9851830,Hili,sts_flag,giver_no_soh,,clean fleet,Sohar Light.,1996429.0,14.0,STS giver_no_soh → —
+2026-09-14,9458614,New Vista,sts_flag,,giver_no_soh,clean fleet,Fujairah Light.,1990800.0,11.0,"STS — → giver_no_soh (Fujairah Light, Myanmar Prosperity)"
+2026-09-14,9503237,Samail,sts_flag,,giver_no_soh,clean fleet,Sohar Light.,1027308.0,10.0,"STS — → giver_no_soh (Sohar Light, Gulf Loyalty)"
+2026-09-14,9375238,Ocean Loyalty,sts_flag,,giver_no_soh,clean fleet,Fujairah Light.,1996461.0,9.0,"STS — → giver_no_soh (Fujairah Light, Bahamas Prosperity)"
+2026-09-14,9876440,Seaduchess,sts_flag,,giver_no_soh,clean fleet,Sohar Light.,2002266.0,5.0,"STS — → giver_no_soh (Sohar Light, Nissos Keros)"
+2026-09-14,9761360,Maran Hercules,sts_flag,,giver_no_soh,clean fleet,Fujairah Light.,999998.0,2.0,"STS — → giver_no_soh (Fujairah Light, Ellie)"
+2026-09-14,9384227,EMERALD SHINE,bucket_change,accounted,inside_ballast,clean fleet,Ras Tanura,2131736.0,76.0,accounted → inside_ballast. Last SoH event is entry on 2026-09-11 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9830824,UQAB,bucket_change,accounted,inside_ballast,clean fleet,Juaymah,502291.0,74.0,accounted → inside_ballast. Last SoH event is entry on 2026-09-10 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9722924,SPAIN B,bucket_change,accounted,inside_ballast,clean fleet,Juaymah,2055742.0,63.0,accounted → inside_ballast. Last SoH event is entry on 2026-09-10 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9329708,AL JABRIYAH II,bucket_change,accounted,inside_ballast,clean fleet,Mina Al-Ahmadi,2000002.0,40.0,accounted → inside_ballast. Last SoH event is entry on 2026-08-29 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9623685,ANGOLA B,bucket_change,accounted,inside_ballast,clean fleet,Al Basrah,1954741.0,36.0,accounted → inside_ballast. Last SoH event is entry on 2026-09-11 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9514561,PANAMA PROSPERITY,bucket_change,intra_gulf,inside_ballast,clean fleet,Al Basrah,1920430.0,32.0,intra_gulf → inside_ballast. Last SoH event is entry on 2026-09-09 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9220964,ST3,bucket_change,accounted,inside_ballast,clean fleet,Al Basrah,1140688.0,26.0,accounted → inside_ballast. Last SoH event is entry on 2026-09-06 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9419618,NISSOS HERACLEA,bucket_change,accounted,inside_ballast,clean fleet,Al Basrah,2028998.0,20.0,accounted → inside_ballast. Last SoH event is entry on 2026-09-11 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9398072,CROATIA PROSPERITY,bucket_change,outside_other,inside_ballast,clean fleet,Fujairah Light.,1995467.0,17.0,outside_other → inside_ballast. Last SoH event is entry on 2026-09-08 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9398072,CROATIA PROSPERITY,sts_flag,giver_no_soh,,clean fleet,Fujairah Light.,1995467.0,17.0,STS giver_no_soh → —
+2026-09-14,9780263,FRONT POLLUX,bucket_change,bypass,inside_ballast,clean fleet,ADCOP Fujairah,483315.0,17.0,bypass → inside_ballast. Last SoH event is entry on 2026-09-08 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9340635,TORKEL,resolved,exit_no_load,inside_ballast,clean fleet,,0.0,,exit_no_load → inside_ballast. Last SoH event is entry on 2026-08-27 ballast/unknown; no Kpler crude load yet.
+2026-09-14,9302994,Orinocco,resolved,inside_laden,intra_gulf,clean fleet,Ras Tanura,937181.0,21.0,inside_laden → intra_gulf. Kpler dest looks intra-gulf (Ruwais Refinery); no SoH exit required.
+2026-09-14,1028736,Fearless Warrior,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,1033808,Samothraki,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,1037139,Eburones,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,1116038,Front Clyde,sts_flag,unknown_partner,giver_no_soh,clean fleet,,,,"STS unknown_partner → giver_no_soh (Sohar Light, Samoa Prosperity)"
+2026-09-14,9297486,Desh Ujaala,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9337183,Cosjade Lake,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9353797,Plata South,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9360453,Mardan,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9378369,Tianlong,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9389758,Xin Tong Yang,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9389760,Xin Run Yang,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9394507,Spring Splendor,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9400679,Lucky Carrier,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9404924,C.Galaxy,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9404924,C.Galaxy,sts_flag,unknown_partner,giver_no_soh,clean fleet,,,,"STS unknown_partner → giver_no_soh (Sohar Light, Dar Salwa)"
+2026-09-14,9424209,Oriental Ark,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9439670,Captain A Stellatos,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9513763,Nave Synergy,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9527295,Maran Thaleia,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9529487,Lipari,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9562697,Gassan,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9585194,Cosgold Lake,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9603207,He An Hai,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9633446,Novo,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9686340,New Achievement,sts_flag,giver_no_soh,unknown_partner,clean fleet,,,,"STS giver_no_soh → unknown_partner (Gulf of Oman, <NA>)"
+2026-09-14,9723588,Yuan Hua Hu,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9728693,Guyana Prosperity,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9750062,Faithful Warrior,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9770505,Maran Athena,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9779604,Sea Pearl,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9783722,Seatriumph,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9783904,Pm Monarch,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9792474,Elandra Eagle,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9792474,Elandra Eagle,sts_flag,,unknown_partner,clean fleet,,,,"STS — → unknown_partner (Gulf of Oman, <NA>)"
+2026-09-14,9792541,Fontana,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9810393,Maran Atalanta,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9829370,Universal Innovator,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9829643,Bayraq,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9844277,Olympic Life,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9845221,V.Advance,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9845221,V.Advance,sts_flag,,giver_no_soh,clean fleet,,,,"STS — → giver_no_soh (Fujairah Light, Fujairah Energy)"
+2026-09-14,9851854,Universal Challenger,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9855331,Front Eira,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9858046,Maran Mars,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9876414,Nave Allegro,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9905320,Africa,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9905344,Oceania,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9931329,G.Dream,bucket_change,bypass,outside_other,clean fleet,,,,bypass → outside_other. GoO STS with no SoH tape and no inside-gulf Kpler load.
+2026-09-14,9934319,Popi P,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9941867,Angeliki Light,new_vessel,,outside_other,clean fleet,,,,First seen in outside_other.
+2026-09-14,9390927,KERALA,dropped,exit_no_load,,clean fleet,,510468.0,,Left the universe (no longer inside / no crude load or exit in window).
+2026-09-14,9258674,Eni,dropped,inside_laden,,dark fleet,Kharg Island Light.,314062.0,2.0,Left the universe (no longer inside / no crude load or exit in window).
+2026-09-14,9299446,Bellagio,dropped,inside_laden,,dark fleet,Dubai Light.,207393.0,0.0,Left the universe (no longer inside / no crude load or exit in window).
+2026-09-14,9501150,Caribbean Loyalty,dropped,outside_other,,clean fleet,,,,Left the universe (no longer inside / no crude load or exit in window).

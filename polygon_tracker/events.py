@@ -39,6 +39,7 @@ EVENT_COLUMNS = [
     "cargo_product",
     "loading_state",
     "volume_bbl",
+    "deadweight",
     "origin_country",
     "destination_country",
     "destination",
@@ -142,6 +143,10 @@ def classify_outbound_direction(
 
 
 def _meta_from_row(row: pd.Series) -> dict:
+    # Prefer Kpler deadweight; BBG dumps often label the same field `dwt`.
+    dwt = row.get("deadweight")
+    if dwt is None or (isinstance(dwt, float) and pd.isna(dwt)):
+        dwt = row.get("dwt")
     return {
         "vessel_name": row.get("vessel_name") or "",
         "heading": row.get("heading"),
@@ -149,6 +154,7 @@ def _meta_from_row(row: pd.Series) -> dict:
         "cargo_product": row.get("cargo_product"),
         "loading_state": row.get("loading_state"),
         "volume_bbl": row.get("volume_bbl"),
+        "deadweight": dwt,
         "origin_country": row.get("origin_country"),
         "destination_country": row.get("destination_country"),
         "destination": row.get("destination"),
