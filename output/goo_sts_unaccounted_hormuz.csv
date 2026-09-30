@@ -1,41 +1,56 @@
 event_date,event_ts,component,vessel,vessel_imo,counterparty,counterparty_imo,sts_zone,grade,origin_bucket,volume_bbl,notes
-2026-09-14,2026-09-14 00:00:00,unknown_partner_not_soh,Vieira,9234654,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-12,2026-09-12 00:01:00,unknown_partner_not_soh,Lucky Pioneer,9530228,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-12,2026-09-12 00:00:00,unknown_partner_not_soh,Front Eira,9855331,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-12,2026-09-12 00:00:00,unknown_partner_not_soh,Lipari,9529487,,,Gulf of Oman,ME,unknown_mother,999998,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-11,2026-09-11 00:00:00,unknown_partner_not_soh,Silverstone,9878838,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-10,2026-09-10 00:00:00,unknown_partner_not_soh,Supreme,9296418,,,Gulf of Oman,ME,unknown_mother,971983,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-10,2026-09-10 00:00:00,unknown_partner_not_soh,Caribbean Loyalty,9501150,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-10,2026-09-10 00:00:00,unknown_partner_not_soh,Gulf Loyalty,9441245,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-08,2026-09-08 00:00:00,unknown_partner_not_soh,Olympic Lyra,9831816,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-02,2026-09-02 00:00:00,unknown_partner_not_soh,Pm Monarch,9783904,,,Gulf of Oman,ME,unknown_mother,718642,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-02,2026-09-02 00:00:00,unknown_partner_not_soh,Aristotelis II,1097775,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-02,2026-09-02 00:00:00,unknown_partner_not_soh,Elandra Eagle,9792474,,,Gulf of Oman,ME,unknown_mother,1061367,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-02,2026-09-02 00:00:00,unknown_partner_not_soh,Silverstone,9878838,,,Gulf of Oman,Zakum,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-01,2026-09-01 00:00:00,unknown_partner_not_soh,Dht Leopard,9733961,,,Gulf of Oman,Basrah Med.,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-08-28,2026-08-28 00:00:00,unknown_partner_not_soh,Caribbean Loyalty,9501150,,,Gulf of Oman,Zakum,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-08-13,2026-08-13 00:00:00,unknown_partner_not_soh,Advantage Verdict,9933535,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-07-29,2026-07-29 00:00:00,unknown_partner_not_soh,Caspar,9926661,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-07-26,2026-07-26 00:00:00,unknown_partner_not_soh,Front Clyde,1116038,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-07-06,2026-07-06 00:00:00,unknown_partner_not_soh,Maran Artemis,9753002,,,Gulf of Oman,ME,unknown_mother,2154442,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-07-01,2026-07-01 00:00:00,unknown_partner_not_soh,Maran Leo,9602473,,,Gulf of Oman,Kuwait,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-06-30,2026-06-30 00:00:00,unknown_partner_not_soh,Gem No.1,9735361,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-06-24,2026-06-24 00:00:00,unknown_partner_not_soh,Caribbean Glory,9788875,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-06-24,2026-06-24 00:00:00,unknown_partner_not_soh,Front Castor,9780251,,,Gulf of Oman,Murban,unknown_mother,500002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-06-23,2026-06-23 00:00:00,unknown_partner_not_soh,Harbour Splendor,9575096,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
-2026-09-15,2026-09-15 16:18:00,named_sts_giver_not_soh,Caribbean Loyalty,9501150,Adebola Adeline,9427627.0,Fujairah Light,ME,unknown,1000004,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-09-15,2026-09-15 02:59:00,named_sts_giver_not_soh,Plata Singapore,9323936,Fleves,9597006.0,Fujairah Light,Das,unknown,1071607,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-09-14,2026-09-14 00:00:00,named_sts_giver_not_soh,Supreme,9296418,Popi P,9934319.0,Fujairah Light,ME,unknown,971983,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-09-13,2026-09-13 21:59:00,named_sts_giver_not_soh,Caribbean Loyalty,9501150,Dht Leopard,9733961.0,Fujairah Light,ME,unknown,999998,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-09-05,2026-09-05 06:39:00,named_sts_giver_not_soh,Oriental Ark,9424209,Mount Fuji,9509011.0,Fujairah Light,Das,unknown,999998,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-09-05,2026-09-05 02:17:00,named_sts_giver_not_soh,Caribbean Loyalty,9501150,Minerva Marina,9411939.0,Sohar Light,Zakum,unknown,959592,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-09-04,2026-09-04 00:00:00,named_sts_giver_not_soh,Hili,9851830,Tosa,9343388.0,Sohar Light,ME,hormuz_side_load,1996429,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-09-02,2026-09-02 17:59:00,named_sts_giver_not_soh,Oriental Ark,9424209,Archigos,1052878.0,Fujairah Light,Das,unknown,999998,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-08-31,2026-08-31 20:19:00,named_sts_giver_not_soh,Gulf Loyalty,9441245,Samail,9503237.0,Sohar Light,ME,unknown,1027308,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-08-29,2026-08-29 16:19:00,named_sts_giver_not_soh,Gulf Loyalty,9441245,Chios I,9792187.0,Sohar Light,ME,unknown,972694,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-08-26,2026-08-26 18:19:00,named_sts_giver_not_soh,Plata Singapore,9323936,Samail,9503237.0,Sohar Light,Basrah Hy.,unknown,1000922,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-08-16,2026-08-16 02:39:00,named_sts_giver_not_soh,Gulf Loyalty,9441245,Ocean Loyalty,9375238.0,Sohar Light,Basrah Hy.,unknown,671254,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-08-10,2026-08-10 00:59:00,named_sts_giver_not_soh,Gulf Loyalty,9441245,Tamba,9343405.0,Sohar Light,Basrah Hy.,unknown,1291203,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-08-07,2026-08-07 12:18:00,named_sts_giver_not_soh,Baltic Loyalty,9411953,Poliegos,9746621.0,Sohar Light,Basrah Med.,unknown,195826,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-08-07,2026-08-07 12:18:00,named_sts_giver_not_soh,Baltic Loyalty,9411953,Poliegos,9746621.0,Sohar Light,Basrah,unknown,722101,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
-2026-08-06,2026-08-06 22:18:00,named_sts_giver_not_soh,Gelor,9185528,Bobcat,9422457.0,Sohar Light,Urals,unknown,1047096,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-09-27,2026-09-27 00:00:00,unknown_partner_not_soh,UNIVERSAL PARTNER,9837614,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-27,2026-09-27 00:00:00,unknown_partner_not_soh,ATHENS VOYAGER,9337391,,,Gulf of Oman,ME,unknown_mother,716019,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-27,2026-09-27 00:00:00,unknown_partner_not_soh,SEA AVON,1058030,,,Gulf of Oman,ME,unknown_mother,1061367,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-27,2026-09-27 00:00:00,unknown_partner_not_soh,FRONT CROWN,9759757,,,Gulf of Oman,ME,unknown_mother,999998,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-26,2026-09-26 00:00:00,unknown_partner_not_soh,TAMARA,9600889,,,Gulf of Oman,ME,unknown_mother,999998,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-26,2026-09-26 00:00:00,unknown_partner_not_soh,SEA SPLENDOR,9575101,,,Gulf of Oman,ME,unknown_mother,1989932,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-26,2026-09-26 00:00:00,unknown_partner_not_soh,OCEAN LOYALTY,9375238,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-25,2026-09-25 00:00:00,unknown_partner_not_soh,ARCHIGOS,1052878,,,Gulf of Oman,ME,unknown_mother,999998,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-22,2026-09-22 00:00:00,unknown_partner_not_soh,NEW HONOR,9799159,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-21,2026-09-21 00:00:00,unknown_partner_not_soh,HELIOS,9941673,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-21,2026-09-21 00:00:00,unknown_partner_not_soh,LITA,9819870,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-21,2026-09-21 00:00:00,unknown_partner_not_soh,SAGAR1,9302970,,,Gulf of Oman,ME,unknown_mother,702924,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-20,2026-09-20 00:00:00,unknown_partner_not_soh,MARAN ARTEMIS,9753002,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-20,2026-09-20 00:00:00,unknown_partner_not_soh,CARIBBEAN LOYALTY,9501150,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-20,2026-09-20 00:00:00,unknown_partner_not_soh,ARAGONA,9513115,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-12,2026-09-12 00:01:00,unknown_partner_not_soh,LUCKY PIONEER,9530228,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-12,2026-09-12 00:00:00,unknown_partner_not_soh,FRONT EIRA,9855331,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-12,2026-09-12 00:00:00,unknown_partner_not_soh,LIPARI,9529487,,,Gulf of Oman,ME,unknown_mother,999998,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-11,2026-09-11 00:00:00,unknown_partner_not_soh,SILVERSTONE,9878838,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-10,2026-09-10 00:00:00,unknown_partner_not_soh,SUPREME,9296418,,,Gulf of Oman,ME,unknown_mother,971983,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-10,2026-09-10 00:00:00,unknown_partner_not_soh,GULF LOYALTY,9441245,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-10,2026-09-10 00:00:00,unknown_partner_not_soh,CARIBBEAN LOYALTY,9501150,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-08,2026-09-08 00:00:00,unknown_partner_not_soh,OLYMPIC LYRA,9831816,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-02,2026-09-02 00:00:00,unknown_partner_not_soh,ELANDRA EAGLE,9792474,,,Gulf of Oman,ME,unknown_mother,1061367,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-02,2026-09-02 00:00:00,unknown_partner_not_soh,SILVERSTONE,9878838,,,Gulf of Oman,Zakum,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-02,2026-09-02 00:00:00,unknown_partner_not_soh,PM MONARCH,9783904,,,Gulf of Oman,ME,unknown_mother,718642,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-02,2026-09-02 00:00:00,unknown_partner_not_soh,ARISTOTELIS II,1097775,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-01,2026-09-01 00:00:00,unknown_partner_not_soh,DHT LEOPARD,9733961,,,Gulf of Oman,Basrah Med.,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-08-28,2026-08-28 00:00:00,unknown_partner_not_soh,CARIBBEAN LOYALTY,9501150,,,Gulf of Oman,Zakum,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-08-13,2026-08-13 00:00:00,unknown_partner_not_soh,ADVANTAGE VERDICT,9933535,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-07-29,2026-07-29 00:00:00,unknown_partner_not_soh,CASPAR,9926661,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-07-26,2026-07-26 00:00:00,unknown_partner_not_soh,FRONT CLYDE,1116038,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-07-06,2026-07-06 00:00:00,unknown_partner_not_soh,MARAN ARTEMIS,9753002,,,Gulf of Oman,ME,unknown_mother,2154442,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-07-01,2026-07-01 00:00:00,unknown_partner_not_soh,MARAN LEO,9602473,,,Gulf of Oman,Kuwait,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-06-30,2026-06-30 00:00:00,unknown_partner_not_soh,GEM NO.1,9735361,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-06-24,2026-06-24 00:00:00,unknown_partner_not_soh,CARIBBEAN GLORY,9788875,,,Gulf of Oman,ME,unknown_mother,1999996,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-06-24,2026-06-24 00:00:00,unknown_partner_not_soh,FRONT CASTOR,9780251,,,Gulf of Oman,Murban,unknown_mother,500002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-06-23,2026-06-23 00:00:00,unknown_partner_not_soh,HARBOUR SPLENDOR,9575096,,,Gulf of Oman,ME,unknown_mother,2000002,PortCall is_sts with no ShipToShips pair; receiver not in SoH exits
+2026-09-29,2026-09-29 21:38:00,named_sts_giver_not_soh,PLATA SINGAPORE,9323936,ATREBATES,1029869.0,Fujairah Light,ME,unknown,2000002,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-09-28,2026-09-28 10:39:00,named_sts_giver_not_soh,CARIBBEAN LOYALTY,9501150,SPETSA,9337004.0,Sohar Light,ME,unknown,994758,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-09-15,2026-09-15 16:18:00,named_sts_giver_not_soh,CARIBBEAN LOYALTY,9501150,ADEBOLA ADELINE,9427627.0,Fujairah Light,ME,unknown,1000004,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-09-15,2026-09-15 02:59:00,named_sts_giver_not_soh,PLATA SINGAPORE,9323936,FLEVES,9597006.0,Fujairah Light,Das,unknown,1071607,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-09-14,2026-09-14 00:00:00,named_sts_giver_not_soh,SUPREME,9296418,POPI P,9934319.0,Fujairah Light,ME,hormuz_side_load,971983,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-09-13,2026-09-13 21:59:00,named_sts_giver_not_soh,CARIBBEAN LOYALTY,9501150,DHT LEOPARD,9733961.0,Fujairah Light,ME,unknown,999998,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-09-05,2026-09-05 02:17:00,named_sts_giver_not_soh,CARIBBEAN LOYALTY,9501150,MINERVA MARINA,9411939.0,Sohar Light,Zakum,unknown,959592,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-09-04,2026-09-04 00:00:00,named_sts_giver_not_soh,HILI,9851830,TOSA,9343388.0,Sohar Light,ME,hormuz_side_load,1996429,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-09-02,2026-09-02 17:59:00,named_sts_giver_not_soh,ORIENTAL ARK,9424209,ARCHIGOS,1052878.0,Fujairah Light,Das,unknown,999998,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-08-31,2026-08-31 20:19:00,named_sts_giver_not_soh,GULF LOYALTY,9441245,SAMAIL,9503237.0,Sohar Light,ME,unknown,1027308,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-08-29,2026-08-29 16:19:00,named_sts_giver_not_soh,GULF LOYALTY,9441245,CHIOS I,9792187.0,Sohar Light,ME,unknown,972694,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-08-26,2026-08-26 18:19:00,named_sts_giver_not_soh,PLATA SINGAPORE,9323936,SAMAIL,9503237.0,Sohar Light,Basrah Hy.,unknown,1000922,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-08-16,2026-08-16 02:39:00,named_sts_giver_not_soh,GULF LOYALTY,9441245,OCEAN LOYALTY,9375238.0,Sohar Light,Basrah Hy.,unknown,671254,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-08-10,2026-08-10 00:59:00,named_sts_giver_not_soh,GULF LOYALTY,9441245,TAMBA,9343405.0,Sohar Light,Basrah Hy.,unknown,1291203,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-08-07,2026-08-07 12:18:00,named_sts_giver_not_soh,BALTIC LOYALTY,9411953,POLIEGOS,9746621.0,Sohar Light,Basrah Med.,unknown,722101,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-08-07,2026-08-07 12:18:00,named_sts_giver_not_soh,BALTIC LOYALTY,9411953,POLIEGOS,9746621.0,Sohar Light,Basrah,unknown,195826,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
+2026-08-06,2026-08-06 22:18:00,named_sts_giver_not_soh,GELOR,9185528,BOBCAT,9422457.0,Sohar Light,Urals,unknown,1047096,Giver not in SoH exits; receiver also not a known SoH exit; excl. east-coast load
