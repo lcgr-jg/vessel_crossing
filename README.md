@@ -34,6 +34,7 @@ Shared inputs (crossing tapes, OFAC, afra mapping) stay at the project root. Gen
 | `inventory_soh_residual/` | Kayrros COI vs Kpler vs SoH barrel balance |
 | `red_sea_yanbu_bypass/` | Red Sea / Yanbu bypass trace |
 | `polygon_tracker/` | AIS + GeoJSON enter/leave (US blockade AOI; oil/product tankers + Kpler enrich) |
+| `hormuz_incidents/` | IMO Middle East / SoH confirmed-incident scrape + report |
 | `pgsa_kpler_cache/` | PGSA port-call cache |
 
 ## Root notebooks

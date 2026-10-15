@@ -1,0 +1,378 @@
+,IMO,Vessel Name,crossings,exits,entries,first_seen,last_seen,routes,fleet,is_dark_fleet,sanctioned_iran,volume_out_bbl
+400,9508859,ROTTERDAM ENERGY,15,8,7,2026-06-22,2026-10-12,"Dark/Unknown Route, Omani Route",clean fleet,False,False,15894648.0
+353,9419618,ARGOS EXPLORER,14,7,7,2026-06-23,2026-10-03,Dark/Unknown Route,clean fleet,False,False,13986732.0
+453,9595216,CYPRUS PROSPERITY,13,7,6,2026-06-19,2026-10-04,"Dark/Unknown Route, Omani Route",clean fleet,False,False,13800888.0
+473,9653434,AL KOUT,13,6,7,2026-06-22,2026-10-09,Dark/Unknown Route,clean fleet,False,False,11985233.0
+457,9596947,BAHRAIN PROSPERITY,12,6,6,2026-06-20,2026-10-05,"Dark/Unknown Route, Omani Route",clean fleet,False,False,11980596.0
+493,9723071,FUJAIRAH ENERGY,11,6,5,2026-06-19,2026-10-13,Dark/Unknown Route,clean fleet,False,False,12102695.0
+229,9315161,ROMANIA PROSPERITY,11,6,5,2026-07-24,2026-10-08,Dark/Unknown Route,clean fleet,False,False,11991025.0
+423,9534781,UMM AL AISH,11,5,6,2026-07-11,2026-09-24,Dark/Unknown Route,clean fleet,False,False,10088634.0
+576,9854507,DAS,11,5,6,2026-06-26,2026-10-03,"Dark/Unknown Route, Omani Route",clean fleet,False,False,9982150.0
+463,9623685,ANGOLA B,11,5,6,2026-06-17,2026-10-11,"Dark/Unknown Route, Omani Route",clean fleet,False,False,9973109.0
+340,9411032,TOGO PROSPERITY,11,5,6,2026-06-18,2026-10-04,"Dark/Unknown Route, Omani Route",clean fleet,False,False,9796467.0
+451,9595008,BAHRA,11,6,5,2026-06-20,2026-10-02,Dark/Unknown Route,clean fleet,False,False,4338874.0
+235,9321160,KITION M,11,5,6,2026-07-18,2026-10-06,Dark/Unknown Route,clean fleet,False,False,2029966.0
+228,9315159,CAMEROON PROSPERITY,10,5,5,2026-06-23,2026-09-20,"Dark/Unknown Route, Omani Route",clean fleet,False,False,10144142.0
+422,9534779,DAR SALWA,10,5,5,2026-06-25,2026-10-09,Dark/Unknown Route,clean fleet,False,False,10141726.0
+575,9853852,NISSOS KYTHNOS,10,5,5,2026-07-25,2026-10-12,Dark/Unknown Route,clean fleet,False,False,9985249.0
+605,9920758,NISSOS KEA,10,5,5,2026-06-23,2026-09-05,Dark/Unknown Route,clean fleet,False,False,9981186.0
+504,9739501,MOMBASA B,10,5,5,2026-06-20,2026-09-06,"Dark/Unknown Route, Omani Route",clean fleet,False,False,9805405.0
+582,9856696,AL YAMAMAH,10,5,5,2026-06-25,2026-09-14,Dark/Unknown Route,clean fleet,False,False,1640722.0
+425,9534808,AL RIQQA,9,5,4,2026-06-19,2026-10-08,Dark/Unknown Route,clean fleet,False,False,9754117.0
+254,9329796,KIKU,9,4,5,2026-06-18,2026-09-30,Dark/Unknown Route,clean fleet,False,False,8046908.0
+240,9324100,VADIN,9,4,5,2026-06-26,2026-10-07,"Dark/Unknown Route, Omani Route",clean fleet,False,False,8046717.0
+492,9722936,KUWAIT PROSPERITY,9,4,5,2026-06-27,2026-10-08,Dark/Unknown Route,clean fleet,False,False,7894440.0
+321,9391775,BASRAH ENERGY,9,4,5,2026-06-18,2026-10-12,Dark/Unknown Route,clean fleet,False,False,5821691.0
+331,9404950,OTTOMAN EQUITY,9,5,4,2026-06-21,2026-10-12,"Dark/Unknown Route, Omani Route",clean fleet,False,False,5019865.0
+452,9595010,BNEIDER,9,4,5,2026-06-18,2026-10-11,Dark/Unknown Route,clean fleet,False,False,2949444.0
+471,9653410,AL DERWAZAH,8,4,4,2026-06-18,2026-10-07,Dark/Unknown Route,clean fleet,False,False,8000008.0
+580,9856074,NISSOS KEROS,8,4,4,2026-08-06,2026-10-07,Dark/Unknown Route,clean fleet,False,False,7974347.0
+568,9845697,NISSOS DESPOTIKO,8,4,4,2026-08-09,2026-10-07,Dark/Unknown Route,clean fleet,False,False,7796685.0
+552,9828405,AL RUWAIS,8,4,4,2026-06-17,2026-10-04,Dark/Unknown Route,clean fleet,False,False,3014115.0
+559,9831294,NAVIG8 PRECISION,8,4,4,2026-07-01,2026-10-03,Dark/Unknown Route,clean fleet,False,False,2810262.0
+591,9893228,ON PHOENIX,8,4,4,2026-07-29,2026-09-27,Dark/Unknown Route,clean fleet,False,False,2721419.0
+253,9329784,AL SOOR II,8,4,4,2026-07-09,2026-09-22,Dark/Unknown Route,clean fleet,False,False,1906920.0
+105,9241085,YOKO 1,8,4,4,2026-07-10,2026-10-14,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,1254038.0
+183,9290579,NEW VOYAGE,8,4,4,2026-06-17,2026-09-20,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,1072563.0
+124,9256298,ALFONSO,8,4,4,2026-06-23,2026-08-21,Dark/Unknown Route,clean fleet,False,False,756853.0
+176,9287871,AB VICTORY,8,4,4,2026-06-26,2026-09-27,"Dark/Unknown Route, IMO Route, Iranian Route",clean fleet,False,False,83258.0
+251,9329693,KAZIMAH III,7,4,3,2026-06-30,2026-10-08,Dark/Unknown Route,clean fleet,False,False,8228977.0
+470,9653408,AL FUNTAS,7,4,3,2026-06-20,2026-09-28,Dark/Unknown Route,clean fleet,False,False,7924285.0
+141,9267118,FELICITY,7,3,4,2026-08-30,2026-10-09,Dark/Unknown Route,clean fleet,False,False,6024706.0
+354,9419967,SINGAPORE PROSPERITY,7,3,4,2026-08-13,2026-10-08,Dark/Unknown Route,clean fleet,False,False,6021644.0
+505,9740330,FIJI PROSPERITY,7,3,4,2026-08-08,2026-10-06,Dark/Unknown Route,clean fleet,False,False,6000000.0
+314,9389021,ARGENTINA B,7,3,4,2026-06-29,2026-09-16,"Dark/Unknown Route, Omani Route",clean fleet,False,False,5956689.0
+454,9595228,INDONESIA PROSPERITY,7,3,4,2026-08-07,2026-10-09,Dark/Unknown Route,clean fleet,False,False,5943461.0
+494,9723112,GREECE PROSPERITY,7,3,4,2026-08-04,2026-10-08,Dark/Unknown Route,clean fleet,False,False,5934744.0
+346,9414931,TANZANIA PROSPERITY,7,3,4,2026-07-05,2026-10-07,Dark/Unknown Route,clean fleet,False,False,5903968.0
+419,9534004,EGYPT PROSPERITY,7,3,4,2026-07-05,2026-10-05,Dark/Unknown Route,clean fleet,False,False,5886470.0
+174,9285823,KIARA M,7,3,4,2026-06-18,2026-10-09,Dark/Unknown Route,clean fleet,False,False,5883299.0
+83,9228655,LUCIA A,7,4,3,2026-06-23,2026-10-02,Dark/Unknown Route,clean fleet,False,False,4145036.0
+611,9935301,NAVIG8 WOLF,7,4,3,2026-07-02,2026-09-19,"Dark/Unknown Route, Omani Route",clean fleet,False,False,3036526.0
+392,9489039,LIWA V,7,4,3,2026-06-18,2026-10-01,Dark/Unknown Route,clean fleet,False,False,2678837.0
+130,9258466,ASHLEY,7,4,3,2026-06-20,2026-09-25,Dark/Unknown Route,clean fleet,False,False,1561527.0
+171,9284374,CAPETAN ANDREAS,7,3,4,2026-06-28,2026-09-27,Dark/Unknown Route,clean fleet,False,False,1488546.0
+216,9310161,RENAD,7,4,3,2026-06-25,2026-09-14,"Dark/Unknown Route, Omani Route",clean fleet,False,False,1090648.0
+106,9241798,NAVARA,7,4,3,2026-06-18,2026-09-20,Dark/Unknown Route,clean fleet,False,False,1089929.0
+269,9350862,LISA,7,3,4,2026-06-20,2026-10-05,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,721152.0
+151,9273650,SEAWAY,7,4,3,2026-06-22,2026-10-14,Iranian Route,clean fleet,False,False,637976.0
+27,9041643,ARGO MARIS,7,3,4,2026-06-26,2026-09-26,Iranian Route,clean fleet,False,False,20154.0
+252,9329708,AL JABRIYAH II,6,3,3,2026-06-24,2026-08-29,Dark/Unknown Route,clean fleet,False,False,6071509.0
+188,9294575,SAMOA PROSPERITY,6,3,3,2026-08-16,2026-09-25,"Dark/Unknown Route, Omani Route",clean fleet,False,False,6000006.0
+577,9854703,ZAYNAH,6,3,3,2026-06-24,2026-10-08,Dark/Unknown Route,clean fleet,False,False,5999994.0
+225,9315070,MYANMAR PROSPERITY,6,3,3,2026-08-25,2026-10-09,Dark/Unknown Route,clean fleet,False,False,5990798.0
+608,9928009,HAFEET,6,3,3,2026-06-25,2026-09-10,"Dark/Unknown Route, Omani Route",clean fleet,False,False,5989383.0
+292,9377418,BARBADOS PROSPERITY,6,3,3,2026-07-01,2026-10-08,Dark/Unknown Route,clean fleet,False,False,5985911.0
+557,9830824,UQAB,6,3,3,2026-06-29,2026-10-13,Dark/Unknown Route,clean fleet,False,False,5969514.0
+420,9534042,ALGERIA PROSPERITY,6,3,3,2026-08-11,2026-10-10,Dark/Unknown Route,clean fleet,False,False,5951255.0
+472,9653422,AL YARMOUK,6,3,3,2026-06-20,2026-09-21,Dark/Unknown Route,clean fleet,False,False,5932284.0
+380,9470040,AL YAHR,6,3,3,2026-08-20,2026-10-08,Dark/Unknown Route,clean fleet,False,False,5917560.0
+572,9853589,QASBA,6,3,3,2026-06-24,2026-09-24,Dark/Unknown Route,clean fleet,False,False,5859995.0
+290,9376749,SURINAME PROSPERITY,6,3,3,2026-07-01,2026-10-03,Dark/Unknown Route,clean fleet,False,False,5836905.0
+614,9937799,AL BAHYAH,6,3,3,2026-06-26,2026-08-04,"Dark/Unknown Route, Omani Route",clean fleet,False,False,5692806.0
+217,9310654,HESTIA,6,3,3,2026-08-18,2026-10-04,"Dark/Unknown Route, Omani Route",clean fleet,False,False,3971726.0
+4,1024950,PIONEER,6,3,3,2026-07-19,2026-10-04,Dark/Unknown Route,clean fleet,False,False,2328942.0
+474,9653446,AL DASMA,6,3,3,2026-06-30,2026-09-08,Dark/Unknown Route,clean fleet,False,False,2223912.0
+391,9489027,ABU DHABI III,6,3,3,2026-06-17,2026-10-01,Dark/Unknown Route,clean fleet,False,False,1974761.0
+547,9823546,JARNAIN,6,3,3,2026-06-20,2026-10-10,"Dark/Unknown Route, Omani Route",clean fleet,False,False,1965956.0
+250,9328168,AL SALAM II,6,3,3,2026-06-22,2026-08-09,Dark/Unknown Route,clean fleet,False,False,1376607.0
+583,9856713,SIFSAFAH,6,3,3,2026-07-05,2026-09-10,Dark/Unknown Route,clean fleet,False,False,963592.0
+165,9281554,LOUIZA,6,3,3,2026-06-19,2026-09-06,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,947907.0
+581,9856684,AL ADAILIAH,6,3,3,2026-06-23,2026-09-11,Dark/Unknown Route,clean fleet,False,False,942547.0
+108,9242481,MIRAAN,6,3,3,2026-06-21,2026-10-07,"IMO Route, Iranian Route",dark fleet,True,True,595242.0
+213,9308766,KANHA,6,3,3,2026-07-01,2026-09-24,"IMO Route, Iranian Route",clean fleet,False,False,230239.0
+32,9118800,BLACK MAYA,6,3,3,2026-07-12,2026-08-15,Iranian Route,clean fleet,False,False,35625.0
+403,9510591,MONJASA SHAKER,6,4,2,2026-07-11,2026-09-15,Dark/Unknown Route,clean fleet,False,False,0.0
+333,9406166,GRAND LADY,5,3,2,2026-06-20,2026-08-04,Dark/Unknown Route,clean fleet,False,False,6027543.0
+409,9519482,TITANIUM SHINE,5,3,2,2026-06-20,2026-10-06,Dark/Unknown Route,clean fleet,False,False,5899992.0
+301,9384227,EMERALD SHINE,5,2,3,2026-06-29,2026-10-11,Dark/Unknown Route,clean fleet,False,False,4131732.0
+585,9858486,SANAM,5,2,3,2026-07-07,2026-10-11,Dark/Unknown Route,clean fleet,False,False,4065695.0
+351,9418066,PERU PROSPERITY,5,2,3,2026-07-02,2026-10-01,Dark/Unknown Route,clean fleet,False,False,4000439.0
+238,9322281,FRANCE C,5,2,3,2026-06-27,2026-10-03,"Dark/Unknown Route, Omani Route",clean fleet,False,False,4000004.0
+405,9514561,PANAMA PROSPERITY,5,2,3,2026-08-04,2026-10-06,Dark/Unknown Route,clean fleet,False,False,3999998.0
+449,9588392,SWEDEN PROSPERITY,5,2,3,2026-08-18,2026-10-09,Dark/Unknown Route,clean fleet,False,False,3999998.0
+486,9709075,MOZAMBIQUE B,5,2,3,2026-08-08,2026-10-06,Dark/Unknown Route,clean fleet,False,False,3999998.0
+500,9732541,GHANA PROSPERITY,5,2,3,2026-09-01,2026-10-01,Dark/Unknown Route,clean fleet,False,False,3994884.0
+109,9243150,GRIT,5,2,3,2026-08-21,2026-10-07,Dark/Unknown Route,clean fleet,False,False,3986872.0
+593,9896414,ANGOLA PROSPERITY,5,2,3,2026-08-14,2026-10-06,Dark/Unknown Route,clean fleet,False,False,3965071.0
+249,9327554,MERSIN PROSPERITY,5,2,3,2026-07-22,2026-10-09,Dark/Unknown Route,clean fleet,False,False,3959989.0
+248,9327114,BAHAMAS PROSPERITY,5,2,3,2026-07-02,2026-09-18,Dark/Unknown Route,clean fleet,False,False,3899878.0
+546,9823534,AL KHTAM,5,3,2,2026-07-01,2026-10-09,"Dark/Unknown Route, Omani Route",clean fleet,False,False,2238002.0
+192,9296418,SUPREME,5,2,3,2026-09-01,2026-10-10,Dark/Unknown Route,clean fleet,False,False,1943966.0
+551,9828390,TARIF,5,2,3,2026-06-26,2026-08-16,"Dark/Unknown Route, Omani Route",clean fleet,False,False,1543111.0
+455,9595644,NCC FAJR,5,3,2,2026-06-20,2026-10-03,Dark/Unknown Route,clean fleet,False,False,1506422.0
+345,9413688,SINBAD,5,2,3,2026-07-31,2026-09-29,Dark/Unknown Route,clean fleet,False,False,1421981.0
+616,9945318,ON PRIDE,5,2,3,2026-08-03,2026-09-18,Dark/Unknown Route,clean fleet,False,False,1306305.0
+140,9266774,EVER VICT,5,2,3,2026-08-29,2026-10-04,Dark/Unknown Route,clean fleet,False,False,941830.0
+543,9820312,NIKI,5,3,2,2026-07-13,2026-10-07,Iranian Route,dark fleet,True,True,677588.0
+296,9379313,NEW FUTURE,5,2,3,2026-07-03,2026-09-10,Iranian Route,clean fleet,False,False,662920.0
+477,9656058,MUTRIBA,5,2,3,2026-08-07,2026-09-25,Dark/Unknown Route,clean fleet,False,False,642152.0
+150,9273246,STARWAY,5,2,3,2026-06-18,2026-08-04,"IMO Route, Iranian Route",clean fleet,False,False,638440.0
+163,9280366,DING XIANG,5,2,3,2026-07-03,2026-09-23,"Dark/Unknown Route, IMO Route, Iranian Route",dark fleet,True,True,304452.0
+239,9323821,SUNBIRD ARROW,5,2,3,2026-06-20,2026-10-08,Dark/Unknown Route,clean fleet,False,False,0.0
+386,9484730,NISALAH,4,2,2,2026-06-29,2026-09-25,Dark/Unknown Route,clean fleet,False,False,4150004.0
+302,9384239,DIAMOND SHINE,4,2,2,2026-06-24,2026-09-23,Dark/Unknown Route,clean fleet,False,False,4131386.0
+311,9387566,BULGARIA PROSPERITY,4,2,2,2026-07-03,2026-09-22,Dark/Unknown Route,clean fleet,False,False,4114850.0
+299,9384198,SAPHIRE SHINE,4,2,2,2026-06-23,2026-09-23,Dark/Unknown Route,clean fleet,False,False,4112586.0
+459,9602629,AL FAYA,4,2,2,2026-09-08,2026-09-26,Dark/Unknown Route,clean fleet,False,False,4094704.0
+491,9722924,SPAIN B,4,2,2,2026-07-01,2026-10-07,Dark/Unknown Route,clean fleet,False,False,4055745.0
+458,9597240,MONACO PROSPERITY,4,2,2,2026-08-17,2026-10-02,Dark/Unknown Route,clean fleet,False,False,4015301.0
+416,9529956,JAMAICA PROSPERITY,4,2,2,2026-08-02,2026-10-11,Dark/Unknown Route,clean fleet,False,False,4000086.0
+323,9395305,MALAYSIA PROSPERITY,4,2,2,2026-08-08,2026-09-24,Dark/Unknown Route,clean fleet,False,False,4000004.0
+355,9421415,SILVER SHINE,4,2,2,2026-09-05,2026-09-23,Dark/Unknown Route,clean fleet,False,False,4000004.0
+435,9568809,TUNISIA PROSPERITY,4,2,2,2026-09-03,2026-10-03,Dark/Unknown Route,clean fleet,False,False,3999998.0
+305,9385843,PORTUGAL PROSPERITY,4,2,2,2026-08-24,2026-10-07,Dark/Unknown Route,clean fleet,False,False,3999388.0
+318,9389899,BRUNEI PROSPERITY,4,2,2,2026-07-05,2026-10-08,Dark/Unknown Route,clean fleet,False,False,3990727.0
+573,9853591,RAWAQ,4,2,2,2026-09-01,2026-10-08,Dark/Unknown Route,clean fleet,False,False,3984457.0
+502,9732577,AL MAQAM,4,2,2,2026-08-21,2026-09-17,Dark/Unknown Route,clean fleet,False,False,3976506.0
+264,9340635,TORKEL,4,2,2,2026-07-08,2026-10-08,"Dark/Unknown Route, Omani Route",clean fleet,False,False,3936660.0
+315,9389253,NOBLE,4,2,2,2026-07-23,2026-09-15,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,3901765.0
+525,9783734,AL DHANNAH,4,2,2,2026-08-31,2026-10-07,Dark/Unknown Route,clean fleet,False,False,3879271.0
+74,9220964,ST3,4,2,2,2026-07-26,2026-10-05,Dark/Unknown Route,clean fleet,False,False,3779220.0
+1,1014876,IMOLA,4,2,2,2026-07-10,2026-08-27,Dark/Unknown Route,clean fleet,False,False,2056070.0
+528,9788708,OTTOMAN COURTESY,4,2,2,2026-09-07,2026-09-30,Dark/Unknown Route,clean fleet,False,False,2029640.0
+352,9418614,ELLIE,4,2,2,2026-08-16,2026-10-08,Dark/Unknown Route,clean fleet,False,False,1988278.0
+226,9315082,ERECTER,4,2,2,2026-08-19,2026-09-07,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,1946652.0
+549,9828376,AL BATEEN,4,2,2,2026-06-20,2026-09-16,"Dark/Unknown Route, Omani Route",clean fleet,False,False,1550640.0
+277,9358400,LUCKYRIDE,4,2,2,2026-08-27,2026-10-09,Dark/Unknown Route,clean fleet,False,False,1322772.0
+157,9277761,KING CHAIN,4,2,2,2026-06-25,2026-09-08,"Dark/Unknown Route, IMO Route",clean fleet,False,False,1035026.0
+384,9482859,NAVIG8 MESSI,4,2,2,2026-07-23,2026-09-07,Dark/Unknown Route,clean fleet,False,False,1026252.0
+441,9571038,VELOS AMBER,4,2,2,2026-08-02,2026-09-23,Dark/Unknown Route,clean fleet,False,False,1022760.0
+364,9437658,SERENO,4,2,2,2026-07-28,2026-10-13,Dark/Unknown Route,clean fleet,False,False,1022246.0
+8,1030052,NAUTILUS,4,2,2,2026-07-09,2026-09-15,Dark/Unknown Route,clean fleet,False,False,1021188.0
+320,9390927,KERALA,4,2,2,2026-06-27,2026-07-27,Dark/Unknown Route,clean fleet,False,False,1020936.0
+329,9403542,LEADER,4,2,2,2026-07-13,2026-09-09,Dark/Unknown Route,clean fleet,False,False,1006130.0
+388,9487251,DIYYINAH I,4,2,2,2026-08-08,2026-09-28,Dark/Unknown Route,clean fleet,False,False,1005526.0
+164,9281425,RANGVER,4,2,2,2026-06-20,2026-09-19,Dark/Unknown Route,clean fleet,False,False,760589.0
+476,9656034,BUBYAN,4,2,2,2026-06-23,2026-09-07,Dark/Unknown Route,clean fleet,False,False,661148.0
+207,9305051,MUSIK,4,2,2,2026-07-03,2026-09-20,Iranian Route,clean fleet,False,False,648304.0
+68,9213909,EXPLORER,4,2,2,2026-06-18,2026-08-22,Dark/Unknown Route,clean fleet,False,False,628290.0
+125,9256901,VAUGHAN,4,2,2,2026-06-29,2026-09-30,"Dark/Unknown Route, IMO Route",clean fleet,False,False,604325.0
+390,9487275,MEZAIRA'A,4,2,2,2026-06-18,2026-08-10,Dark/Unknown Route,clean fleet,False,False,509745.0
+237,9321938,WELL SAIL,4,2,2,2026-06-18,2026-09-30,"Dark/Unknown Route, IMO Route, Iranian Route",clean fleet,False,False,353462.0
+152,9273832,NOKE,4,2,2,2026-06-24,2026-09-30,"IMO Route, Iranian Route",clean fleet,False,False,215778.0
+361,9430715,LUMINA OCEAN,4,2,2,2026-06-22,2026-09-08,Iranian Route,dark fleet,True,True,198784.0
+41,9169770,POSEIDON ECO,4,2,2,2026-08-18,2026-09-26,Iranian Route,clean fleet,False,False,167667.0
+319,9390264,RAFFLES PROSPERITY,4,2,2,2026-06-24,2026-10-06,"Dark/Unknown Route, IMO Route, Iranian Route",clean fleet,False,False,132973.0
+382,9477177,TREND,4,2,2,2026-06-24,2026-08-27,"Dark/Unknown Route, IMO Route, Iranian Route",clean fleet,False,False,100889.0
+442,9571052,PACIFIC EXPLORER,4,2,2,2026-07-20,2026-09-09,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,64734.0
+148,9273002,STARBOUND EXPLORER,4,2,2,2026-07-31,2026-10-08,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,41519.0
+465,9635377,BLUEBIRD ARROW,4,2,2,2026-06-23,2026-08-15,"Dark/Unknown Route, Omani Route",clean fleet,False,False,31141.0
+466,9635389,KINGBIRD ARROW,4,2,2,2026-06-20,2026-09-04,Dark/Unknown Route,clean fleet,False,False,23423.0
+294,9378541,PLATINUM SHINE,3,2,1,2026-06-18,2026-09-24,Dark/Unknown Route,clean fleet,False,False,4139254.0
+556,9830812,MAJRA,3,2,1,2026-06-21,2026-09-11,Dark/Unknown Route,clean fleet,False,False,4100000.0
+410,9519717,GOLD SHINE,3,2,1,2026-06-18,2026-09-22,Dark/Unknown Route,clean fleet,False,False,3999998.0
+554,9830795,AJWAD,3,1,2,2026-08-21,2026-10-05,Dark/Unknown Route,clean fleet,False,False,2134504.0
+325,9395496,DOMINICA PROSPERITY,3,1,2,2026-07-02,2026-09-30,"Dark/Unknown Route, Omani Route",clean fleet,False,False,2057007.0
+242,9325049,SONANGOL NAMIBE,3,2,1,2026-09-27,2026-10-09,Dark/Unknown Route,clean fleet,False,False,2039666.0
+324,9395317,GERMANY B,3,1,2,2026-07-02,2026-10-04,Dark/Unknown Route,clean fleet,False,False,2012381.0
+413,9524970,WEDYAN,3,1,2,2026-06-29,2026-10-05,Dark/Unknown Route,clean fleet,False,False,2000002.0
+445,9575955,THAILAND PROSPERITY,3,1,2,2026-09-27,2026-10-10,Dark/Unknown Route,clean fleet,False,False,1999996.0
+548,9826847,CHILE PROSPERITY,3,1,2,2026-09-24,2026-10-09,Dark/Unknown Route,clean fleet,False,False,1999996.0
+52,9182306,LOYALTY,3,1,2,2026-09-18,2026-10-09,Dark/Unknown Route,clean fleet,False,False,1997505.0
+567,9845685,NISSOS RHENIA,3,1,2,2026-09-12,2026-09-27,Dark/Unknown Route,clean fleet,False,False,1996310.0
+258,9332535,SEA V,3,1,2,2026-08-12,2026-10-12,Dark/Unknown Route,clean fleet,False,False,1992945.0
+48,9176993,HELGA,3,1,2,2026-08-02,2026-10-02,Dark/Unknown Route,clean fleet,False,False,1992524.0
+427,9534858,COSTA RICA PROSPERITY,3,1,2,2026-06-30,2026-10-10,Dark/Unknown Route,clean fleet,False,False,1973849.0
+300,9384203,RAIN CUBIC,3,1,2,2026-09-06,2026-09-21,Dark/Unknown Route,clean fleet,False,False,1959999.0
+529,9788710,OTTOMAN SINCERITY,3,2,1,2026-06-24,2026-10-09,Dark/Unknown Route,clean fleet,False,False,1955584.0
+12,1038896,PROMISE,3,1,2,2026-09-12,2026-09-25,Dark/Unknown Route,clean fleet,False,False,1918499.0
+293,9377420,PHILIPPINES PROSPERITY,3,1,2,2026-07-16,2026-09-27,Dark/Unknown Route,clean fleet,False,False,1900001.0
+509,9753363,PHOTINI,3,1,2,2026-08-27,2026-10-10,Dark/Unknown Route,clean fleet,False,False,1064500.0
+341,9411238,CE HAMILTON,3,1,2,2026-09-15,2026-10-01,Dark/Unknown Route,clean fleet,False,False,1037422.0
+189,9294678,EXFLAME,3,2,1,2026-06-17,2026-09-05,Dark/Unknown Route,clean fleet,False,False,955403.0
+550,9828388,AL FALAH,3,1,2,2026-06-24,2026-09-14,"Dark/Unknown Route, Omani Route",clean fleet,False,False,777188.0
+0,1013391,METRO VENETIAN,3,1,2,2026-08-15,2026-09-12,Dark/Unknown Route,clean fleet,False,False,776314.0
+89,9232620,LITUS,3,2,1,2026-09-22,2026-10-14,Iranian Route,dark fleet,True,True,759998.0
+129,9257711,SEA ACE,3,2,1,2026-06-22,2026-08-25,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,628975.0
+570,9853266,NAVIG8 PERSEVERANCE,3,1,2,2026-07-14,2026-07-20,Dark/Unknown Route,clean fleet,False,False,603759.0
+589,9893204,ON PEACE,3,1,2,2026-08-11,2026-08-28,Dark/Unknown Route,clean fleet,False,False,599998.0
+113,9246475,ASTRID,3,2,1,2026-08-14,2026-10-02,Dark/Unknown Route,clean fleet,False,False,584865.0
+297,9380570,BINARY STAR,3,2,1,2026-08-22,2026-09-20,Iranian Route,dark fleet,True,True,530722.0
+385,9482873,NAVIG8 MACALLISTER,3,1,2,2026-06-27,2026-09-30,"Dark/Unknown Route, Omani Route",clean fleet,False,False,516136.0
+195,9298325,BURG STAR,3,1,2,2026-07-06,2026-10-10,"Dark/Unknown Route, IMO Route",clean fleet,False,False,495499.0
+604,9917878,YAQUT,3,1,2,2026-08-20,2026-10-12,Dark/Unknown Route,clean fleet,False,False,334398.0
+203,9301902,ACERS,3,1,2,2026-09-20,2026-10-05,Dark/Unknown Route,clean fleet,False,False,325039.0
+475,9656022,BURGAN,3,1,2,2026-08-01,2026-09-01,Dark/Unknown Route,clean fleet,False,False,321095.0
+279,9359363,BRAVE OCEAN,3,1,2,2026-09-08,2026-09-15,Dark/Unknown Route,clean fleet,False,False,318981.0
+103,9239989,ALIZA,3,1,2,2026-08-28,2026-10-07,Iranian Route,dark fleet,True,True,318466.0
+393,9489065,LUBNA,3,1,2,2026-08-16,2026-09-18,Dark/Unknown Route,clean fleet,False,False,314604.0
+56,9185499,RATTA,3,1,2,2026-07-08,2026-09-30,Iranian Route,clean fleet,False,False,287633.0
+133,9260067,OSTRIA,3,1,2,2026-06-17,2026-07-14,"IMO Route, Iranian Route",dark fleet,True,True,280928.0
+47,9176656,ASTRID 1,3,1,2,2026-07-30,2026-08-11,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,232390.0
+278,9358620,AL SHAFFIAH,3,2,1,2026-06-26,2026-09-29,"Dark/Unknown Route, Omani Route",clean fleet,False,False,211885.0
+205,9304332,AURELIAN,3,1,2,2026-06-19,2026-08-25,"IMO Route, Iranian Route",clean fleet,False,False,95894.0
+467,9635585,HESTER,3,1,2,2026-07-29,2026-09-28,Iranian Route,clean fleet,False,False,85378.0
+376,9463009,VIRAJ,3,2,1,2026-06-18,2026-07-06,"Dark/Unknown Route, Iranian Route, Omani Route",clean fleet,False,False,42865.0
+33,9121699,PYLON,3,2,1,2026-06-21,2026-09-01,Dark/Unknown Route,clean fleet,False,False,0.0
+202,9301005,WORLD PERFORMANCE,3,1,2,2026-09-01,2026-09-27,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,0.0
+350,9417490,MUNICH,3,2,1,2026-06-26,2026-09-28,"Dark/Unknown Route, Omani Route",dark fleet,True,True,0.0
+555,9830800,NAFEES,2,1,1,2026-08-21,2026-09-15,Dark/Unknown Route,clean fleet,False,False,2128660.0
+571,9853486,AL SIDDEEQ,2,1,1,2026-06-19,2026-06-26,Dark/Unknown Route,clean fleet,False,False,2128352.0
+565,9844851,DELOS,2,1,1,2026-07-07,2026-07-13,Dark/Unknown Route,clean fleet,False,False,2122031.0
+281,9362059,HERBY,2,1,1,2026-06-19,2026-06-28,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,2117766.0
+282,9362061,HAWK,2,1,1,2026-06-27,2026-07-13,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,2077681.0
+339,9410399,SERIFOS,2,1,1,2026-07-06,2026-07-11,Dark/Unknown Route,clean fleet,False,False,2077210.0
+498,9728708,BELGIUM B,2,1,1,2026-06-22,2026-07-10,Dark/Unknown Route,clean fleet,False,False,2073008.0
+524,9783710,KASSAB,2,1,1,2026-09-01,2026-09-11,Dark/Unknown Route,clean fleet,False,False,2072002.0
+111,9244635,AMAK,2,1,1,2026-06-24,2026-06-30,"IMO Route, Iranian Route",dark fleet,True,True,2071367.0
+136,9262168,BERG 1,2,1,1,2026-06-30,2026-07-10,Iranian Route,dark fleet,True,True,2070700.0
+131,9258521,LAUREN II,2,1,1,2026-06-18,2026-06-27,Dark/Unknown Route,dark fleet,True,False,2055095.0
+66,9212890,HALTI,2,1,1,2026-06-25,2026-07-04,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,2034200.0
+18,1087524,ACHELOOS,2,1,1,2026-07-13,2026-07-19,Dark/Unknown Route,clean fleet,False,False,2024338.0
+464,9629366,PRINCESS VANYA,2,1,1,2026-09-19,2026-09-29,Dark/Unknown Route,clean fleet,False,False,2006110.0
+42,9171448,IMPALAS,2,1,1,2026-06-18,2026-06-25,Iranian Route,dark fleet,True,True,2003613.0
+93,9234654,VIEIRA,2,1,1,2026-08-31,2026-09-13,Dark/Unknown Route,clean fleet,False,False,2000336.0
+92,9233753,ATILA,2,1,1,2026-06-22,2026-07-06,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,2000002.0
+185,9291286,FLORA,2,1,1,2026-09-23,2026-10-08,Dark/Unknown Route,clean fleet,False,False,2000002.0
+246,9326067,TRONE,2,1,1,2026-07-06,2026-07-14,Iranian Route,dark fleet,True,True,2000002.0
+273,9357391,HELM,2,1,1,2026-06-26,2026-07-07,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,2000002.0
+275,9357729,DAN,2,1,1,2026-06-27,2026-07-11,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,2000002.0
+306,9386938,JANA,2,1,1,2026-09-20,2026-09-26,Dark/Unknown Route,clean fleet,False,False,2000002.0
+307,9386940,HABARI,2,1,1,2026-09-21,2026-09-26,Dark/Unknown Route,clean fleet,False,False,2000002.0
+308,9386952,PEARL SHINE,2,1,1,2026-09-22,2026-09-29,Dark/Unknown Route,clean fleet,False,False,2000002.0
+310,9387009,CRYSTAL SHINE,2,1,1,2026-09-23,2026-10-04,Dark/Unknown Route,clean fleet,False,False,2000002.0
+313,9388273,SAHBA,2,1,1,2026-09-22,2026-09-28,Dark/Unknown Route,clean fleet,False,False,2000002.0
+399,9500730,HABRUT,2,1,1,2026-07-09,2026-08-14,Dark/Unknown Route,clean fleet,False,False,2000002.0
+418,9532757,SENEGAL PROSPERITY,2,1,1,2026-08-27,2026-09-08,Dark/Unknown Route,clean fleet,False,False,2000002.0
+436,9569633,STREAM,2,1,1,2026-06-18,2026-06-30,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,2000002.0
+440,9569712,DUNE,2,1,1,2026-06-30,2026-07-11,Iranian Route,dark fleet,True,True,2000002.0
+499,9731169,OLYMPIC LADY,2,1,1,2026-07-09,2026-07-16,Dark/Unknown Route,clean fleet,False,False,2000002.0
+515,9779812,MAHARAH,2,1,1,2026-09-15,2026-09-21,Dark/Unknown Route,clean fleet,False,False,2000002.0
+520,9783679,KHURAIS,2,1,1,2026-09-19,2026-09-24,Dark/Unknown Route,clean fleet,False,False,2000002.0
+521,9783681,LAWHAH,2,1,1,2026-08-18,2026-08-31,Dark/Unknown Route,clean fleet,False,False,2000002.0
+523,9783708,QAMRAN,2,1,1,2026-08-17,2026-08-31,Dark/Unknown Route,clean fleet,False,False,2000002.0
+578,9854715,SIDR,2,1,1,2026-08-21,2026-10-02,Dark/Unknown Route,clean fleet,False,False,2000002.0
+309,9386964,BRONZE SHINE,2,1,1,2026-09-23,2026-09-29,Dark/Unknown Route,clean fleet,False,False,1999996.0
+487,9709087,VIETNAM PROSPERITY,2,1,1,2026-09-28,2026-10-10,Dark/Unknown Route,clean fleet,False,False,1999996.0
+497,9728693,GUYANA PROSPERITY,2,1,1,2026-09-26,2026-10-01,Dark/Unknown Route,clean fleet,False,False,1999996.0
+516,9779836,RIMTHAN,2,1,1,2026-09-16,2026-09-23,Dark/Unknown Route,clean fleet,False,False,1999996.0
+522,9783693,AMAD,2,1,1,2026-06-24,2026-07-02,Dark/Unknown Route,clean fleet,False,False,1999996.0
+596,9901348,MARAN ANTIOPE,2,1,1,2026-07-02,2026-07-15,Dark/Unknown Route,clean fleet,False,False,1999996.0
+501,9732553,COLOMBIA PROSPERITY,2,1,1,2026-06-30,2026-07-13,Dark/Unknown Route,clean fleet,False,False,1996147.0
+327,9398072,CROATIA PROSPERITY,2,1,1,2026-09-08,2026-10-01,Dark/Unknown Route,clean fleet,False,False,1995467.0
+227,9315147,ECUADOR PROSPERITY,2,1,1,2026-06-29,2026-07-15,Dark/Unknown Route,clean fleet,False,False,1988027.0
+414,9526461,SOUTH AFRICA PROSPERITY,2,1,1,2026-06-22,2026-08-16,"Dark/Unknown Route, Omani Route",clean fleet,False,False,1986360.0
+373,9457452,PRINCESS NATALIE,2,1,1,2026-10-02,2026-10-13,Dark/Unknown Route,clean fleet,False,False,1980001.0
+532,9792266,CONGO PROSPERITY,2,1,1,2026-06-30,2026-07-25,Dark/Unknown Route,clean fleet,False,False,1976271.0
+366,9439058,NORNS,2,1,1,2026-09-11,2026-09-18,Dark/Unknown Route,clean fleet,False,False,1959999.0
+408,9516947,NEW GIANT,2,1,1,2026-07-13,2026-07-23,Dark/Unknown Route,clean fleet,False,False,1950105.0
+584,9858450,SAMHA,2,1,1,2026-09-11,2026-09-19,Dark/Unknown Route,clean fleet,False,False,1949998.0
+234,9320831,ALRAYA,2,1,1,2026-09-06,2026-10-03,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,1949118.0
+50,9180281,HUMANITY,2,1,1,2026-07-01,2026-07-12,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,1941495.0
+291,9376751,FINLAND PROSPERITY,2,1,1,2026-07-01,2026-09-22,"Dark/Unknown Route, Omani Route",clean fleet,False,False,1927877.0
+303,9384617,MONGOLIA PROSPERITY,2,1,1,2026-08-24,2026-09-03,Dark/Unknown Route,clean fleet,False,False,1924229.0
+444,9575943,SRI LANKA PROSPERITY,2,1,1,2026-09-28,2026-10-08,Dark/Unknown Route,clean fleet,False,False,1900001.0
+424,9534793,AL SALMI,2,1,1,2026-07-06,2026-07-13,Dark/Unknown Route,clean fleet,False,False,1883150.0
+128,9256999,ST1,2,1,1,2026-09-17,2026-09-24,Dark/Unknown Route,clean fleet,False,False,1615167.0
+59,9197844,HORNET,2,1,1,2026-06-22,2026-07-03,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,1512309.0
+348,9416422,OCEAN THUNDER,2,1,1,2026-09-14,2026-09-20,Dark/Unknown Route,clean fleet,False,False,1075973.0
+16,1052880,ATARAKTOS,2,1,1,2026-06-28,2026-07-14,Dark/Unknown Route,clean fleet,False,False,1054738.0
+538,9800245,PATMOS I,2,1,1,2026-09-25,2026-09-30,Dark/Unknown Route,clean fleet,False,False,1043278.0
+15,1044869,NISSOS TIGANI,2,1,1,2026-06-26,2026-07-04,Dark/Unknown Route,clean fleet,False,False,1040158.0
+368,9440382,MIKELA P,2,1,1,2026-09-14,2026-09-21,Dark/Unknown Route,clean fleet,False,False,1037976.0
+145,9271341,LA,2,1,1,2026-09-24,2026-10-07,Dark/Unknown Route,clean fleet,False,False,1037026.0
+79,9224271,NICHOLA,2,1,1,2026-06-22,2026-06-30,Iranian Route,dark fleet,True,True,1036252.0
+511,9772321,LESVOS,2,1,1,2026-09-26,2026-09-30,Dark/Unknown Route,clean fleet,False,False,1017760.0
+512,9772345,SAMOS,2,1,1,2026-08-27,2026-09-04,Dark/Unknown Route,clean fleet,False,False,1017698.0
+45,9172038,SINOPA,2,1,1,2026-07-02,2026-07-14,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,1015490.0
+338,9410210,TATAKI,2,1,1,2026-09-21,2026-09-28,Dark/Unknown Route,clean fleet,False,False,1008961.0
+362,9432062,ELENI,2,1,1,2026-09-27,2026-10-10,Dark/Unknown Route,clean fleet,False,False,1005105.0
+539,9800257,KASOS,2,1,1,2026-09-22,2026-09-30,Dark/Unknown Route,clean fleet,False,False,1003904.0
+295,9379208,JIAOLONG,2,1,1,2026-09-30,2026-10-07,Dark/Unknown Route,clean fleet,False,False,999998.0
+401,9509011,MOUNT FUJI,2,1,1,2026-09-20,2026-09-26,Dark/Unknown Route,clean fleet,False,False,999998.0
+448,9585883,MONTESTENA,2,1,1,2026-07-30,2026-08-15,Dark/Unknown Route,clean fleet,False,False,999055.0
+191,9296389,VALTHERA,2,1,1,2026-10-01,2026-10-11,Dark/Unknown Route,clean fleet,False,False,980997.0
+6,1025033,LIPSI,2,1,1,2026-09-21,2026-10-04,Dark/Unknown Route,clean fleet,False,False,776314.0
+10,1033810,PSERIMOS,2,1,1,2026-08-25,2026-09-04,Dark/Unknown Route,clean fleet,False,False,766376.0
+284,9364112,TOUR 2,2,1,1,2026-07-06,2026-08-01,Iranian Route,dark fleet,True,True,751324.0
+590,9893216,ON PRECIOUS,2,1,1,2026-09-27,2026-10-05,Dark/Unknown Route,clean fleet,False,False,749997.0
+489,9719719,STI STEADFAST,2,1,1,2026-09-11,2026-09-18,Dark/Unknown Route,clean fleet,False,False,743166.0
+417,9532159,MACARENA,2,1,1,2026-07-06,2026-07-31,Dark/Unknown Route,clean fleet,False,False,701352.0
+450,9594755,SPONDE,2,1,1,2026-09-26,2026-10-04,Dark/Unknown Route,clean fleet,False,False,661386.0
+485,9708588,STI SOLACE,2,1,1,2026-07-09,2026-07-21,Dark/Unknown Route,clean fleet,False,False,650668.0
+104,9240407,PRINCESS SOFIA,2,1,1,2026-09-21,2026-10-05,Dark/Unknown Route,clean fleet,False,False,591160.0
+9,1033808,SAMOTHRAKI,2,1,1,2026-06-26,2026-07-01,Dark/Unknown Route,clean fleet,False,False,535307.0
+241,9324320,MARALTA,2,1,1,2026-08-18,2026-08-31,Dark/Unknown Route,clean fleet,False,False,522526.0
+316,9389564,ATHINA,2,1,1,2026-08-10,2026-08-16,Dark/Unknown Route,clean fleet,False,False,512022.0
+13,1042823,KAVOMALEAS,2,1,1,2026-07-03,2026-07-19,"Dark/Unknown Route, Omani Route",clean fleet,False,False,511148.0
+14,1042835,TENARO,2,1,1,2026-07-14,2026-07-25,Dark/Unknown Route,clean fleet,False,False,511148.0
+357,9426594,MARGARITA,2,1,1,2026-07-02,2026-07-07,Dark/Unknown Route,clean fleet,False,False,503059.0
+387,9487249,BANI YAS,2,1,1,2026-07-15,2026-10-02,Dark/Unknown Route,clean fleet,False,False,502487.0
+446,9577056,ADVANTAGE PARADISE,2,1,1,2026-07-17,2026-07-27,Dark/Unknown Route,clean fleet,False,False,500405.0
+330,9403554,SERENGETI,2,1,1,2026-08-16,2026-08-21,Dark/Unknown Route,clean fleet,False,False,499996.0
+210,9307920,LR1 CHARM,2,1,1,2026-09-18,2026-09-25,"Dark/Unknown Route, Omani Route",clean fleet,False,False,493631.0
+334,9406910,CONSTANTINOS,2,1,1,2026-08-22,2026-08-29,Dark/Unknown Route,clean fleet,False,False,491737.0
+86,9231511,YONG TAI,2,1,1,2026-07-19,2026-07-24,Dark/Unknown Route,clean fleet,False,False,477705.0
+158,9277797,INTERSTELLAR,2,1,1,2026-09-23,2026-09-29,Dark/Unknown Route,clean fleet,False,False,477705.0
+197,9299563,NEW STAR,2,1,1,2026-06-28,2026-07-06,Iranian Route,dark fleet,True,True,462968.0
+196,9299159,FRIEND,2,1,1,2026-08-10,2026-09-07,Dark/Unknown Route,clean fleet,False,False,446054.0
+5,1024998,SIMI,2,1,1,2026-09-04,2026-09-10,Dark/Unknown Route,clean fleet,False,False,406756.0
+244,9325609,STAR MERLIN,2,1,1,2026-06-30,2026-07-04,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,370313.0
+618,9982536,NORD VICTOR,2,1,1,2026-06-22,2026-06-27,"Dark/Unknown Route, Omani Route",clean fleet,False,False,359897.0
+602,9917830,FATIMAH,2,1,1,2026-09-19,2026-10-07,Dark/Unknown Route,clean fleet,False,False,345417.0
+484,9686766,STI GRAMERCY,2,1,1,2026-06-23,2026-06-26,Dark/Unknown Route,clean fleet,False,False,345355.0
+544,9820324,DALIA,2,1,1,2026-06-25,2026-07-02,"IMO Route, Iranian Route",dark fleet,True,True,338794.0
+545,9820336,PETUNIA,2,1,1,2026-07-02,2026-07-08,Iranian Route,dark fleet,True,True,338794.0
+372,9455703,IKARIOTIKOS,2,1,1,2026-07-05,2026-08-13,Dark/Unknown Route,clean fleet,False,False,335266.0
+243,9325336,EL GAIA,2,1,1,2026-08-29,2026-09-04,Dark/Unknown Route,clean fleet,False,False,332159.0
+288,9374284,JN LUCKY,2,1,1,2026-07-04,2026-07-08,"IMO Route, Iranian Route",clean fleet,False,False,326385.0
+115,9247778,BREEZ,2,1,1,2026-06-21,2026-09-03,Dark/Unknown Route,dark fleet,True,True,325781.0
+212,9308223,SAYA,2,1,1,2026-08-26,2026-09-24,Iranian Route,clean fleet,False,False,324491.0
+328,9400849,IMPERIAL,2,1,1,2026-08-22,2026-08-26,Dark/Unknown Route,clean fleet,False,False,323189.0
+395,9489285,KNOSSOS,2,1,1,2026-09-22,2026-09-26,Dark/Unknown Route,clean fleet,False,False,322642.0
+114,9246803,SWIFT FALCON,2,1,1,2026-07-04,2026-09-27,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,320944.0
+312,9387683,NCC MAHA,2,1,1,2026-09-16,2026-10-02,Dark/Unknown Route,clean fleet,False,False,320661.0
+190,9295270,PETREL 1,2,1,1,2026-06-20,2026-06-28,"IMO Route, Iranian Route",clean fleet,False,False,318554.0
+19,1093365,MC METIS,2,1,1,2026-09-30,2026-10-08,Dark/Unknown Route,clean fleet,False,False,318466.0
+39,9162502,KALI,2,1,1,2026-06-22,2026-06-26,Dark/Unknown Route,clean fleet,False,False,318466.0
+132,9258612,YQ HARMONY,2,1,1,2026-08-26,2026-08-31,Dark/Unknown Route,clean fleet,False,False,318466.0
+230,9317248,FONVERITY,2,1,1,2026-09-10,2026-09-12,Dark/Unknown Route,clean fleet,False,False,318466.0
+233,9318333,TAILOGY,2,1,1,2026-07-20,2026-07-27,Dark/Unknown Route,clean fleet,False,False,318466.0
+247,9326902,ASHA,2,1,1,2026-06-22,2026-07-08,"IMO Route, Iranian Route",dark fleet,True,True,318466.0
+219,9311000,ROSE MAKIS,2,1,1,2026-09-01,2026-09-06,Dark/Unknown Route,clean fleet,False,False,317830.0
+78,9223722,CRYSTAL,2,1,1,2026-06-24,2026-06-29,Dark/Unknown Route,clean fleet,False,False,314195.0
+35,9133070,FLORA,2,1,1,2026-06-26,2026-07-08,"IMO Route, Iranian Route",dark fleet,True,True,311761.0
+21,1133751,CHANG YUN YOU 2,2,1,1,2026-06-26,2026-07-09,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,309773.0
+374,9459022,NCC NAJEM,2,1,1,2026-08-23,2026-09-09,Dark/Unknown Route,clean fleet,False,False,299074.0
+260,9333280,AMARA,2,1,1,2026-08-17,2026-08-27,Iranian Route,clean fleet,False,False,298533.0
+432,9561368,EL BELLA,2,1,1,2026-07-07,2026-07-31,"Dark/Unknown Route, Omani Route",clean fleet,False,False,297628.0
+126,9256913,ELMO,2,1,1,2026-08-19,2026-08-30,"Dark/Unknown Route, Iranian Route",dark fleet,True,True,297621.0
+34,9127693,KANAS,2,1,1,2026-08-06,2026-08-22,Iranian Route,clean fleet,False,False,279035.0
+595,9901099,LIATRIS,2,1,1,2026-09-21,2026-10-02,Dark/Unknown Route,clean fleet,False,False,279016.0
+87,9232034,SEAFAITH,2,1,1,2026-07-08,2026-07-13,Iranian Route,clean fleet,False,False,238856.0
+107,9242443,FIBI,2,1,1,2026-09-23,2026-10-05,Iranian Route,dark fleet,True,True,231484.0
+479,9659672,THE DIPLOMAT,2,1,1,2026-07-04,2026-08-08,Dark/Unknown Route,clean fleet,False,False,223496.0
+245,9325855,SEA GULL,2,1,1,2026-07-02,2026-07-07,"Dark/Unknown Route, IMO Route",clean fleet,False,False,222930.0
+144,9269403,MURLIKISHAN,2,1,1,2026-08-07,2026-08-26,Iranian Route,dark fleet,True,True,209677.0
+220,9311036,LYRA,2,1,1,2026-08-30,2026-10-08,Dark/Unknown Route,clean fleet,False,False,202199.0
+153,9274654,TONDA,2,1,1,2026-07-11,2026-09-09,Dark/Unknown Route,clean fleet,False,False,191965.0
+336,9407823,MELTEMI,2,1,1,2026-07-21,2026-07-28,Dark/Unknown Route,clean fleet,False,False,189242.0
+558,9831206,CAPTAIN LEON,2,1,1,2026-08-19,2026-08-26,Dark/Unknown Route,clean fleet,False,False,168881.0
+287,9373242,MALMO,2,1,1,2026-09-12,2026-09-20,Dark/Unknown Route,clean fleet,False,False,142288.0
+173,9285756,BILI,2,1,1,2026-07-13,2026-08-03,Dark/Unknown Route,dark fleet,True,True,136954.0
+117,9250488,CELESTE I,2,1,1,2026-09-23,2026-10-03,Iranian Route,clean fleet,False,False,134124.0
+175,9286554,LUCKY CHEM,2,1,1,2026-07-07,2026-08-20,"IMO Route, Iranian Route",clean fleet,False,False,134124.0
+537,9798648,BRAVONEA,2,1,1,2026-07-01,2026-09-28,"IMO Route, Iranian Route",clean fleet,False,False,123695.0
+262,9340415,AL MAHBOOBAH,2,1,1,2026-06-29,2026-08-21,"Dark/Unknown Route, Omani Route",clean fleet,False,False,112915.0
+155,9277371,AETHER SAIL,2,1,1,2026-07-14,2026-08-19,Iranian Route,dark fleet,True,True,105587.0
+200,9300829,NAUTICAL ECHO,2,1,1,2026-09-16,2026-09-19,Dark/Unknown Route,clean fleet,False,False,105587.0
+211,9307982,IDI,2,1,1,2026-07-09,2026-07-16,Dark/Unknown Route,clean fleet,False,False,72886.0
+37,9156498,OCEAN GRACE,2,1,1,2026-08-01,2026-08-20,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,71087.0
+177,9287883,ASPHALT ALLIANCE,2,1,1,2026-06-27,2026-08-22,"Dark/Unknown Route, Omani Route",clean fleet,False,False,53029.0
+55,9184055,AROLIA,2,1,1,2026-06-22,2026-07-16,Iranian Route,clean fleet,False,False,40934.0
+280,9360398,Y L W,2,1,1,2026-07-05,2026-07-29,Iranian Route,clean fleet,False,False,32977.0
+147,9272565,MARINE FLUX,2,1,1,2026-07-31,2026-08-07,"IMO Route, Iranian Route",clean fleet,False,False,24430.0
+38,9159282,BITUMEN STAR,2,1,1,2026-06-24,2026-06-28,IMO Route,clean fleet,False,False,24423.0
+25,8552889,HANA I,2,1,1,2026-09-26,2026-09-28,Dark/Unknown Route,clean fleet,False,False,0.0
+43,9171450,STARK I,2,1,1,2026-07-16,2026-07-27,Iranian Route,dark fleet,True,True,0.0
+60,9198771,LEONID,2,1,1,2026-06-21,2026-06-24,Dark/Unknown Route,clean fleet,False,False,0.0
+80,9226140,AVA 6,2,1,1,2026-09-07,2026-09-29,Dark/Unknown Route,clean fleet,False,False,0.0
+95,9236054,JOVIAN,2,1,1,2026-08-01,2026-08-27,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,0.0
+102,9239977,LOANNA,2,1,1,2026-07-05,2026-07-11,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,0.0
+110,9244374,GOODAL,2,1,1,2026-07-17,2026-08-04,"Dark/Unknown Route, Iranian Route",clean fleet,False,False,0.0
+118,9251004,MOANA 99,2,1,1,2026-09-16,2026-09-25,Iranian Route,clean fleet,False,False,0.0
+138,9263954,MANOHAR,2,0,2,2026-07-03,2026-10-06,Iranian Route,dark fleet,True,True,0.0
+415,9526708,RAVYA,2,1,1,2026-10-02,2026-10-06,Dark/Unknown Route,clean fleet,False,False,0.0
+518,9780263,FRONT POLLUX,2,1,1,2026-09-08,2026-10-06,Dark/Unknown Route,clean fleet,False,False,0.0
+562,9834507,CARLYNA,2,1,1,2026-07-01,2026-08-21,"Dark/Unknown Route, Omani Route",clean fleet,False,False,0.0

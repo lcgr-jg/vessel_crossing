@@ -1038,15 +1038,49 @@ def fetch_terminal_hybrid_timelines(
     ]
 
 
+def _week_monday(d: date) -> date:
+    """Monday of the calendar week containing d (ISO week start)."""
+    return d - timedelta(days=d.weekday())
+
+
+def _chunk_week_frames(
+    frames: list[TimelineFrame],
+    tiles_per_row: int,
+) -> list[tuple[date, list[TimelineFrame]]]:
+    """
+    Group frames into Monday-start weeks, then split any week with more than
+    tiles_per_row into consecutive chunks so each plot row stays ≤ that width.
+    """
+    by_week: dict[date, list[TimelineFrame]] = {}
+    for fr in frames:
+        by_week.setdefault(_week_monday(fr.scene_date), []).append(fr)
+
+    rows: list[tuple[date, list[TimelineFrame]]] = []
+    for week_start in sorted(by_week):
+        week_frames = by_week[week_start]
+        for i in range(0, len(week_frames), tiles_per_row):
+            rows.append((week_start, week_frames[i : i + tiles_per_row]))
+    return rows
+
+
 def plot_hybrid_timeline(
     timeline: HybridTimeline,
     *,
     max_tiles: int = 16,
+    tiles_per_row: int = 7,
     figsize: tuple[float, float] | None = None,
     s1_vmin: float = -25.0,
     s1_vmax: float = 0.0,
 ) -> plt.Figure | None:
-    """Horizontal film-strip: S2 RGB tiles + S1 grayscale fills, oldest → newest."""
+    """
+    Week-row film-strip: S2 RGB + S1 grayscale fills, oldest → newest.
+
+    Max ``tiles_per_row`` (default 7 ≈ one week). Each week is its own row;
+    column slots match the busiest week so tile size stays constant, and axes
+    use ``set_box_aspect`` so images fill their boxes (no letterbox whitespace).
+    """
+    from matplotlib.gridspec import GridSpec, GridSpecFromSubplotSpec
+
     usable = [
         f
         for f in timeline.frames
@@ -1060,48 +1094,107 @@ def plot_hybrid_timeline(
     if len(usable) > max_tiles:
         usable = usable[-max_tiles:]
 
-    n = len(usable)
-    width = figsize[0] if figsize else max(2.0 * n, 8.0)
-    height = figsize[1] if figsize else 3.2
-    fig, axes = plt.subplots(1, n, figsize=(width, height), squeeze=False)
-    axes_row = axes[0]
+    rows = _chunk_week_frames(usable, tiles_per_row)
+    n_rows = len(rows)
+    max_n = max(len(week_frames) for _, week_frames in rows)
 
-    for ax, frame in zip(axes_row, usable, strict=True):
+    def _frame_rgb(frame: TimelineFrame) -> np.ndarray:
         if frame.sensor == "s2" and frame.rgb is not None:
-            ax.imshow(frame.rgb)
-            cloud = (
-                f" · {frame.cloud_cover:.0f}%"
-                if frame.cloud_cover is not None
-                else ""
-            )
-            badge = f"S2{cloud}"
-            title_color = "#1a7f37"
-        else:
-            assert frame.vv_db is not None
-            ax.imshow(
-                _vv_to_display_rgb(frame.vv_db, vmin=s1_vmin, vmax=s1_vmax)
-            )
-            badge = "S1"
-            title_color = "#1f77b4"
+            return frame.rgb
+        assert frame.vv_db is not None
+        return _vv_to_display_rgb(frame.vv_db, vmin=s1_vmin, vmax=s1_vmax)
 
-        ax.set_title(
-            f"{frame.scene_date:%d-%m}\n{badge}",
-            fontsize=9,
-            color=title_color,
+    # Size the figure from the first tile's aspect so row height matches the image
+    # (avoids tall empty axes with a small image floating inside).
+    sample = _frame_rgb(rows[0][1][0])
+    img_h, img_w = sample.shape[:2]
+    aspect = img_h / max(img_w, 1)
+    tile_w = 4.2
+    title_pad = 0.55  # room for the two-line date/sensor title
+    tile_h = tile_w * aspect + title_pad
+    label_w = 0.95  # left gutter for "Week of …"
+
+    if figsize is None:
+        width = label_w + tile_w * max_n
+        height = tile_h * n_rows + 0.45
+    else:
+        width, height = figsize
+
+    fig = plt.figure(figsize=(width, height))
+    # Tight margins: whitespace was dominating the previous subplot grid.
+    outer = GridSpec(
+        n_rows,
+        2,
+        figure=fig,
+        width_ratios=[label_w, tile_w * max_n],
+        wspace=0.02,
+        hspace=0.18,
+        left=0.02,
+        right=0.99,
+        top=0.90,
+        bottom=0.02,
+    )
+
+    for r, (week_start, week_frames) in enumerate(rows):
+        # Label cell — text only, no reserved empty image axes on short weeks.
+        ax_lab = fig.add_subplot(outer[r, 0])
+        ax_lab.axis("off")
+        ax_lab.text(
+            1.0,
+            0.45,
+            f"Week of\n{week_start:%d %b}",
+            transform=ax_lab.transAxes,
+            ha="right",
+            va="center",
+            fontsize=10,
             fontweight="bold",
         )
-        ax.axis("off")
-        # Thin colored border so sensor type is obvious at a glance.
-        for spine in ax.spines.values():
-            spine.set_visible(True)
-            spine.set_color(title_color)
-            spine.set_linewidth(2.0)
+
+        # Exactly max_n column slots; only create axes for real tiles (left-aligned).
+        # Unused trailing slots stay empty figure space — they do not shrink siblings.
+        inner = GridSpecFromSubplotSpec(
+            1,
+            max_n,
+            subplot_spec=outer[r, 1],
+            wspace=0.06,
+        )
+        for c, frame in enumerate(week_frames):
+            ax = fig.add_subplot(inner[0, c])
+            rgb = _frame_rgb(frame)
+            ax.imshow(rgb)
+            # Match axes box to image aspect so the green/blue border hugs the pixels.
+            ax.set_box_aspect(rgb.shape[0] / max(rgb.shape[1], 1))
+
+            if frame.sensor == "s2":
+                cloud = (
+                    f" · {frame.cloud_cover:.0f}%"
+                    if frame.cloud_cover is not None
+                    else ""
+                )
+                badge = f"S2{cloud}"
+                title_color = "#1a7f37"
+            else:
+                badge = "S1"
+                title_color = "#1f77b4"
+
+            ax.set_title(
+                f"{frame.scene_date:%d-%m}\n{badge}",
+                fontsize=10,
+                color=title_color,
+                fontweight="bold",
+                pad=4,
+            )
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for spine in ax.spines.values():
+                spine.set_visible(True)
+                spine.set_color(title_color)
+                spine.set_linewidth(2.0)
 
     fig.suptitle(
         f"{timeline.label} — hybrid timeline "
         f"(last {timeline.lookback_days}d · {timeline.note})",
-        fontsize=11,
-        y=1.05,
+        fontsize=12,
+        y=0.98,
     )
-    fig.tight_layout()
     return fig

@@ -1,31 +1,38 @@
 exit_date,exit_vessel,exit_imo,path,volume_mbbl,old_destination,old_status,old_dest_country,new_destination,new_status,new_dest_country,final_vessel_fresh,final_imo_fresh,change
+2026-09-03,MERSIN PROSPERITY,9327554,via STS,1.959999,TIPCO Asphalt Refinery,Delivered,Other destinations,Pelepas Light.,Delivered,Other destinations,LUCKY CARRIER,9400679,dest_changed
 2026-09-08,BAHAMAS PROSPERITY,9327114,via STS,1.91504,Rapid,Delivered,Other destinations,IndianOil Vadinar SMPL,Delivered,India,DHT LEOPARD,9733961,dest_changed
 2026-09-26,HABARI,9386940,direct (no STS),2.000002,,,No destination yet,Quanzhou,In Transit,No destination yet,HABARI,9386940,filled
+2026-09-29,VADIN,9324100,direct (no STS),1.999996,,,No destination yet,Jamnagar Refinery,Delivered,India,VADIN,9324100,filled
+2026-10-01,CROATIA PROSPERITY,9398072,direct (no STS),1.995467,,,No destination yet,Ningbo Area,In Transit,China,CROATIA PROSPERITY,9398072,filled
+2026-10-05,MERSIN PROSPERITY,9327554,via STS,1.99999,,,No destination yet,Mumbai Refinery,Delivered,India,AOKO,9593000,filled
+2026-10-07,JIAOLONG,9379208,direct (no STS),0.999998,,,No destination yet,Visakhapatnam,In Transit,India,JIAOLONG,9379208,filled
+2026-10-10,ELENI,9432062,direct (no STS),1.005105,,,No destination yet,Zhoushan,In Transit,China,ELENI,9432062,filled
+2026-10-08,BARBADOS PROSPERITY,9377418,direct (no STS),1.999996,,,No destination yet,,In Transit,No destination yet,BARBADOS PROSPERITY,9377418,status_only
 2026-08-15,BARBADOS PROSPERITY,9377418,direct (no STS),1.985919,KNOC Yeosu,Delivered,South Korea,KNOC Yeosu,Delivered,South Korea,BARBADOS PROSPERITY,9377418,unchanged
 2026-08-15,MONTESTENA,9585883,direct (no STS),0.999055,MOH Corinth Refinery,Delivered,Other destinations,MOH Corinth Refinery,Delivered,Other destinations,MONTESTENA,9585883,unchanged
 2026-08-15,SANAM,9858486,direct (no STS),2.065699,Sinochem Xingzhong Aoshan Oil Terminal,Delivered,China,Sinochem Xingzhong Aoshan Oil Terminal,Delivered,China,SANAM,9858486,unchanged
 2026-08-16,FIJI PROSPERITY,9740330,via STS,1.999996,,,No destination yet,,,No destination yet,DHALKUT,9888601,unchanged
 2026-08-16,GREECE PROSPERITY,9723112,via STS,1.959999,Sriracha,Delivered,Other destinations,Sriracha,Delivered,Other destinations,YUAN RUI YANG,9843326,unchanged
 2026-08-16,SOUTH AFRICA PROSPERITY,9526461,direct (no STS),1.98636,Yeosu Refinery,Delivered,South Korea,Yeosu Refinery,Delivered,South Korea,SOUTH AFRICA PROSPERITY,9526461,unchanged
-2026-08-17,NISSOS DESPOTIKO,9845697,via STS,1.976617,Eastern Asia,Scheduled,Other destinations,Eastern Asia,Scheduled,Other destinations,ELLINIS,1071549,unchanged
-2026-08-18,AL KOUT,9653434,via STS,2.040006,Japan,In Transit,Japan,Japan,In Transit,Japan,AGIOS FANOURIOS I,9759824,unchanged
+2026-08-17,NISSOS DESPOTIKO,9845697,via STS,1.976617,,,No destination yet,,,No destination yet,ELLINIS,1071549,unchanged
+2026-08-18,AL KOUT,9653434,via STS,2.040006,Kiire,In Transit,No destination yet,Kiire,In Transit,No destination yet,AGIOS FANOURIOS I,9759824,unchanged
 2026-08-18,ARGENTINA B,9389021,via STS,1.994235,Ras Markaz,Delivered,Other destinations,Ras Markaz,Delivered,Other destinations,SAMAIL,9503237,unchanged
 2026-08-18,DAS,9854507,via STS,1.99643,Visakhapatnam Refinery,Delivered,India,Visakhapatnam Refinery,Delivered,India,TOSA,9343388,unchanged
-2026-08-18,SINGAPORE PROSPERITY,9419967,via STS,1.999996,Dongjiakou Oil Terminal,Delivered,China,Dongjiakou Oil Terminal,Delivered,China,XIN HUI YANG,9771743,unchanged
+2026-08-18,SINGAPORE PROSPERITY,9419967,via STS,1.999996,Quanzhou,In Transit,No destination yet,Quanzhou,In Transit,No destination yet,XIN HUI YANG,9771743,unchanged
 2026-08-18,UMM AL AISH,9534781,via STS,1.999996,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,GRAND LADY,9406166,unchanged
 2026-08-19,HELGA,9176993,direct (no STS),1.992524,Petrochina Jieyang Terminal,Delivered,China,Petrochina Jieyang Terminal,Delivered,China,HELGA,9176993,unchanged
 2026-08-19,MOZAMBIQUE B,9709075,direct (no STS),2.000002,FPCC Mailiao Refinery,Delivered,Taiwan,FPCC Mailiao Refinery,Delivered,Taiwan,MOZAMBIQUE B,9709075,unchanged
-2026-08-19,NISSOS KEROS,9856074,via STS,1.911052,,In Transit,No destination yet,,In Transit,No destination yet,ANGELIKI LIGHT,9941867,unchanged
-2026-08-21,MALAYSIA PROSPERITY,9395305,via STS,2.000002,Kiire,Delivered,Other destinations,Kiire,Delivered,Other destinations,BAYRAQ,9829643,unchanged
-2026-08-21,NISSOS KYTHNOS,9853852,via STS,2.03837,,,No destination yet,,,No destination yet,CAPE ARMATHIA,1064388,unchanged
+2026-08-19,NISSOS KEROS,9856074,via STS,1.911052,Ras Budran,Delivered,Other destinations,Ras Budran,Delivered,Other destinations,ANGELIKI LIGHT,9941867,unchanged
+2026-08-21,MALAYSIA PROSPERITY,9395305,via STS,2.000002,,In Transit,No destination yet,,In Transit,No destination yet,BAYRAQ,9829643,unchanged
+2026-08-21,NISSOS KYTHNOS,9853852,via STS,2.03837,,Scheduled,No destination yet,,Scheduled,No destination yet,CAPE ARMATHIA,1064388,unchanged
 2026-08-21,SAMOA PROSPERITY,9294575,via STS,2.000002,Visakhapatnam Refinery,Delivered,India,Visakhapatnam Refinery,Delivered,India,XIN AN YANG,9473389,unchanged
 2026-08-22,AL JABRIYAH II,9329708,via STS,2.000002,Qingdao Huangdao,Delivered,China,Qingdao Huangdao,Delivered,China,SEATRIUMPH,9783722,unchanged
 2026-08-22,ELLIE,9418614,via STS,1.008275,,,No destination yet,,,No destination yet,FAITHFUL WARRIOR,9750062,unchanged
 2026-08-22,NISSOS KEA,9920758,via STS,2.048006,Petron Bataan Refinery,Delivered,Other destinations,Petron Bataan Refinery,Delivered,Other destinations,DHT REDWOOD,9528940,unchanged
-2026-08-23,ALGERIA PROSPERITY,9534042,via STS,1.991071,China,Scheduled,China,China,Scheduled,China,XIN HAN YANG,9389784,unchanged
+2026-08-23,ALGERIA PROSPERITY,9534042,via STS,1.991071,Made Island,In Transit,No destination yet,Made Island,In Transit,No destination yet,XIN HAN YANG,9389784,unchanged
 2026-08-23,BULGARIA PROSPERITY,9387566,via STS,1.990662,,,No destination yet,,,No destination yet,XIN YUE YANG,9389772,unchanged
 2026-08-23,CAMEROON PROSPERITY,9315159,via STS,2.034005,,,No destination yet,,,No destination yet,V.PROSPERITY,9849863,unchanged
-2026-08-23,CYPRUS PROSPERITY,9595216,via STS,1.876754,,,No destination yet,,,No destination yet,ELANDRA K2,1107908,unchanged
+2026-08-23,CYPRUS PROSPERITY,9595216,via STS,1.876754,,In Transit,No destination yet,,In Transit,No destination yet,ELANDRA K2,1107908,unchanged
 2026-08-23,OTTOMAN EQUITY,9404950,direct (no STS),1.029183,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,OTTOMAN EQUITY,9404950,unchanged
 2026-08-23,PERU PROSPERITY,9418066,via STS,2.000443,,,No destination yet,,,No destination yet,IZKI,9500924,unchanged
 2026-08-23,TOGO PROSPERITY,9411032,via STS,2.000002,IOC Mundra Oil Terminal,Delivered,Other destinations,IOC Mundra Oil Terminal,Delivered,Other destinations,TIANLONG,9378369,unchanged
@@ -34,9 +41,9 @@ exit_date,exit_vessel,exit_imo,path,volume_mbbl,old_destination,old_status,old_d
 2026-08-24,ROMANIA PROSPERITY,9315161,via STS,2.000002,,,No destination yet,,,No destination yet,DHT IMPALA,1055167,unchanged
 2026-08-25,ANGOLA PROSPERITY,9896414,direct (no STS),1.965069,Quanzhou Refinery,Delivered,Other destinations,Quanzhou Refinery,Delivered,Other destinations,ANGOLA PROSPERITY,9896414,unchanged
 2026-08-25,FUJAIRAH ENERGY,9723071,via STS,2.05,,,No destination yet,,,No destination yet,GRAND BONANZA,9915569,unchanged
-2026-08-25,KAZIMAH III,9329693,via STS,1.999996,IndianOil Vadinar SMPL,Delivered,India,IndianOil Vadinar SMPL,Delivered,India,DESH VIRAAT,9371593,unchanged
+2026-08-25,KAZIMAH III,9329693,via STS,2.117056,IndianOil Vadinar SMPL,Delivered,India,IndianOil Vadinar SMPL,Delivered,India,DESH VIRAAT,9371593,unchanged
 2026-08-26,KUWAIT PROSPERITY,9722936,direct (no STS),1.962169,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,KUWAIT PROSPERITY,9722936,unchanged
-2026-08-27,ARGOS EXPLORER,9419618,via STS,2.028998,Beilun Suansha,Delivered,China,Beilun Suansha,Delivered,China,SERIFOS,9410399,unchanged
+2026-08-27,ARGOS EXPLORER,9419618,via STS,2.028998,Houston,In Transit,United States,Houston,In Transit,United States,SERIFOS,9410399,unchanged
 2026-08-27,IMOLA,1014876,direct (no STS),1.026409,Tupras Aliaga Izmir Refinery,Delivered,Other destinations,Tupras Aliaga Izmir Refinery,Delivered,Other destinations,IMOLA,1014876,unchanged
 2026-08-27,LUCIA A,9228655,direct (no STS),1.036259,Ain Sukhna,Delivered,Egypt,Ain Sukhna,Delivered,Egypt,LUCIA A,9228655,unchanged
 2026-08-28,DAR SALWA,9534779,via STS,2.000002,SK Ulsan,Delivered,South Korea,SK Ulsan,Delivered,South Korea,C.GALAXY,9404924,unchanged
@@ -45,121 +52,199 @@ exit_date,exit_vessel,exit_imo,path,volume_mbbl,old_destination,old_status,old_d
 2026-08-28,TANZANIA PROSPERITY,9414931,via STS,1.90397,,,No destination yet,,,No destination yet,PLATA EAST,9410997,unchanged
 2026-08-31,LAWHAH,9783681,direct (no STS),2.000002,Ningbo Shihua Crude Oil Terminal,Delivered,China,Ningbo Shihua Crude Oil Terminal,Delivered,China,LAWHAH,9783681,unchanged
 2026-08-31,MYANMAR PROSPERITY,9315070,via STS,1.9908,,,No destination yet,,,No destination yet,NEW VISTA,9458614,unchanged
-2026-08-31,QAMRAN,9783708,direct (no STS),2.08026,ExxonMobil PAC Refinery,Delivered,Other destinations,ExxonMobil PAC Refinery,Delivered,Other destinations,QAMRAN,9783708,unchanged
+2026-08-31,QAMRAN,9783708,direct (no STS),2.000002,,,No destination yet,,,No destination yet,QAMRAN,9783708,unchanged
 2026-08-31,QASBA,9853589,via STS,1.859997,,,No destination yet,,,No destination yet,COSGOLD LAKE,9585194,unchanged
 2026-09-01,AL MAQAM,9732577,via STS,1.984794,,,No destination yet,,,No destination yet,GEM NO.5,9793741,unchanged
-2026-09-01,HESTIA,9310654,via STS,2.011727,HMEL Mundra Oil Terminal,Delivered,Other destinations,HMEL Mundra Oil Terminal,Delivered,Other destinations,HALA LIGHT,9612052,unchanged
+2026-09-01,HESTIA,9310654,via STS,2.011727,Trieste,Delivered,Italy,Trieste,Delivered,Italy,ELANDRA EAGLE,9792474,unchanged
 2026-09-01,SEA V,9332535,direct (no STS),1.992945,Shenghong Refinery and Petrochemical,Delivered,China,Shenghong Refinery and Petrochemical,Delivered,China,SEA V,9332535,unchanged
-2026-09-01,ST3,9220964,via STS,1.882911,,Scheduled,No destination yet,,Scheduled,No destination yet,DESH VAIBHAV,9297498,unchanged
-2026-09-01,UMM AL AISH,9534781,via STS,1.974994,Ningbo Shihua Crude Oil Terminal,Delivered,China,Ningbo Shihua Crude Oil Terminal,Delivered,China,XIN RUN YANG,9389760,unchanged
+2026-09-01,ST3,9220964,via STS,1.882911,,,No destination yet,,,No destination yet,DESH VAIBHAV,9297498,unchanged
+2026-09-01,UMM AL AISH,9534781,via STS,1.974994,China,Scheduled,China,China,Scheduled,China,XIN RUN YANG,9389760,unchanged
+2026-09-02,AL YAHR,9470040,via STS,1.949778,,,No destination yet,,,No destination yet,YUAN HUA HU,9723588,unchanged
 2026-09-02,BASRAH ENERGY,9391775,via STS,1.863677,,,No destination yet,,,No destination yet,COSJADE LAKE,9337183,unchanged
 2026-09-02,EGYPT PROSPERITY,9534004,direct (no STS),1.935318,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,EGYPT PROSPERITY,9534004,unchanged
 2026-09-02,MONACO PROSPERITY,9597240,via STS,2.015299,Dangote Refinery,Delivered,Other destinations,Dangote Refinery,Delivered,Other destinations,PLATA SOUTH,9353797,unchanged
 2026-09-02,TOGO PROSPERITY,9411032,via STS,1.996461,IOC Mundra Oil Terminal,Delivered,Other destinations,IOC Mundra Oil Terminal,Delivered,Other destinations,TIANLONG,9378369,unchanged
 2026-09-03,AL KOUT,9653434,direct (no STS),2.000002,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),AL KOUT,9653434,unchanged
-2026-09-03,MERSIN PROSPERITY,9327554,via STS,1.959999,Pelepas Light.,Delivered,Other destinations,Pelepas Light.,Delivered,Other destinations,LUCKY CARRIER,9400679,unchanged
 2026-09-03,MONGOLIA PROSPERITY,9384617,direct (no STS),1.924229,Petrochina Jieyang Terminal,Delivered,China,Petrochina Jieyang Terminal,Delivered,China,MONGOLIA PROSPERITY,9384617,unchanged
 2026-09-03,PANAMA PROSPERITY,9514561,via STS,2.000002,Visakhapatnam Refinery,Delivered,India,Visakhapatnam Refinery,Delivered,India,MARAN AJAX,9790270,unchanged
 2026-09-03,SWEDEN PROSPERITY,9588392,via STS,1.999996,,,No destination yet,,,No destination yet,GULF SUNRISE,9788887,unchanged
 2026-09-04,SAMOS,9772345,direct (no STS),1.017698,HMEL Mundra Oil Terminal,Delivered,Other destinations,HMEL Mundra Oil Terminal,Delivered,Other destinations,SAMOS,9772345,unchanged
 2026-09-05,NISSOS KEA,9920758,direct (no STS),1.982542,Made Island,Delivered,Other destinations,Made Island,Delivered,Other destinations,NISSOS KEA,9920758,unchanged
-2026-09-06,BAHRAIN PROSPERITY,9596947,via STS,1.999996,Mumbai Refinery,Delivered,India,Mumbai Refinery,Delivered,India,ORIENTAL ARK,9424209,unchanged
+2026-09-06,BAHRAIN PROSPERITY,9596947,via STS,1.999996,Kochi Refinery,Delivered,India,Kochi Refinery,Delivered,India,ORIENTAL ARK,9424209,unchanged
+2026-09-06,FELICITY,9267118,via STS,1.985202,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,EBURONES,1037139,unchanged
 2026-09-06,MOMBASA B,9739501,via STS,1.799999,Karachi Keamari,Delivered,Other destinations,Karachi Keamari,Delivered,Other destinations,KARACHI,9903413,unchanged
 2026-09-06,OTTOMAN EQUITY,9404950,direct (no STS),1.032604,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,OTTOMAN EQUITY,9404950,unchanged
 2026-09-07,AL RIQQA,9534808,via STS,2.000002,Kochi Refinery,Delivered,India,Kochi Refinery,Delivered,India,DESH VISHAL,9371749,unchanged
-2026-09-07,ERECTER,9315082,direct (no STS),1.946652,,In Transit,No destination yet,,In Transit,No destination yet,ERECTER,9315082,unchanged
-2026-09-07,FELICITY,9267118,via STS,1.985202,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,EBURONES,1037139,unchanged
+2026-09-07,ERECTER,9315082,via STS,1.946652,NSRP,Delivered,Other destinations,NSRP,Delivered,Other destinations,IRINI N. LEMOS,9831218,unchanged
 2026-09-07,NISSOS DESPOTIKO,9845697,direct (no STS),1.998273,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),NISSOS DESPOTIKO,9845697,unchanged
-2026-09-07,NISSOS KYTHNOS,9853852,via STS,1.980001,SRC Jurong,Delivered,Singapore,SRC Jurong,Delivered,Singapore,HE RONG HAI,9603192,unchanged
+2026-09-07,NISSOS KYTHNOS,9853852,via STS,1.982787,SRC Jurong,Delivered,Singapore,SRC Jurong,Delivered,Singapore,HE RONG HAI,9603192,unchanged
 2026-09-07,PHOTINI,9753363,direct (no STS),1.0645,BORL Jamnagar Oil Terminal,Delivered,India,BORL Jamnagar Oil Terminal,Delivered,India,PHOTINI,9753363,unchanged
-2026-09-07,ROTTERDAM ENERGY,9508859,via STS,1.986825,,,No destination yet,,,No destination yet,MORNING HOPE,9789283,unchanged
+2026-09-07,ROTTERDAM ENERGY,9508859,via STS,1.986831,,,No destination yet,,,No destination yet,MORNING HOPE,9789283,unchanged
+2026-09-07,SUPREME,9296418,via STS,0.971983,Sriracha,Delivered,Other destinations,Sriracha,Delivered,Other destinations,POPI P,9934319,unchanged
 2026-09-08,AL DERWAZAH,9653410,direct (no STS),2.000002,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),AL DERWAZAH,9653410,unchanged
-2026-09-08,FINLAND PROSPERITY,9376751,direct (no STS),1.927877,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),FINLAND PROSPERITY,9376751,unchanged
+2026-09-08,AL DHANNAH,9783734,direct (no STS),1.936695,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),AL DHANNAH,9783734,unchanged
 2026-09-08,GHANA PROSPERITY,9732541,via STS,1.994882,Huizhou GPC Terminal,Delivered,China,Huizhou GPC Terminal,Delivered,China,NEW PARADISE,9398060,unchanged
 2026-09-08,GRIT,9243150,via STS,2.082003,Kawasaki Refinery,Delivered,Other destinations,Kawasaki Refinery,Delivered,Other destinations,DHT PANTHER,9722900,unchanged
 2026-09-08,NISSOS KEROS,9856074,via STS,2.002267,Geoje,Delivered,Other destinations,Geoje,Delivered,Other destinations,SEADUCHESS,9876440,unchanged
 2026-09-08,SENEGAL PROSPERITY,9532757,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,SENEGAL PROSPERITY,9532757,unchanged
 2026-09-09,INDONESIA PROSPERITY,9595228,via STS,2.000002,FPCC Mailiao Refinery,Delivered,Taiwan,FPCC Mailiao Refinery,Delivered,Taiwan,DHT TAIGA,9590888,unchanged
-2026-09-11,KASSAB,9783710,direct (no STS),2.072002,Bayuquan,In Transit,No destination yet,Bayuquan,In Transit,No destination yet,KASSAB,9783710,unchanged
-2026-09-11,MAJRA,9830812,direct (no STS),2.000002,Quanzhou,In Transit,No destination yet,Quanzhou,In Transit,No destination yet,MAJRA,9830812,unchanged
+2026-09-11,CAMEROON PROSPERITY,9315159,via STS,2.000002,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,GASSAN,9562697,unchanged
+2026-09-11,KASSAB,9783710,direct (no STS),2.072002,Xian Ren Dao,Delivered,Other destinations,Xian Ren Dao,Delivered,Other destinations,KASSAB,9783710,unchanged
+2026-09-11,MAJRA,9830812,direct (no STS),2.000002,FREP Plant,Delivered,China,FREP Plant,Delivered,China,MAJRA,9830812,unchanged
 2026-09-11,SAMOA PROSPERITY,9294575,via STS,2.000002,SK Ulsan,Delivered,South Korea,SK Ulsan,Delivered,South Korea,FRONT CLYDE,1116038,unchanged
 2026-09-12,AL FAYA,9602629,direct (no STS),2.134705,FOTT,Delivered,Taiwan,FOTT,Delivered,Taiwan,AL FAYA,9602629,unchanged
 2026-09-12,AL FUNTAS,9653408,via STS,2.000002,Rizhao,Delivered,China,Rizhao,Delivered,China,SKOPELOS,9381720,unchanged
-2026-09-12,ON PRIDE,9945318,via STS,0.744122,South-East Asia,Scheduled,Other destinations,South-East Asia,Scheduled,Other destinations,SAMOTHRAKI,1033808,unchanged
+2026-09-12,ON PRIDE,9945318,via STS,0.744122,New Mangalore Refinery,Delivered,Other destinations,New Mangalore Refinery,Delivered,Other destinations,SAMOTHRAKI,1033808,unchanged
 2026-09-12,OTTOMAN COURTESY,9788708,direct (no STS),1.029642,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,OTTOMAN COURTESY,9788708,unchanged
-2026-09-12,PORTUGAL PROSPERITY,9385843,direct (no STS),1.999996,Eastern Asia,In Transit,No destination yet,Eastern Asia,In Transit,No destination yet,PORTUGAL PROSPERITY,9385843,unchanged
-2026-09-12,ROMANIA PROSPERITY,9315161,via STS,1.980001,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,GASSAN,9562697,unchanged
+2026-09-12,PORTUGAL PROSPERITY,9385843,direct (no STS),1.999996,S-Oil Onsan,Delivered,Other destinations,S-Oil Onsan,Delivered,Other destinations,PORTUGAL PROSPERITY,9385843,unchanged
+2026-09-12,ROMANIA PROSPERITY,9315161,direct (no STS),2.000826,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),ROMANIA PROSPERITY,9315161,unchanged
 2026-09-12,SINGAPORE PROSPERITY,9419967,via STS,2.021646,NSRP,Delivered,Other destinations,NSRP,Delivered,Other destinations,SHIRAYUKI,9398084,unchanged
 2026-09-12,TOGO PROSPERITY,9411032,via STS,2.000002,,,No destination yet,,,No destination yet,TAMBA,9343405,unchanged
 2026-09-13,KAZIMAH III,9329693,direct (no STS),2.111917,Ras Markaz,Delivered,Other destinations,Ras Markaz,Delivered,Other destinations,KAZIMAH III,9329693,unchanged
 2026-09-13,SILVER SHINE,9421415,via STS,2.000002,,,No destination yet,,,No destination yet,MARAN ATHENA,9770505,unchanged
 2026-09-13,SURINAME PROSPERITY,9376749,via STS,1.979994,SRC Jurong,Delivered,Singapore,SRC Jurong,Delivered,Singapore,TONG ZHOU GONG JI,9646986,unchanged
+2026-09-13,VIEIRA,9234654,direct (no STS),2.000336,Gulf of Oman,In Transit,Oman / GoO (STS area),Gulf of Oman,In Transit,Oman / GoO (STS area),VIEIRA,9234654,unchanged
 2026-09-14,ALGERIA PROSPERITY,9534042,via STS,1.960182,Kiire,Delivered,Other destinations,Kiire,Delivered,Other destinations,OLYMPUS,9941661,unchanged
 2026-09-14,RAIN CUBIC,9384203,direct (no STS),1.959999,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),RAIN CUBIC,9384203,unchanged
-2026-09-14,VADIN,9324100,via STS,1.980001,HMEL Mundra Oil Terminal,Delivered,Other destinations,HMEL Mundra Oil Terminal,Delivered,Other destinations,VITTORIA,9890977,unchanged
+2026-09-14,VADIN,9324100,via STS,1.994983,HMEL Mundra Oil Terminal,Delivered,Other destinations,HMEL Mundra Oil Terminal,Delivered,Other destinations,VITTORIA,9890977,unchanged
 2026-09-15,AJWAD,9830795,direct (no STS),2.134504,BORL Jamnagar Oil Terminal,Delivered,India,BORL Jamnagar Oil Terminal,Delivered,India,AJWAD,9830795,unchanged
-2026-09-15,NAFEES,9830800,direct (no STS),2.12866,Mundra,In Transit,No destination yet,Mundra,In Transit,No destination yet,NAFEES,9830800,unchanged
-2026-09-15,NOBLE,9389253,via STS,0.999998,,,No destination yet,,,No destination yet,NAVE QUASAR,9514559,unchanged
+2026-09-15,NAFEES,9830800,direct (no STS),2.12866,HMEL Mundra Oil Terminal,Delivered,Other destinations,HMEL Mundra Oil Terminal,Delivered,Other destinations,NAFEES,9830800,unchanged
+2026-09-15,NOBLE,9389253,via STS,1.945684,,,No destination yet,,,No destination yet,NAVE QUASAR,9514559,unchanged
 2026-09-16,AL YAHR,9470040,direct (no STS),2.000002,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,AL YAHR,9470040,unchanged
-2026-09-16,BASRAH ENERGY,9391775,direct (no STS),1.959999,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),BASRAH ENERGY,9391775,unchanged
+2026-09-16,BASRAH ENERGY,9391775,direct (no STS),1.961553,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),BASRAH ENERGY,9391775,unchanged
 2026-09-16,RAWAQ,9853591,direct (no STS),1.994455,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,RAWAQ,9853591,unchanged
 2026-09-16,ZAYNAH,9854703,direct (no STS),2.000002,HMEL Mundra Oil Terminal,Delivered,Other destinations,HMEL Mundra Oil Terminal,Delivered,Other destinations,ZAYNAH,9854703,unchanged
-2026-09-17,AL MAQAM,9732577,via STS,1.959999,,,No destination yet,,,No destination yet,UNIVERSAL WINNER,9837602,unchanged
-2026-09-17,ANGOLA B,9623685,via STS,0.999998,,,No destination yet,,,No destination yet,NAVE QUASAR,9514559,unchanged
-2026-09-17,EMERALD SHINE,9384227,direct (no STS),1.999996,Mangalore,In Transit,No destination yet,Mangalore,In Transit,No destination yet,EMERALD SHINE,9384227,unchanged
+2026-09-17,AL MAQAM,9732577,via STS,1.991712,,,No destination yet,,,No destination yet,UNIVERSAL WINNER,9837602,unchanged
+2026-09-17,ANGOLA B,9623685,via STS,1.999996,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,GASSAN,9562697,unchanged
+2026-09-17,EMERALD SHINE,9384227,direct (no STS),1.999996,New Mangalore Refinery,Delivered,Other destinations,New Mangalore Refinery,Delivered,Other destinations,EMERALD SHINE,9384227,unchanged
+2026-09-17,ROTTERDAM ENERGY,9508859,via STS,1.986831,CNPC Qinzhou Refinery,Delivered,Other destinations,CNPC Qinzhou Refinery,Delivered,Other destinations,NEW STRENGTH,9515929,unchanged
 2026-09-17,ST1,9256999,direct (no STS),1.615167,,,No destination yet,,,No destination yet,ST1,9256999,unchanged
 2026-09-17,TANZANIA PROSPERITY,9414931,via STS,1.999996,,,No destination yet,,,No destination yet,YUAN GUI YANG,9843302,unchanged
 2026-09-17,TITANIUM SHINE,9519482,via STS,1.999996,Huizhou GPC Terminal,Delivered,China,Huizhou GPC Terminal,Delivered,China,OLYMPIC LIFE,9844277,unchanged
 2026-09-18,DAS,9854507,via STS,1.99643,Geelong Refinery,Delivered,Other destinations,Geelong Refinery,Delivered,Other destinations,YASA SCORPION,9643271,unchanged
-2026-09-18,FELICITY,9267118,via STS,2.006575,,In Transit,No destination yet,,In Transit,No destination yet,GRAND LADY,9406166,unchanged
-2026-09-18,NORNS,9439058,direct (no STS),1.959999,Ain Sukhna,In Transit,Egypt,Ain Sukhna,In Transit,Egypt,NORNS,9439058,unchanged
-2026-09-19,ARGOS EXPLORER,9419618,via STS,1.978592,,,No destination yet,,,No destination yet,FRONT SURNA,1087512,unchanged
-2026-09-19,FUJAIRAH ENERGY,9723071,direct (no STS),1.999996,,In Transit,No destination yet,,In Transit,No destination yet,FUJAIRAH ENERGY,9723071,unchanged
-2026-09-19,SAMHA,9858450,via STS,2.000002,Karachi Keamari,Delivered,Other destinations,Karachi Keamari,Delivered,Other destinations,MARDAN,9360453,unchanged
+2026-09-18,FELICITY,9267118,via STS,2.006575,NSRP,Delivered,Other destinations,NSRP,Delivered,Other destinations,GRAND LADY,9406166,unchanged
+2026-09-18,FIJI PROSPERITY,9740330,direct (no STS),2.000002,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),FIJI PROSPERITY,9740330,unchanged
+2026-09-18,NORNS,9439058,direct (no STS),1.959999,,In Transit,No destination yet,,In Transit,No destination yet,NORNS,9439058,unchanged
+2026-09-18,TUNISIA PROSPERITY,9568809,direct (no STS),2.000002,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),TUNISIA PROSPERITY,9568809,unchanged
+2026-09-19,ARGOS EXPLORER,9419618,via STS,1.978586,,,No destination yet,,,No destination yet,FRONT SURNA,1087512,unchanged
+2026-09-19,FUJAIRAH ENERGY,9723071,direct (no STS),1.999996,FOTT,Delivered,Taiwan,FOTT,Delivered,Taiwan,FUJAIRAH ENERGY,9723071,unchanged
+2026-09-19,SAMHA,9858450,via STS,1.949998,Karachi Keamari,Delivered,Other destinations,Karachi Keamari,Delivered,Other destinations,MARDAN,9360453,unchanged
 2026-09-19,UMM AL AISH,9534781,direct (no STS),2.000002,Ras Markaz,Delivered,Other destinations,Ras Markaz,Delivered,Other destinations,UMM AL AISH,9534781,unchanged
-2026-09-19,UQAB,9830824,direct (no STS),1.989838,,Delivered,No destination yet,,Delivered,No destination yet,UQAB,9830824,unchanged
-2026-09-20,NISSOS KEROS,9856074,direct (no STS),1.959999,Yeosu,In Transit,South Korea,Yeosu,In Transit,South Korea,NISSOS KEROS,9856074,unchanged
-2026-09-20,OCEAN THUNDER,9416422,direct (no STS),1.075979,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,OCEAN THUNDER,9416422,unchanged
+2026-09-19,UQAB,9830824,via STS,1.989838,,,No destination yet,,,No destination yet,KAZUSA,9513402,unchanged
+2026-09-20,CAMEROON PROSPERITY,9315159,via STS,2.000002,Cosmo Sakai Refinery,Delivered,Other destinations,Cosmo Sakai Refinery,Delivered,Other destinations,OLYMPIC TRUST,9437177,unchanged
+2026-09-20,NISSOS KEROS,9856074,direct (no STS),2.030948,Qingdao Huangdao,Delivered,China,Qingdao Huangdao,Delivered,China,NISSOS KEROS,9856074,unchanged
+2026-09-20,OCEAN THUNDER,9416422,direct (no STS),1.075973,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,OCEAN THUNDER,9416422,unchanged
 2026-09-20,PROMISE,1038896,via STS,1.918499,Petrochina Jieyang Terminal,Delivered,China,Petrochina Jieyang Terminal,Delivered,China,NEW CONSTANT,9708514,unchanged
 2026-09-21,AL YARMOUK,9653422,via STS,2.000002,Kochi Refinery,Delivered,India,Kochi Refinery,Delivered,India,DESH VISHAL,9371749,unchanged
 2026-09-21,GREECE PROSPERITY,9723112,via STS,1.989995,Keiyo Sea Berth,Delivered,Other destinations,Keiyo Sea Berth,Delivered,Other destinations,YIANNIS LATSIS,9923487,unchanged
-2026-09-21,MAHARAH,9779812,direct (no STS),2.000002,Zhanjiang,In Transit,No destination yet,Zhanjiang,In Transit,No destination yet,MAHARAH,9779812,unchanged
+2026-09-21,KUWAIT PROSPERITY,9722936,direct (no STS),1.999612,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),KUWAIT PROSPERITY,9722936,unchanged
+2026-09-21,MAHARAH,9779812,direct (no STS),2.000002,Ningbo,In Transit,China,Ningbo,In Transit,China,MAHARAH,9779812,unchanged
 2026-09-21,MIKELA P,9440382,direct (no STS),1.037976,IndianOil Vadinar SMPL,Delivered,India,IndianOil Vadinar SMPL,Delivered,India,MIKELA P,9440382,unchanged
 2026-09-21,NISSOS RHENIA,9845685,via STS,1.99631,ATB,Delivered,Other destinations,ATB,Delivered,Other destinations,MARAN HELIOS,9761358,unchanged
-2026-09-21,PANAMA PROSPERITY,9514561,direct (no STS),1.999996,India,In Transit,India,India,In Transit,India,PANAMA PROSPERITY,9514561,unchanged
-2026-09-21,TUNISIA PROSPERITY,9568809,direct (no STS),2.000002,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),TUNISIA PROSPERITY,9568809,unchanged
+2026-09-21,PANAMA PROSPERITY,9514561,direct (no STS),1.999996,Ulsan,In Transit,South Korea,Ulsan,In Transit,South Korea,PANAMA PROSPERITY,9514561,unchanged
 2026-09-22,BULGARIA PROSPERITY,9387566,direct (no STS),2.124188,,In Transit,No destination yet,,In Transit,No destination yet,BULGARIA PROSPERITY,9387566,unchanged
-2026-09-22,GOLD SHINE,9519717,direct (no STS),2.000002,Quanzhou,In Transit,No destination yet,Quanzhou,In Transit,No destination yet,GOLD SHINE,9519717,unchanged
-2026-09-22,MOZAMBIQUE B,9709075,direct (no STS),1.999996,Vadinar,In Transit,India,Vadinar,In Transit,India,MOZAMBIQUE B,9709075,unchanged
+2026-09-22,FINLAND PROSPERITY,9376751,direct (no STS),1.927877,IOC Mundra Oil Terminal,Delivered,Other destinations,IOC Mundra Oil Terminal,Delivered,Other destinations,FINLAND PROSPERITY,9376751,unchanged
+2026-09-22,GOLD SHINE,9519717,direct (no STS),2.000002,Quanzhou,Delivered,Other destinations,Quanzhou,Delivered,Other destinations,GOLD SHINE,9519717,unchanged
+2026-09-22,MOZAMBIQUE B,9709075,direct (no STS),1.999996,Ulsan,In Transit,South Korea,Ulsan,In Transit,South Korea,MOZAMBIQUE B,9709075,unchanged
 2026-09-22,NISSOS DESPOTIKO,9845697,via STS,1.959917,,,No destination yet,,,No destination yet,SEA EMERALD,9852119,unchanged
-2026-09-22,SWEDEN PROSPERITY,9588392,direct (no STS),2.000002,Vadinar,In Transit,India,Vadinar,In Transit,India,SWEDEN PROSPERITY,9588392,unchanged
+2026-09-22,SWEDEN PROSPERITY,9588392,direct (no STS),2.000002,Yeosu,In Transit,South Korea,Yeosu,In Transit,South Korea,SWEDEN PROSPERITY,9588392,unchanged
 2026-09-23,CE HAMILTON,9411238,direct (no STS),1.037422,IOC Mundra Oil Terminal,Delivered,Other destinations,IOC Mundra Oil Terminal,Delivered,Other destinations,CE HAMILTON,9411238,unchanged
-2026-09-23,CYPRUS PROSPERITY,9595216,direct (no STS),1.914989,,In Transit,No destination yet,,In Transit,No destination yet,CYPRUS PROSPERITY,9595216,unchanged
-2026-09-23,DIAMOND SHINE,9384239,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,DIAMOND SHINE,9384239,unchanged
+2026-09-23,CYPRUS PROSPERITY,9595216,via STS,1.914989,Kochi Refinery,Delivered,India,Kochi Refinery,Delivered,India,DINO,9923994,unchanged
+2026-09-23,DIAMOND SHINE,9384239,direct (no STS),2.000002,Ningbo Shihua Crude Oil Terminal,Delivered,China,Ningbo Shihua Crude Oil Terminal,Delivered,China,DIAMOND SHINE,9384239,unchanged
 2026-09-23,KIKU,9329796,via STS,2.011727,FPCC Mailiao Refinery,Delivered,Taiwan,FPCC Mailiao Refinery,Delivered,Taiwan,FPMC C NOBLE,9419955,unchanged
+2026-09-23,NISSOS KYTHNOS,9853852,via STS,2.019457,Wanzijiao,Delivered,Other destinations,Wanzijiao,Delivered,Other destinations,ARCHIGOS,1052878,unchanged
 2026-09-23,RIMTHAN,9779836,direct (no STS),1.999996,Dalian,In Transit,China,Dalian,In Transit,China,RIMTHAN,9779836,unchanged
 2026-09-23,SAPHIRE SHINE,9384198,direct (no STS),2.000002,Zhanjiang,In Transit,No destination yet,Zhanjiang,In Transit,No destination yet,SAPHIRE SHINE,9384198,unchanged
 2026-09-23,SILVER SHINE,9421415,direct (no STS),2.000002,Lianyungang,In Transit,No destination yet,Lianyungang,In Transit,No destination yet,SILVER SHINE,9421415,unchanged
-2026-09-24,KHURAIS,9783679,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,KHURAIS,9783679,unchanged
-2026-09-24,KUWAIT PROSPERITY,9722936,direct (no STS),1.999612,,In Transit,No destination yet,,In Transit,No destination yet,KUWAIT PROSPERITY,9722936,unchanged
-2026-09-24,MALAYSIA PROSPERITY,9395305,direct (no STS),2.000002,Vadinar,In Transit,India,Vadinar,In Transit,India,MALAYSIA PROSPERITY,9395305,unchanged
-2026-09-24,PLATINUM SHINE,9378541,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,PLATINUM SHINE,9378541,unchanged
-2026-09-24,QASBA,9853589,direct (no STS),2.000002,Made Island,In Transit,No destination yet,Made Island,In Transit,No destination yet,QASBA,9853589,unchanged
+2026-09-24,BAHRAIN PROSPERITY,9596947,via STS,1.989932,Ningbo Shihua Crude Oil Terminal,Delivered,China,Ningbo Shihua Crude Oil Terminal,Delivered,China,SEA SPLENDOR,9575101,unchanged
+2026-09-24,KHURAIS,9783679,direct (no STS),2.000002,Ulsan,In Transit,South Korea,Ulsan,In Transit,South Korea,KHURAIS,9783679,unchanged
+2026-09-24,MALAYSIA PROSPERITY,9395305,direct (no STS),2.000002,Ulsan,In Transit,South Korea,Ulsan,In Transit,South Korea,MALAYSIA PROSPERITY,9395305,unchanged
+2026-09-24,PLATINUM SHINE,9378541,direct (no STS),2.000002,Visakhapatnam Refinery,Delivered,India,Visakhapatnam Refinery,Delivered,India,PLATINUM SHINE,9378541,unchanged
+2026-09-24,QASBA,9853589,direct (no STS),2.000002,Made Island,Delivered,Other destinations,Made Island,Delivered,Other destinations,QASBA,9853589,unchanged
 2026-09-25,GHANA PROSPERITY,9732541,via STS,2.000002,Rizhao,Delivered,China,Rizhao,Delivered,China,YUAN QIU HU,9723590,unchanged
-2026-09-25,NISALAH,9484730,direct (no STS),2.000002,Caofeidian,In Transit,No destination yet,Caofeidian,In Transit,No destination yet,NISALAH,9484730,unchanged
+2026-09-25,NISALAH,9484730,direct (no STS),2.000002,Rizhao,In Transit,China,Rizhao,In Transit,China,NISALAH,9484730,unchanged
 2026-09-25,ROMANIA PROSPERITY,9315161,via STS,1.999996,Zhoushan Islands,Delivered,China,Zhoushan Islands,Delivered,China,ADVANTAGE VERDICT,9933535,unchanged
-2026-09-25,SAMOA PROSPERITY,9294575,direct (no STS),2.000002,Vadinar,In Transit,India,Vadinar,In Transit,India,SAMOA PROSPERITY,9294575,unchanged
-2026-09-25,SINGAPORE PROSPERITY,9419967,direct (no STS),2.000002,Vadinar,In Transit,India,Vadinar,In Transit,India,SINGAPORE PROSPERITY,9419967,unchanged
+2026-09-25,SAMOA PROSPERITY,9294575,direct (no STS),2.000002,Ulsan,In Transit,South Korea,Ulsan,In Transit,South Korea,SAMOA PROSPERITY,9294575,unchanged
+2026-09-25,SINGAPORE PROSPERITY,9419967,direct (no STS),2.000002,Mumbai Refinery,Delivered,India,Mumbai Refinery,Delivered,India,SINGAPORE PROSPERITY,9419967,unchanged
 2026-09-26,AL FAYA,9602629,direct (no STS),1.959999,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,AL FAYA,9602629,unchanged
-2026-09-26,JANA,9386938,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,JANA,9386938,unchanged
+2026-09-26,JANA,9386938,direct (no STS),2.000002,Zhoushan,In Transit,China,Zhoushan,In Transit,China,JANA,9386938,unchanged
 2026-09-26,KNOSSOS,9489285,direct (no STS),0.322642,,,No destination yet,,,No destination yet,KNOSSOS,9489285,unchanged
-2026-09-26,MIR MAHNA,5165776,direct (no STS),0.027958,,,No destination yet,,,No destination yet,MIR MAHNA,5165776,unchanged
 2026-09-26,MOUNT FUJI,9509011,direct (no STS),0.999998,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,MOUNT FUJI,9509011,unchanged
-2026-09-26,MYANMAR PROSPERITY,9315070,direct (no STS),2.000002,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),MYANMAR PROSPERITY,9315070,unchanged
+2026-09-26,MYANMAR PROSPERITY,9315070,direct (no STS),1.999996,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),MYANMAR PROSPERITY,9315070,unchanged
 2026-09-27,EGYPT PROSPERITY,9534004,via STS,1.991153,,,No destination yet,,,No destination yet,YUAN YANG HU,9398943,unchanged
 2026-09-27,ON PHOENIX,9893228,via STS,0.699999,Mumbai Refinery,Delivered,India,Mumbai Refinery,Delivered,India,ALEXIA,9389966,unchanged
-2026-09-27,SONANGOL NAMIBE,9325049,direct (no STS),1.039668,,In Transit,No destination yet,,In Transit,No destination yet,SONANGOL NAMIBE,9325049,unchanged
+2026-09-27,SONANGOL NAMIBE,9325049,direct (no STS),1.039668,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),SONANGOL NAMIBE,9325049,unchanged
+2026-09-28,AL FUNTAS,9653408,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,AL FUNTAS,9653408,unchanged
 2026-09-28,PERU PROSPERITY,9418066,via STS,1.999996,Keiyo Sea Berth,Delivered,Other destinations,Keiyo Sea Berth,Delivered,Other destinations,CHOKAISAN,9562685,unchanged
-2026-09-28,SAHBA,9388273,direct (no STS),1.999996,,In Transit,No destination yet,,In Transit,No destination yet,SAHBA,9388273,unchanged
-2026-09-28,TATAKI,9410210,direct (no STS),1.008961,,In Transit,No destination yet,,In Transit,No destination yet,TATAKI,9410210,unchanged
-2026-09-29,PRINCESS VANYA,9629366,direct (no STS),2.00611,Sikka,In Transit,No destination yet,Sikka,In Transit,No destination yet,PRINCESS VANYA,9629366,unchanged
+2026-09-28,SAHBA,9388273,direct (no STS),2.000002,Zhoushan,In Transit,China,Zhoushan,In Transit,China,SAHBA,9388273,unchanged
+2026-09-28,TATAKI,9410210,direct (no STS),1.008961,IndianOil Vadinar SMPL,Delivered,India,IndianOil Vadinar SMPL,Delivered,India,TATAKI,9410210,unchanged
+2026-09-29,BRONZE SHINE,9386964,direct (no STS),1.999996,,In Transit,No destination yet,,In Transit,No destination yet,BRONZE SHINE,9386964,unchanged
+2026-09-29,KUWAIT PROSPERITY,9722936,direct (no STS),1.999612,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),KUWAIT PROSPERITY,9722936,unchanged
+2026-09-29,PEARL SHINE,9386952,direct (no STS),2.000002,Kochi Refinery,Delivered,India,Kochi Refinery,Delivered,India,PEARL SHINE,9386952,unchanged
+2026-09-29,PRINCESS VANYA,9629366,direct (no STS),2.00611,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,PRINCESS VANYA,9629366,unchanged
+2026-09-30,KASOS,9800257,direct (no STS),1.003904,IndianOil Vadinar SMPL,Delivered,India,IndianOil Vadinar SMPL,Delivered,India,KASOS,9800257,unchanged
+2026-09-30,LESVOS,9772321,direct (no STS),1.01776,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,LESVOS,9772321,unchanged
+2026-09-30,LOYALTY,9182306,direct (no STS),1.997505,Gulf of Oman,In Transit,Oman / GoO (STS area),Gulf of Oman,In Transit,Oman / GoO (STS area),LOYALTY,9182306,unchanged
+2026-09-30,OTTOMAN COURTESY,9788708,direct (no STS),0.999998,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,OTTOMAN COURTESY,9788708,unchanged
+2026-09-30,PATMOS I,9800245,direct (no STS),1.043278,HMEL Mundra Oil Terminal,Delivered,Other destinations,HMEL Mundra Oil Terminal,Delivered,Other destinations,PATMOS I,9800245,unchanged
+2026-10-01,DAR SALWA,9534779,via STS,2.133705,,,No destination yet,,,No destination yet,ANDROMEDA,9352561,unchanged
+2026-10-01,GUYANA PROSPERITY,9728693,direct (no STS),1.999996,,In Transit,No destination yet,,In Transit,No destination yet,GUYANA PROSPERITY,9728693,unchanged
+2026-10-01,INDONESIA PROSPERITY,9595228,via STS,1.999996,Qingdao Huangdao,Delivered,China,Qingdao Huangdao,Delivered,China,XIN SHEN YANG,9416654,unchanged
+2026-10-01,SUPREME,9296418,via STS,0.971983,JPUT,Delivered,Other destinations,JPUT,Delivered,Other destinations,CE BERMUDA,9411226,unchanged
+2026-10-01,TANZANIA PROSPERITY,9414931,via STS,2.000002,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,HAKKAISAN,9376878,unchanged
+2026-10-02,ANGOLA PROSPERITY,9896414,direct (no STS),2.000002,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),ANGOLA PROSPERITY,9896414,unchanged
+2026-10-02,BARBADOS PROSPERITY,9377418,direct (no STS),1.999996,Gulf of Oman,In Transit,Oman / GoO (STS area),Gulf of Oman,In Transit,Oman / GoO (STS area),BARBADOS PROSPERITY,9377418,unchanged
+2026-10-02,FELICITY,9267118,via STS,2.032929,Beilun Suansha,Delivered,China,Beilun Suansha,Delivered,China,FREUD,9804461,unchanged
+2026-10-02,FIJI PROSPERITY,9740330,via STS,2.000002,Visakhapatnam Refinery,Delivered,India,Visakhapatnam Refinery,Delivered,India,OCEAN LILY,9284960,unchanged
+2026-10-02,GRIT,9243150,via STS,1.904869,Cosmo Sakai Refinery,Delivered,Other destinations,Cosmo Sakai Refinery,Delivered,Other destinations,MARAN ARIADNE,9770517,unchanged
+2026-10-02,LUCIA A,9228655,direct (no STS),1.036259,Ain Sukhna,Delivered,Egypt,Ain Sukhna,Delivered,Egypt,LUCIA A,9228655,unchanged
+2026-10-02,MONACO PROSPERITY,9597240,direct (no STS),2.000002,Ulsan,In Transit,South Korea,Ulsan,In Transit,South Korea,MONACO PROSPERITY,9597240,unchanged
+2026-10-02,SIDR,9854715,direct (no STS),2.000002,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),SIDR,9854715,unchanged
+2026-10-03,ALRAYA,9320831,via STS,1.949118,Shikoku Refinery,Delivered,Other destinations,Shikoku Refinery,Delivered,Other destinations,STENA SUEDE,9579042,unchanged
+2026-10-03,ARGOS EXPLORER,9419618,via STS,2.000002,,,No destination yet,,,No destination yet,DESH VAIBHAV,9297498,unchanged
+2026-10-03,GREECE PROSPERITY,9723112,via STS,1.98475,,,No destination yet,,,No destination yet,NEW FRONTIER,9379727,unchanged
+2026-10-03,SURINAME PROSPERITY,9376749,via STS,1.989995,Caofeidian,Delivered,Other destinations,Caofeidian,Delivered,Other destinations,COSGRACE LAKE,9294587,unchanged
+2026-10-03,TUNISIA PROSPERITY,9568809,direct (no STS),1.999996,Vadinar,In Transit,India,Vadinar,In Transit,India,TUNISIA PROSPERITY,9568809,unchanged
+2026-10-04,CHILE PROSPERITY,9826847,via STS,1.999996,,,No destination yet,,,No destination yet,RYUOHSAN,9878682,unchanged
+2026-10-04,CRYSTAL SHINE,9387009,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,CRYSTAL SHINE,9387009,unchanged
+2026-10-04,CYPRUS PROSPERITY,9595216,via STS,2.000002,Kochi Refinery,Delivered,India,Kochi Refinery,Delivered,India,DINO,9923994,unchanged
+2026-10-04,FUJAIRAH ENERGY,9723071,via STS,1.999996,Cosmo Yokkaichi Refinery,Delivered,Other destinations,Cosmo Yokkaichi Refinery,Delivered,Other destinations,FRONT TWEED,9920784,unchanged
+2026-10-04,HESTIA,9310654,via STS,1.959999,New Mangalore Refinery,Delivered,Other destinations,New Mangalore Refinery,Delivered,Other destinations,FRONT POLLUX,9780263,unchanged
+2026-10-05,AL KOUT,9653434,via STS,2.000002,,,No destination yet,,,No destination yet,C.MAJESTY,9402990,unchanged
+2026-10-05,BAHRAIN PROSPERITY,9596947,via STS,2.000002,,,No destination yet,,,No destination yet,ELLINIS,1071549,unchanged
+2026-10-05,ON PRECIOUS,9893216,via STS,0.749997,Bizerte,Delivered,Other destinations,Bizerte,Delivered,Other destinations,AMADES,9903126,unchanged
+2026-10-05,ST3,9220964,via STS,1.896309,,,No destination yet,,,No destination yet,DILIGENT WARRIOR,9750050,unchanged
+2026-10-06,TITANIUM SHINE,9519482,direct (no STS),2.000002,Quanzhou,In Transit,No destination yet,Quanzhou,In Transit,No destination yet,TITANIUM SHINE,9519482,unchanged
+2026-10-07,AL DERWAZAH,9653410,via STS,2.000002,,,No destination yet,,,No destination yet,PANTANASSA,9424261,unchanged
+2026-10-07,AL DHANNAH,9783734,via STS,1.942576,Yantai,Delivered,Other destinations,Yantai,Delivered,Other destinations,HELLAS FOS,9928645,unchanged
+2026-10-07,LA,9271341,via STS,1.037026,S-Oil Onsan,Delivered,Other destinations,S-Oil Onsan,Delivered,Other destinations,NEW VISION,9804459,unchanged
+2026-10-07,NISSOS DESPOTIKO,9845697,via STS,1.861878,Jinzhou Port,Delivered,Other destinations,Jinzhou Port,Delivered,Other destinations,ALKINOOS,1025485,unchanged
+2026-10-07,NISSOS KEROS,9856074,via STS,2.03008,Qingdao Huangdao,Delivered,China,Qingdao Huangdao,Delivered,China,SEATRIUMPH,9783722,unchanged
+2026-10-07,PORTUGAL PROSPERITY,9385843,direct (no STS),1.999392,Ulsan,In Transit,South Korea,Ulsan,In Transit,South Korea,PORTUGAL PROSPERITY,9385843,unchanged
+2026-10-07,SPAIN B,9722924,via STS,2.000002,Kiire,Delivered,Other destinations,Kiire,Delivered,Other destinations,OLYMPUS,9941661,unchanged
+2026-10-07,THAILAND PROSPERITY,9575955,direct (no STS),1.999996,Gulf of Oman,Delivered,Oman / GoO (STS area),Gulf of Oman,Delivered,Oman / GoO (STS area),THAILAND PROSPERITY,9575955,unchanged
+2026-10-08,AL RIQQA,9534808,via STS,1.900001,Rizhao,Delivered,China,Rizhao,Delivered,China,XIN TONG YANG,9389758,unchanged
+2026-10-08,AL YAHR,9470040,direct (no STS),1.96778,,In Transit,No destination yet,,In Transit,No destination yet,AL YAHR,9470040,unchanged
+2026-10-08,BRUNEI PROSPERITY,9389899,via STS,2.000002,Visakhapatnam Refinery,Delivered,India,Visakhapatnam Refinery,Delivered,India,XIN AN YANG,9473389,unchanged
+2026-10-08,ELLIE,9418614,direct (no STS),0.980003,,In Transit,No destination yet,,In Transit,No destination yet,ELLIE,9418614,unchanged
+2026-10-08,FLORA,9291286,direct (no STS),2.000002,Zhoushan,In Transit,China,Zhoushan,In Transit,China,FLORA,9291286,unchanged
+2026-10-08,KAZIMAH III,9329693,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,KAZIMAH III,9329693,unchanged
+2026-10-08,RAWAQ,9853591,direct (no STS),1.990002,Lianyungang,In Transit,No destination yet,Lianyungang,In Transit,No destination yet,RAWAQ,9853591,unchanged
+2026-10-08,ROMANIA PROSPERITY,9315161,via STS,1.990197,,,No destination yet,,,No destination yet,COSGOLD LAKE,9585194,unchanged
+2026-10-08,SRI LANKA PROSPERITY,9575943,direct (no STS),1.900001,,In Transit,No destination yet,,In Transit,No destination yet,SRI LANKA PROSPERITY,9575943,unchanged
+2026-10-08,TORKEL,9340635,direct (no STS),1.945816,,In Transit,No destination yet,,In Transit,No destination yet,TORKEL,9340635,unchanged
+2026-10-08,ZAYNAH,9854703,direct (no STS),1.999996,Zhoushan,In Transit,China,Zhoushan,In Transit,China,ZAYNAH,9854703,unchanged
+2026-10-09,MYANMAR PROSPERITY,9315070,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,MYANMAR PROSPERITY,9315070,unchanged
+2026-10-09,OTTOMAN SINCERITY,9788710,direct (no STS),1.029642,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,OTTOMAN SINCERITY,9788710,unchanged
+2026-10-09,SANAM,9858486,direct (no STS),1.999996,Gulf of Oman,In Transit,Oman / GoO (STS area),Gulf of Oman,In Transit,Oman / GoO (STS area),SANAM,9858486,unchanged
+2026-10-09,SONANGOL NAMIBE,9325049,direct (no STS),0.999998,Gulf of Oman,In Transit,Oman / GoO (STS area),Gulf of Oman,In Transit,Oman / GoO (STS area),SONANGOL NAMIBE,9325049,unchanged
+2026-10-10,ALGERIA PROSPERITY,9534042,direct (no STS),2.000002,Gulf of Oman,In Transit,Oman / GoO (STS area),Gulf of Oman,In Transit,Oman / GoO (STS area),ALGERIA PROSPERITY,9534042,unchanged
+2026-10-10,VIETNAM PROSPERITY,9709087,direct (no STS),1.999996,Vadinar,In Transit,India,Vadinar,In Transit,India,VIETNAM PROSPERITY,9709087,unchanged
+2026-10-11,JAMAICA PROSPERITY,9529956,via STS,1.999996,Visakhapatnam Refinery,Delivered,India,Visakhapatnam Refinery,Delivered,India,TOSA,9343388,unchanged
+2026-10-11,VALTHERA,9296389,direct (no STS),0.980997,Oman,In Transit,Oman,Oman,In Transit,Oman,VALTHERA,9296389,unchanged
+2026-10-12,NISSOS KYTHNOS,9853852,via STS,1.902158,Kashima Refinery,Delivered,Other destinations,Kashima Refinery,Delivered,Other destinations,SPRING SPLENDOR,9394507,unchanged
+2026-10-12,OTTOMAN EQUITY,9404950,direct (no STS),1.032604,Sikka,In Transit,No destination yet,Sikka,In Transit,No destination yet,OTTOMAN EQUITY,9404950,unchanged
+2026-10-12,ROTTERDAM ENERGY,9508859,via STS,1.986831,Yeosu Refinery,Delivered,South Korea,Yeosu Refinery,Delivered,South Korea,UNIVERSAL HONOR,9794812,unchanged
+2026-10-13,FUJAIRAH ENERGY,9723071,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,FUJAIRAH ENERGY,9723071,unchanged
+2026-10-13,PRINCESS NATALIE,9457452,direct (no STS),1.980001,,,No destination yet,,,No destination yet,PRINCESS NATALIE,9457452,unchanged
+2026-10-13,UQAB,9830824,direct (no STS),1.989838,,In Transit,No destination yet,,In Transit,No destination yet,UQAB,9830824,unchanged
