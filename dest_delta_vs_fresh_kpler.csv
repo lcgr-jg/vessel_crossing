@@ -3,7 +3,7 @@ exit_date,exit_vessel,exit_imo,path,volume_mbbl,old_destination,old_status,old_d
 2026-09-08,BAHAMAS PROSPERITY,9327114,via STS,1.91504,Rapid,Delivered,Other destinations,IndianOil Vadinar SMPL,Delivered,India,DHT LEOPARD,9733961,dest_changed
 2026-09-26,HABARI,9386940,direct (no STS),2.000002,,,No destination yet,Quanzhou,In Transit,No destination yet,HABARI,9386940,filled
 2026-09-29,VADIN,9324100,direct (no STS),1.999996,,,No destination yet,Jamnagar Refinery,Delivered,India,VADIN,9324100,filled
-2026-10-01,CROATIA PROSPERITY,9398072,direct (no STS),1.995467,,,No destination yet,Ningbo Area,In Transit,China,CROATIA PROSPERITY,9398072,filled
+2026-10-01,CROATIA PROSPERITY,9398072,direct (no STS),1.995467,,,No destination yet,Zhoushan,In Transit,China,CROATIA PROSPERITY,9398072,filled
 2026-10-05,MERSIN PROSPERITY,9327554,via STS,1.99999,,,No destination yet,Mumbai Refinery,Delivered,India,AOKO,9593000,filled
 2026-10-07,JIAOLONG,9379208,direct (no STS),0.999998,,,No destination yet,Visakhapatnam,In Transit,India,JIAOLONG,9379208,filled
 2026-10-10,ELENI,9432062,direct (no STS),1.005105,,,No destination yet,Zhoushan,In Transit,China,ELENI,9432062,filled
@@ -154,7 +154,7 @@ exit_date,exit_vessel,exit_imo,path,volume_mbbl,old_destination,old_status,old_d
 2026-09-23,KIKU,9329796,via STS,2.011727,FPCC Mailiao Refinery,Delivered,Taiwan,FPCC Mailiao Refinery,Delivered,Taiwan,FPMC C NOBLE,9419955,unchanged
 2026-09-23,NISSOS KYTHNOS,9853852,via STS,2.019457,Wanzijiao,Delivered,Other destinations,Wanzijiao,Delivered,Other destinations,ARCHIGOS,1052878,unchanged
 2026-09-23,RIMTHAN,9779836,direct (no STS),1.999996,Dalian,In Transit,China,Dalian,In Transit,China,RIMTHAN,9779836,unchanged
-2026-09-23,SAPHIRE SHINE,9384198,direct (no STS),2.000002,Zhanjiang,In Transit,No destination yet,Zhanjiang,In Transit,No destination yet,SAPHIRE SHINE,9384198,unchanged
+2026-09-23,SAPHIRE SHINE,9384198,direct (no STS),2.000002,Zhanjiang Terminal,Delivered,Other destinations,Zhanjiang Terminal,Delivered,Other destinations,SAPHIRE SHINE,9384198,unchanged
 2026-09-23,SILVER SHINE,9421415,direct (no STS),2.000002,Lianyungang,In Transit,No destination yet,Lianyungang,In Transit,No destination yet,SILVER SHINE,9421415,unchanged
 2026-09-24,BAHRAIN PROSPERITY,9596947,via STS,1.989932,Ningbo Shihua Crude Oil Terminal,Delivered,China,Ningbo Shihua Crude Oil Terminal,Delivered,China,SEA SPLENDOR,9575101,unchanged
 2026-09-24,KHURAIS,9783679,direct (no STS),2.000002,Ulsan,In Transit,South Korea,Ulsan,In Transit,South Korea,KHURAIS,9783679,unchanged
@@ -162,7 +162,7 @@ exit_date,exit_vessel,exit_imo,path,volume_mbbl,old_destination,old_status,old_d
 2026-09-24,PLATINUM SHINE,9378541,direct (no STS),2.000002,Visakhapatnam Refinery,Delivered,India,Visakhapatnam Refinery,Delivered,India,PLATINUM SHINE,9378541,unchanged
 2026-09-24,QASBA,9853589,direct (no STS),2.000002,Made Island,Delivered,Other destinations,Made Island,Delivered,Other destinations,QASBA,9853589,unchanged
 2026-09-25,GHANA PROSPERITY,9732541,via STS,2.000002,Rizhao,Delivered,China,Rizhao,Delivered,China,YUAN QIU HU,9723590,unchanged
-2026-09-25,NISALAH,9484730,direct (no STS),2.000002,Rizhao,In Transit,China,Rizhao,In Transit,China,NISALAH,9484730,unchanged
+2026-09-25,NISALAH,9484730,direct (no STS),2.000002,Lianyungang,In Transit,No destination yet,Lianyungang,In Transit,No destination yet,NISALAH,9484730,unchanged
 2026-09-25,ROMANIA PROSPERITY,9315161,via STS,1.999996,Zhoushan Islands,Delivered,China,Zhoushan Islands,Delivered,China,ADVANTAGE VERDICT,9933535,unchanged
 2026-09-25,SAMOA PROSPERITY,9294575,direct (no STS),2.000002,Ulsan,In Transit,South Korea,Ulsan,In Transit,South Korea,SAMOA PROSPERITY,9294575,unchanged
 2026-09-25,SINGAPORE PROSPERITY,9419967,direct (no STS),2.000002,Mumbai Refinery,Delivered,India,Mumbai Refinery,Delivered,India,SINGAPORE PROSPERITY,9419967,unchanged
@@ -206,7 +206,7 @@ exit_date,exit_vessel,exit_imo,path,volume_mbbl,old_destination,old_status,old_d
 2026-10-03,SURINAME PROSPERITY,9376749,via STS,1.989995,Caofeidian,Delivered,Other destinations,Caofeidian,Delivered,Other destinations,COSGRACE LAKE,9294587,unchanged
 2026-10-03,TUNISIA PROSPERITY,9568809,direct (no STS),1.999996,Vadinar,In Transit,India,Vadinar,In Transit,India,TUNISIA PROSPERITY,9568809,unchanged
 2026-10-04,CHILE PROSPERITY,9826847,via STS,1.999996,,,No destination yet,,,No destination yet,RYUOHSAN,9878682,unchanged
-2026-10-04,CRYSTAL SHINE,9387009,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,CRYSTAL SHINE,9387009,unchanged
+2026-10-04,CRYSTAL SHINE,9387009,via STS,2.000002,Karachi Keamari,Delivered,Other destinations,Karachi Keamari,Delivered,Other destinations,KARACHI,9903413,unchanged
 2026-10-04,CYPRUS PROSPERITY,9595216,via STS,2.000002,Kochi Refinery,Delivered,India,Kochi Refinery,Delivered,India,DINO,9923994,unchanged
 2026-10-04,FUJAIRAH ENERGY,9723071,via STS,1.999996,Cosmo Yokkaichi Refinery,Delivered,Other destinations,Cosmo Yokkaichi Refinery,Delivered,Other destinations,FRONT TWEED,9920784,unchanged
 2026-10-04,HESTIA,9310654,via STS,1.959999,New Mangalore Refinery,Delivered,Other destinations,New Mangalore Refinery,Delivered,Other destinations,FRONT POLLUX,9780263,unchanged
@@ -238,7 +238,7 @@ exit_date,exit_vessel,exit_imo,path,volume_mbbl,old_destination,old_status,old_d
 2026-10-09,OTTOMAN SINCERITY,9788710,direct (no STS),1.029642,Jamnagar Refinery,Delivered,India,Jamnagar Refinery,Delivered,India,OTTOMAN SINCERITY,9788710,unchanged
 2026-10-09,SANAM,9858486,direct (no STS),1.999996,Gulf of Oman,In Transit,Oman / GoO (STS area),Gulf of Oman,In Transit,Oman / GoO (STS area),SANAM,9858486,unchanged
 2026-10-09,SONANGOL NAMIBE,9325049,direct (no STS),0.999998,Gulf of Oman,In Transit,Oman / GoO (STS area),Gulf of Oman,In Transit,Oman / GoO (STS area),SONANGOL NAMIBE,9325049,unchanged
-2026-10-10,ALGERIA PROSPERITY,9534042,direct (no STS),2.000002,Gulf of Oman,In Transit,Oman / GoO (STS area),Gulf of Oman,In Transit,Oman / GoO (STS area),ALGERIA PROSPERITY,9534042,unchanged
+2026-10-10,ALGERIA PROSPERITY,9534042,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,ALGERIA PROSPERITY,9534042,unchanged
 2026-10-10,VIETNAM PROSPERITY,9709087,direct (no STS),1.999996,Vadinar,In Transit,India,Vadinar,In Transit,India,VIETNAM PROSPERITY,9709087,unchanged
 2026-10-11,JAMAICA PROSPERITY,9529956,via STS,1.999996,Visakhapatnam Refinery,Delivered,India,Visakhapatnam Refinery,Delivered,India,TOSA,9343388,unchanged
 2026-10-11,VALTHERA,9296389,direct (no STS),0.980997,Oman,In Transit,Oman,Oman,In Transit,Oman,VALTHERA,9296389,unchanged
@@ -246,5 +246,5 @@ exit_date,exit_vessel,exit_imo,path,volume_mbbl,old_destination,old_status,old_d
 2026-10-12,OTTOMAN EQUITY,9404950,direct (no STS),1.032604,Sikka,In Transit,No destination yet,Sikka,In Transit,No destination yet,OTTOMAN EQUITY,9404950,unchanged
 2026-10-12,ROTTERDAM ENERGY,9508859,via STS,1.986831,Yeosu Refinery,Delivered,South Korea,Yeosu Refinery,Delivered,South Korea,UNIVERSAL HONOR,9794812,unchanged
 2026-10-13,FUJAIRAH ENERGY,9723071,direct (no STS),2.000002,,In Transit,No destination yet,,In Transit,No destination yet,FUJAIRAH ENERGY,9723071,unchanged
-2026-10-13,PRINCESS NATALIE,9457452,direct (no STS),1.980001,,,No destination yet,,,No destination yet,PRINCESS NATALIE,9457452,unchanged
-2026-10-13,UQAB,9830824,direct (no STS),1.989838,,In Transit,No destination yet,,In Transit,No destination yet,UQAB,9830824,unchanged
+2026-10-13,PRINCESS NATALIE,9457452,direct (no STS),1.980001,Lianyungang,In Transit,No destination yet,Lianyungang,In Transit,No destination yet,PRINCESS NATALIE,9457452,unchanged
+2026-10-13,UQAB,9830824,direct (no STS),1.989838,Ningbo,In Transit,China,Ningbo,In Transit,China,UQAB,9830824,unchanged
