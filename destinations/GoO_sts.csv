@@ -1,0 +1,16 @@
+,load_ts,vessel_name,imo,grade_for_matrix,volume_bbl,dest_for_matrix,sts_role,sts_counterparty_name,sts_counterparty_imo,mother_proxy,status
+0,24/02/2026 16:16,PIS PARAGON,9403310,Crude," 36,625 ",Kenya,reload_partial,,,kpler_partial_reload,Delivered
+1,05/06/2026 00:00,IASONAS,9419357,Umm Lulu," 503,103 ",India,receiver_only,BASRAH ENERGY,9391775,sts_giver_absent,Delivered
+2,18/07/2026 00:00,NAVE ALLEGRO,9876414,ME," 235,798 ",Nigeria,receiver_only,SINGAPORE PROSPERITY,9419967,sts_giver_absent,Delivered
+3,18/07/2026 00:00,NAVE ALLEGRO,9876414,ME," 949,994 ",Nigeria,receiver_only,SINGAPORE PROSPERITY,9419967,sts_giver_absent,Delivered
+4,24/08/2026 00:00,OCEAN LOYALTY,9375238,ME," 722,655 ",Pakistan,receiver_only,MOMBASA B,9739501,sts_giver_absent,Delivered
+5,24/08/2026 00:00,OCEAN LOYALTY,9375238,ME," 757,091 ",Pakistan,receiver_only,MOMBASA B,9739501,sts_giver_absent,Delivered
+6,27/08/2026 00:00,GRAND AMBITION,9909807,ME," 999,998 ",China,receiver_only,SURINAME PROSPERITY,9376749,sts_giver_absent,Delivered
+7,31/08/2026 00:00,ORIENTAL ARK,9424209,Das," 333,328 ",India,receiver_only,ARCHIGOS,1052878,sts_giver_absent,Delivered
+8,31/08/2026 00:00,ORIENTAL ARK,9424209,Das," 666,669 ",India,receiver_only,ARCHIGOS,1052878,sts_giver_absent,Delivered
+9,31/08/2026 00:00,ORIENTAL ARK,9424209,Das," 999,998 ",India,receiver_only,ARCHIGOS,1052878,sts_giver_absent,Delivered
+10,01/09/2026 00:00,DHT LEOPARD,9733961,Basrah Med.," 1,999,996 ",India,receiver_only,OCEAN LOYALTY,9501150,sts_giver_absent,Delivered
+11,15/09/2026 00:00,GRAND LADY,9406166,Basrah Med.," 2,000,002 ",Vietnam,receiver_only,VIEIRA,9234654,sts_giver_absent,Delivered
+12,08/10/2026 00:00,MARDAN,9360453,ME," 508,411 ",Pakistan,receiver_only,SAMHA,9858450,sts_giver_absent,Delivered
+13,16/10/2026 00:00,SHALAMAR,9336842,Crude," 353,952 ",Pakistan,receiver_only,SAMHA,9858450,sts_giver_absent,Delivered
+14,21/10/2026 00:00,MINERVA MARINA,9411939,ME," 999,998 ",China,reload_partial,,,kpler_partial_reload,In Transit

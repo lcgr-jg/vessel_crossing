@@ -199,9 +199,14 @@ def show_mtd_tables(
     load_manual_hz: pd.DataFrame,
     realized_loads: pd.DataFrame,
     include_jask: bool = False,
+    as_of: date | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Display the two MTD tables from the morning Word report."""
-    as_of = ctx.end
+    """Display the two MTD tables from the morning Word report.
+
+    as_of overrides ctx.end so you can pin MTD to a prior month-end
+    (e.g. on the 1st, pass the last day of the previous month).
+    """
+    as_of = as_of or ctx.end
     mtd = mtd_country_loadings_table(load_kpler_hz, load_manual_hz, as_of=as_of)
     print(
         f"MTD Hormuz-side loadings by country: "

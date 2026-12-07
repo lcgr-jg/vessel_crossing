@@ -579,6 +579,7 @@ def plot_blockade_vs_soh_east(
     soh_label: str = "SoH+East",
     start: str | pd.Timestamp | None = None,
     y_tick_mbbl: float = 5.0,
+    ma_window: int = 7,
     show: bool = True,
 ) -> pd.DataFrame:
     """
@@ -586,7 +587,8 @@ def plot_blockade_vs_soh_east(
 
     SoH+East = inside-gulf Hormuz loadings + east-of-Hormuz (no Yanbu/Red Sea).
     Blockade gaps are filled by spreading the next print across missing days
-    (weekend / missed-pull consolidation). No moving averages.
+    (weekend / missed-pull consolidation). Dashed overlays show trailing
+    ``ma_window``-day means (default 7) so the trend is readable through daily noise.
     """
     import matplotlib.pyplot as plt
     import matplotlib.ticker as mticker
@@ -620,6 +622,9 @@ def plot_blockade_vs_soh_east(
     soh = pd.to_numeric(plot[soh_col], errors="coerce")
     blockade.index = day_index
     soh.index = day_index
+    # Same min_periods convention as morning MAV charts — no partial window at the start.
+    blockade_ma = blockade.rolling(ma_window, min_periods=ma_window).mean()
+    soh_ma = soh.rolling(ma_window, min_periods=ma_window).mean()
 
     n_filled = int((blockade.notna() & blockade_raw.isna()).sum())
     if n_filled:
@@ -633,6 +638,7 @@ def plot_blockade_vs_soh_east(
 
     blk_color = COLORS["Exited MEG"]
     soh_color = COLORS["Entered MEG"]
+    ma_label = f"{ma_window}d MA"
 
     fig, ax = plt.subplots(figsize=(10, 4))
     x = np.arange(len(day_index))
@@ -640,19 +646,42 @@ def plot_blockade_vs_soh_east(
         x,
         blockade.to_numpy(),
         color=blk_color,
-        linewidth=2,
+        linewidth=1.5,
         marker="o",
         markersize=3,
+        alpha=0.55,
         label="Blockade outbound",
+        zorder=3,
     )
     ax.plot(
         x,
         soh.to_numpy(),
         color=soh_color,
-        linewidth=2,
+        linewidth=1.5,
         marker="o",
         markersize=3,
+        alpha=0.55,
         label=soh_label,
+        zorder=3,
+    )
+    # Smoother trend on top of the daily spikes (same colors, dashed, no markers).
+    ax.plot(
+        x,
+        blockade_ma.to_numpy(),
+        color=blk_color,
+        linewidth=2.5,
+        linestyle="--",
+        label=f"Blockade {ma_label}",
+        zorder=4,
+    )
+    ax.plot(
+        x,
+        soh_ma.to_numpy(),
+        color=soh_color,
+        linewidth=2.5,
+        linestyle="--",
+        label=f"{soh_label} {ma_label}",
+        zorder=4,
     )
     ax.set_xticks(x)
     ax.set_xticklabels([d.strftime("%d %b") for d in day_index])
@@ -702,6 +731,8 @@ def plot_blockade_vs_soh_east(
     out["blockade_mbbl_raw"] = blockade_raw.to_numpy()
     out["blockade_mbbl"] = blockade.to_numpy()
     out[soh_label] = soh.to_numpy()
+    out[f"blockade_{ma_window}d_ma"] = blockade_ma.to_numpy()
+    out[f"{soh_label}_{ma_window}d_ma"] = soh_ma.to_numpy()
     return out
 
 

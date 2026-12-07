@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gulf crude destination explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9EDEB; --surface:#FFFFFF; --ink:#14222C; --muted:#5B6870; --rule:#D2D9D6; --soft:#F3F6F4;
+  --accent:#1D5C86; --accent-soft:#DCE8F1; --up:#22744C; --down:#B03A2A; --other:#A9B2B7; --unk:#C9D0D3;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E181F; --surface:#15232C; --ink:#E2E9EC; --muted:#93A2AA; --rule:#293A44; --soft:#1B2B35;
+    --accent:#6EA8D2; --accent-soft:#1E3A50; --up:#5DBE8D; --down:#E7806D; --other:#5E6C74; --unk:#3B4A53;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E181F; --surface:#15232C; --ink:#E2E9EC; --muted:#93A2AA; --rule:#293A44; --soft:#1B2B35;
+  --accent:#6EA8D2; --accent-soft:#1E3A50; --up:#5DBE8D; --down:#E7806D; --other:#5E6C74; --unk:#3B4A53;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+.num,td.n,th.n{font-family:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1360px;margin:0 auto;padding:20px 20px 40px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:14px}
+h1{font-size:1.75rem;font-weight:700;letter-spacing:-.01em;margin:0;line-height:1.15}
+.src{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.file{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--accent);color:var(--accent);border-radius:6px;font-weight:600;cursor:pointer;background:var(--surface)}
+.file:hover{background:var(--accent-soft)}
+.file:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 16px}
+.ctl{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:5px;padding:5px 8px}
+select:focus-visible,button:focus-visible,input:focus-visible,tr[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:.88rem;border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0E181F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#0E181F}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.88rem;color:var(--ink);padding:3px 9px;border:1px solid var(--rule);border-radius:999px;cursor:pointer;user-select:none}
+.chip input{accent-color:var(--accent);margin:0}
+.toggle{display:flex;align-items:center;gap:7px;font-size:.9rem;cursor:pointer}
+.toggle input{accent-color:var(--accent)}
+.unk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:12px 2px 16px;font-size:.88rem;color:var(--muted)}
+.unk .meter{display:inline-flex;align-items:center;gap:6px}
+.unk .bar{display:inline-block;width:46px;height:6px;background:var(--rule);border-radius:3px;overflow:hidden;vertical-align:middle}
+.unk .bar i{display:block;height:100%;background:var(--muted)}
+.unk .warn i{background:var(--down)}
+.unk .warn b{color:var(--down)}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:16px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;min-width:0}
+.detail{grid-column:1/-1}
+.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:10px}
+h2{font-size:1.1rem;font-weight:600;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2 select{font-weight:600;font-size:1rem}
+.sub{color:var(--muted);font-size:.86rem;margin:0 0 8px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{font-weight:600;text-align:left;color:var(--muted);font-size:.82rem;padding:6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap;vertical-align:bottom}
+th.n,td.n{text-align:right}
+th small{display:block;font-weight:400;font-size:.74rem;color:var(--muted)}
+td{padding:5px 8px;border-bottom:1px solid var(--soft);white-space:nowrap}
+td.name{font-weight:500;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+tbody tr.pick{cursor:pointer}
+tbody tr.pick:hover{background:var(--soft)}
+tbody tr.sel{background:var(--accent-soft)}
+tbody tr.sel td.name{box-shadow:inset 3px 0 0 var(--accent)}
+tbody tr.muted td{color:var(--muted)}
+tfoot td{font-weight:600;border-top:1px solid var(--rule);border-bottom:0}
+.up{color:var(--up)} .down{color:var(--down)}
+td.spark{padding:2px 8px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.hint{margin:10px 0 0;color:var(--muted);font-size:.86rem}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;margin-top:6px}
+svg text{font-family:"Barlow Semi Condensed","Barlow",system-ui,sans-serif}
+.empty{color:var(--muted);padding:24px 0;text-align:center}
+.err{color:var(--down);font-size:.9rem;margin-top:6px}
+body.nodata .controls,body.nodata .unk,body.nodata main{display:none}
+@media (max-width:980px){.grid{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr}}
+@media (max-width:560px){.wrap{padding:14px 10px 30px}h1{font-size:1.4rem}.controls{gap:10px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Where Gulf crude is going</h1>
+      <p class="src" id="src"></p>
+    </div>
+    <label class="file">Load notebook CSV<input type="file" id="file" accept=".csv,text/csv"></label>
+  </header>
+  <div class="err" id="err" role="alert"></div>
+
+  <section class="controls" aria-label="Filters">
+    <div class="ctl">From <select id="from"></select> to <select id="to"></select></div>
+    <div class="ctl">Periods <span class="seg" id="grain"><button data-v="M">Month</button><button data-v="W">Week</button></span></div>
+    <div class="ctl">Status <span class="chips" id="status"></span></div>
+    <div class="ctl">Origin <select id="origin"></select></div>
+    <div class="ctl">Loading port <select id="port"></select></div>
+    <label class="toggle"><input type="checkbox" id="known" checked> Shares of known destinations only</label>
+  </section>
+
+  <div class="unk" id="unk"></div>
+
+  <main class="grid">
+    <section class="panel">
+      <div class="phead">
+        <h2>Flows by <select id="dim" aria-label="Group rows by">
+          <option value="d">destination</option><option value="g">grade</option><option value="o">origin country</option><option value="p">loading port</option><option value="t">terminal</option>
+        </select></h2>
+        <span class="seg" id="metric">
+          <button data-v="kbd">kb/d</button><button data-v="share">Share %</button><button data-v="dkbd">Δ kb/d</button><button data-v="dshare">Δ share</button>
+        </span>
+      </div>
+      <div class="tablewrap"><table id="ptable"></table></div>
+      <p class="hint">Select a row to see what’s inside it below. Δ columns compare each period with the one before.</p>
+    </section>
+
+    <section class="panel">
+      <h2 id="shiftTitle" style="margin-bottom:4px"></h2>
+      <p class="sub" id="shiftSub"></p>
+      <div id="shift"></div>
+    </section>
+
+    <section class="panel detail">
+      <div class="phead">
+        <h2><span id="selName"></span> by <select id="bdim" aria-label="Break down by"></select></h2>
+        <span class="seg" id="dmode"><button data-v="mix">Mix %</button><button data-v="kbd">kb/d</button></span>
+      </div>
+      <div class="dgrid">
+        <div><div id="dchart"></div><div class="legend" id="legend"></div></div>
+        <div class="tablewrap"><table id="dtable"></table></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const EMBED = /*DATA*/null/*END*/;
+const DAY = 864e5;
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DIMS = {d:"destination", g:"grade", o:"origin country", p:"loading port", t:"terminal"};
+const DIMCAP = {d:"Destination", g:"Grade", o:"Origin", p:"Loading port", t:"Terminal"};
+// Cleaning rules. build_explorer.py overwrites these with its own copy (EMBED.maps),
+// so edit them in Python; these defaults only apply to the empty template.
+const DEFAULT_MAPS = {
+  dest: {"Singapore Republic": "Singapore"},
+  port: {"ADCOP Fujairah": "Fujairah", "FOTT": "Fujairah", "Fujairah Light.": "Fujairah",
+         "Yanbu Crude": "Yanbu", "Sohar Light.": "Sohar", "Muscat": "Mina Al Fahal",
+         "FSO Qatar Petroleum Al Shaheen I": "Al Shaheen", "FSO Qatar Petroleum Al Shaheen II": "Al Shaheen"}
+};
+let MAPS = DEFAULT_MAPS;
+const PALETTE = ["#1D5C86","#D08C2E","#3E8E6E","#8C4F7A","#5B86C2","#B5543C","#7E9040","#2F8F9C","#B07AA0","#C9A53A"];
+const STATUS_ORDER = ["Delivered","In Transit","Loading","Scheduled"];
+
+let ROWS = [], DATAMIN = 0, DATAMAX = 0;
+const state = {from:0,to:0,grain:"M",status:new Set(),origin:"__all",port:"__all",known:true,dim:"d",metric:"kbd",sel:null,bdim:"g",dmode:"mix"};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const monthKey = day => { const d = new Date(day*DAY); return d.getUTCFullYear()*12 + d.getUTCMonth(); };
+const monthStart = k => Date.UTC(Math.floor(k/12), k%12, 1)/DAY;
+const monthEnd = k => monthStart(k+1) - 1;
+const monthLabel = k => MONTHS[k%12] + "-" + String(Math.floor(k/12)).slice(2);
+const weekStart = day => day - ((new Date(day*DAY).getUTCDay() + 6) % 7);
+const weekLabel = w => { const d = new Date(w*DAY); return "w/c " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()]; };
+const fullDate = day => { const d = new Date(day*DAY); return d.getUTCDate()+" "+MONTHS[d.getUTCMonth()]+" "+d.getUTCFullYear(); };
+
+function fmt(x, dec){
+  if (x == null || isNaN(x)) return "–";
+  const s = Math.abs(x).toLocaleString("en-GB",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  return (x < 0 && Number(s.replace(/,/g,"")) !== 0 ? "−" : "") + s;
+}
+function sfmt(x, dec){
+  if (x == null || isNaN(x)) return "–";
+  const r = Number(x.toFixed(dec));
+  return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toLocaleString("en-GB",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+const tone = (x, dec) => { if (x == null) return ""; const r = Number(x.toFixed(dec)); return r > 0 ? "up" : r < 0 ? "down" : ""; };
+
+/* ---------- data loading ---------- */
+function parseDay(s){
+  if (s == null) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s).trim());
+  if (m) return Date.UTC(+m[1], +m[2]-1, +m[3]) / DAY;
+  const t = Date.parse(s); return isNaN(t) ? null : Math.floor(t/DAY);
+}
+const clean = s => { s = (s == null ? "" : String(s)).trim(); return s === "" || s.toLowerCase() === "nan" ? "(unknown)" : s; };
+const cleanDest = s => { s = clean(s); return MAPS.dest[s] || s; };
+const portOf = t => MAPS.port[t] || t;
+
+function setRows(rows, label){
+  ROWS = rows.filter(r => r.day != null && r.v > 0);
+  if (!ROWS.length) throw new Error("No usable rows: the file needs load_ts, volume_bbl, dest_for_matrix, grade_for_matrix, origin_country and status columns.");
+  DATAMIN = Math.min(...ROWS.map(r=>r.day)); DATAMAX = Math.max(...ROWS.map(r=>r.day));
+  $("src").textContent = label + ": " + ROWS.length.toLocaleString("en-GB") + " cargoes loading " + fullDate(DATAMIN) + " to " + fullDate(DATAMAX) + ". Terminals are grouped into loading ports, e.g. ADCOP Fujairah and FOTT into Fujairah.";
+  setupControls();
+  render();
+}
+
+// Minimal RFC 4180 parser: quoted fields, doubled quotes, CRLF or LF line ends.
+function parseCSV(text){
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ","){ row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r"){ if (c === "\r" && text[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f !== "" || row.length){ row.push(f); rows.push(row); }
+  const fields = (rows.shift() || []).map(h => h.trim().replace(/^\uFEFF/, ""));
+  const data = rows.filter(r => r.length > 1 || r[0] !== "").map(r => Object.fromEntries(fields.map((h,i) => [h, r[i]])));
+  return {fields, data};
+}
+
+function loadEmbed(){
+  const E = EMBED;
+  if (!E){
+    document.body.classList.add("nodata");
+    $("src").textContent = "No data in this file yet. Load the destination_flows_long.csv your notebook writes.";
+    return;
+  }
+  if (E.maps) MAPS = E.maps;
+  setRows(E.r.map(a => { const t = E.t ? E.t[a[6]] : "(unknown)"; return {day:a[0], o:E.o[a[1]], g:E.g[a[2]], d:E.d[a[3]], s:E.s[a[4]], v:a[5], t, p:portOf(t)}; }), E.label);
+}
+
+$("file").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  $("err").textContent = "";
+  f.text().then(text => {
+    try {
+      const res = parseCSV(text), cols = res.fields;
+      const dcol = ["load_ts","axis_ts","_axis_ts"].find(c => cols.includes(c));
+      const need = ["volume_bbl","dest_for_matrix","grade_for_matrix"];
+      const miss = need.filter(c => !cols.includes(c)).concat(dcol ? [] : ["load_ts"]);
+      if (miss.length) throw new Error("This file is missing " + miss.join(", ") + ". Load the destination_flows_long.csv the notebook writes.");
+      const rows = res.data.map(r => ({day:parseDay(r[dcol]), o:clean(r.origin_country), g:clean(r.grade_for_matrix), d:cleanDest(r.dest_for_matrix), s:clean(r.status), v:parseFloat(r.volume_bbl)||0, t:clean(r.origin_terminal), p:portOf(clean(r.origin_terminal))}));
+      state.sel = null;
+      setRows(rows, f.name);
+      document.body.classList.remove("nodata");
+    } catch(err){ $("err").textContent = err.message; }
+  }).catch(err => { $("err").textContent = "Couldn’t read that file: " + err.message; });
+  e.target.value = "";
+});
+
+/* ---------- controls ---------- */
+function covered(k){ return Math.max(0, Math.min(monthEnd(k), DATAMAX) - Math.max(monthStart(k), DATAMIN) + 1); }
+
+function setupControls(){
+  const k0 = monthKey(DATAMIN), k1 = monthKey(DATAMAX);
+  const opts = []; for (let k = k0; k <= k1; k++) opts.push(`<option value="${k}">${monthLabel(k)}</option>`);
+  $("from").innerHTML = opts.join(""); $("to").innerHTML = opts.join("");
+  const good = []; for (let k = k0; k <= k1; k++) if (covered(k) >= 15) good.push(k);
+  state.to = good.length ? good[good.length-1] : k1;
+  state.from = good.length ? Math.max(good[0], state.to - 2) : k0;
+  $("from").value = state.from; $("to").value = state.to;
+
+  const sts = [...new Set(ROWS.map(r=>r.s))].sort((a,b)=>(STATUS_ORDER.indexOf(a)+99*(STATUS_ORDER.indexOf(a)<0))-(STATUS_ORDER.indexOf(b)+99*(STATUS_ORDER.indexOf(b)<0)));
+  state.status = new Set(sts);
+  $("status").innerHTML = sts.map(s => `<label class="chip"><input type="checkbox" value="${esc(s)}" checked>${esc(s)}</label>`).join("");
+
+  const origins = [...new Set(ROWS.map(r=>r.o))].sort();
+  $("origin").innerHTML = `<option value="__all">All origins</option>` + origins.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("");
+  state.origin = "__all";
+  fillPorts();
+}
+
+function bindSeg(id, key){
+  $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    state[key] = b.dataset.v; render();
+  });
+}
+bindSeg("grain","grain"); bindSeg("metric","metric"); bindSeg("dmode","dmode");
+$("from").addEventListener("change", e => { state.from = +e.target.value; if (state.from > state.to){ state.to = state.from; $("to").value = state.to; } render(); });
+$("to").addEventListener("change", e => { state.to = +e.target.value; if (state.to < state.from){ state.from = state.to; $("from").value = state.from; } render(); });
+$("status").addEventListener("change", () => { state.status = new Set([...$("status").querySelectorAll("input:checked")].map(i=>i.value)); render(); });
+function fillPorts(){
+  const ports = [...new Set(ROWS.filter(r => state.origin === "__all" || r.o === state.origin).map(r => r.p))].sort();
+  $("port").innerHTML = `<option value="__all">All ports</option>` + ports.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("");
+  state.port = "__all";
+}
+$("origin").addEventListener("change", e => { state.origin = e.target.value; fillPorts(); render(); });
+$("port").addEventListener("change", e => { state.port = e.target.value; render(); });
+$("known").addEventListener("change", e => { state.known = e.target.checked; render(); });
+$("dim").addEventListener("change", e => { state.dim = e.target.value; state.sel = null; state.bdim = e.target.value === "d" ? "g" : "d"; render(); });
+$("bdim").addEventListener("change", e => { state.bdim = e.target.value; render(); });
+
+/* ---------- computation ---------- */
+function getPeriods(){
+  const rs = monthStart(state.from), re = monthEnd(state.to);
+  const lo = Math.max(rs, DATAMIN), hi = Math.min(re, DATAMAX);
+  const P = [];
+  if (state.grain === "M"){
+    for (let k = state.from; k <= state.to; k++){
+      const a = Math.max(monthStart(k), lo), b = Math.min(monthEnd(k), hi);
+      P.push({key:k, days:b-a+1, full:monthEnd(k)-monthStart(k)+1, label:monthLabel(k)});
+    }
+  } else {
+    for (let w = weekStart(rs); w <= re; w += 7){
+      const a = Math.max(w, lo), b = Math.min(w+6, hi);
+      P.push({key:w, days:b-a+1, full:7, label:weekLabel(w)});
+    }
+  }
+  // weeks clipped to under 4 days by the range edges are too noisy to compare, so leave them out
+  return {P: P.filter(p => p.days > 0 && (state.grain === "M" || p.days >= 4)), rs, re};
+}
+
+function filtered(P, rs, re){
+  const idx = new Map(P.map((p,i)=>[p.key,i]));
+  const out = [];
+  for (const r of ROWS){
+    if (r.day < rs || r.day > re) continue;
+    if (!state.status.has(r.s)) continue;
+    if (state.origin !== "__all" && r.o !== state.origin) continue;
+    if (state.port !== "__all" && r.p !== state.port) continue;
+    const i = idx.get(state.grain === "M" ? monthKey(r.day) : weekStart(r.day));
+    if (i == null) continue;
+    out.push({...r, pi:i});
+  }
+  return out;
+}
+
+function build(rows, key, P, topN){
+  const n = P.length, m = new Map();
+  for (const r of rows){ let a = m.get(r[key]); if (!a){ a = new Array(n).fill(0); m.set(r[key], a); } a[r.pi] += r.v; }
+  let ents = [...m.entries()].map(([name,bbl]) => ({name, bbl, sum:bbl.reduce((s,x)=>s+x,0)}));
+  const unk = key === "d" ? ents.find(e => e.name === "(unknown)") : null;
+  ents = ents.filter(e => e !== unk).sort((a,b) => b.sum - a.sum);
+  const out = ents.slice(0, topN), rest = ents.slice(topN);
+  if (rest.length){
+    const bbl = new Array(n).fill(0); rest.forEach(e => e.bbl.forEach((x,i)=>bbl[i]+=x));
+    out.push({name:"Other", bbl, sum:bbl.reduce((s,x)=>s+x,0), other:true, members:new Set(rest.map(e=>e.name))});
+  }
+  if (unk) out.push({...unk, unknown:true});
+  const tot = new Array(n).fill(0); out.forEach(e => e.bbl.forEach((x,i)=>tot[i]+=x));
+  const excl = key === "d" && state.known && unk;
+  const denom = excl ? tot.map((t,i)=>t-unk.bbl[i]) : tot;
+  for (const e of out){
+    e.kbd = e.bbl.map((x,i)=>x/P[i].days/1000);
+    e.share = e.bbl.map((x,i)=> (excl && e.unknown) ? null : (denom[i] ? x/denom[i]*100 : 0));
+  }
+  return {rows:out, totKbd:tot.map((x,i)=>x/P[i].days/1000), excl:!!excl};
+}
+
+/* ---------- small svg helpers ---------- */
+function spark(vals){
+  const v = vals.map(x => x == null ? 0 : x), w = 84, h = 22, n = v.length;
+  if (n < 2) return "";
+  const mn = Math.min(...v), mx = Math.max(...v), span = mx - mn || 1;
+  const pts = v.map((x,i)=>[(i/(n-1))*(w-6)+3, h-3-((x-mn)/span)*(h-6)]);
+  const last = pts[n-1];
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round" points="${pts.map(p=>p.map(c=>c.toFixed(1)).join(",")).join(" ")}"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.4" fill="var(--accent)"/></svg>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  for (const [id,key] of [["grain","grain"],["metric","metric"],["dmode","dmode"]])
+    $(id).querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === state[key])));
+  $("dim").value = state.dim;
+
+  const {P, rs, re} = getPeriods();
+  const rows = filtered(P, rs, re);
+  renderUnknown(rows, P);
+  if (!P.length || !rows.length){
+    const msg = `<p class="empty">No cargoes match these filters. Widen the date range or tick more statuses.</p>`;
+    $("ptable").innerHTML = ""; $("ptable").insertAdjacentHTML("afterbegin", `<tbody><tr><td>${msg}</td></tr></tbody>`);
+    $("shift").innerHTML = ""; $("dchart").innerHTML = ""; $("dtable").innerHTML = ""; $("legend").innerHTML = "";
+    return;
+  }
+  const model = build(rows, state.dim, P, 12);
+  if (!state.sel || !model.rows.some(r => r.name === state.sel)) state.sel = model.rows[0].name;
+  renderPrimary(model, P);
+  renderShift(model, P);
+  renderDetail(rows, model, P);
+}
+
+function renderUnknown(rows, P){
+  if (!P.length){ $("unk").innerHTML = ""; return; }
+  const tot = new Array(P.length).fill(0), unk = new Array(P.length).fill(0);
+  rows.forEach(r => { tot[r.pi] += r.v; if (r.d === "(unknown)") unk[r.pi] += r.v; });
+  if (!unk.some(x=>x>0)){ $("unk").innerHTML = ""; return; }
+  $("unk").innerHTML = `<span>Destination not yet known:</span>` + P.map((p,i) => {
+    const pct = tot[i] ? unk[i]/tot[i]*100 : 0;
+    return `<span class="meter${pct>=20?" warn":""}">${esc(p.label)} <span class="bar"><i style="width:${Math.min(pct,100).toFixed(0)}%"></i></span><b class="num">${pct.toFixed(0)}%</b></span>`;
+  }).join("") + (unk[P.length-1]/(tot[P.length-1]||1) >= .2 ? `<span>Recent cargoes are still at sea, so the latest period’s mix will keep changing.</span>` : "");
+}
+
+function cellVal(e, i){
+  const m = state.metric;
+  if (m === "kbd") return e.kbd[i];
+  if (m === "share") return e.share[i];
+  if (i === 0) return null;
+  if (m === "dkbd") return e.kbd[i] - e.kbd[i-1];
+  return (e.share[i] == null || e.share[i-1] == null) ? null : e.share[i] - e.share[i-1];
+}
+const shareFamily = () => state.metric === "share" || state.metric === "dshare";
+function change(e){
+  const n = e.kbd.length - 1;
+  if (shareFamily()) return (e.share[n] == null || e.share[0] == null) ? null : e.share[n] - e.share[0];
+  return e.kbd[n] - e.kbd[0];
+}
+
+function renderPrimary(model, P){
+  const m = state.metric, delta = m[0] === "d", dec = shareFamily() ? 1 : 0;
+  const head = `<thead><tr><th>${DIMCAP[state.dim]}</th>` +
+    P.map(p => `<th class="n">${esc(p.label)}${p.days < p.full ? `<small>${p.days} days</small>` : ""}</th>`).join("") +
+    `<th>Trend</th><th class="n">${P.length>1 ? esc(P[0].label)+" to "+esc(P[P.length-1].label) : "Change"}</th></tr></thead>`;
+  const body = model.rows.map(e => {
+    const cls = ["pick"]; if (e.name === state.sel) cls.push("sel"); if (e.unknown || e.other) cls.push("muted");
+    const cells = P.map((p,i) => { const v = cellVal(e,i); return `<td class="n ${delta?tone(v,dec):""}">${delta ? sfmt(v,dec) : fmt(v,dec)}</td>`; }).join("");
+    const series = shareFamily() ? e.share : e.kbd;
+    const ch = change(e);
+    return `<tr class="${cls.join(" ")}" tabindex="0" data-name="${esc(e.name)}" aria-selected="${e.name===state.sel}"><td class="name" title="${esc(e.name)}">${esc(e.name)}</td>${cells}<td class="spark">${series.every(x=>x==null)?"":spark(series)}</td><td class="n ${tone(ch,dec)}">${P.length>1?sfmt(ch,dec):"–"}</td></tr>`;
+  }).join("");
+  let foot = "";
+  if (m === "kbd" || m === "dkbd"){
+    const t = model.totKbd;
+    foot = `<tfoot><tr><td>Total</td>${P.map((p,i)=>{ const v = m==="kbd" ? t[i] : (i ? t[i]-t[i-1] : null); return `<td class="n ${m==="dkbd"?tone(v,0):""}">${m==="kbd"?fmt(v,0):sfmt(v,0)}</td>`; }).join("")}<td class="spark">${spark(t)}</td><td class="n ${tone(t[t.length-1]-t[0],0)}">${P.length>1?sfmt(t[t.length-1]-t[0],0):"–"}</td></tr></tfoot>`;
+  } else if (model.excl){
+    foot = `<tfoot><tr><td colspan="${P.length+3}" style="font-weight:400;color:var(--muted)">Shares exclude cargoes with no known destination.</td></tr></tfoot>`;
+  }
+  $("ptable").innerHTML = head + `<tbody>${body}</tbody>` + foot;
+}
+
+$("ptable").addEventListener("click", e => { const tr = e.target.closest("tr[data-name]"); if (tr){ state.sel = tr.dataset.name; render(); } });
+$("ptable").addEventListener("keydown", e => {
+  const tr = e.target.closest("tr[data-name]"); if (!tr) return;
+  if (e.key === "Enter" || e.key === " "){ e.preventDefault(); state.sel = tr.dataset.name; render(); $("ptable").querySelector(`tr[data-name="${CSS.escape(state.sel)}"]`)?.focus(); }
+});
+
+function renderShift(model, P){
+  const sh = shareFamily(), dec = sh ? 1 : 0, unit = sh ? "pp" : "kb/d";
+  if (P.length < 2){
+    $("shiftTitle").textContent = "Biggest shifts"; $("shiftSub").textContent = "Pick at least two periods to compare.";
+    $("shift").innerHTML = ""; return;
+  }
+  $("shiftTitle").textContent = sh ? "Who gained or lost share" : "Who took more or fewer barrels";
+  $("shiftSub").textContent = `${P[0].label} to ${P[P.length-1].label}, ${unit}${sh && model.excl ? ", known destinations only" : ""}`;
+  const items = model.rows.map(e => ({name:e.name, v:change(e), sel:e.name===state.sel, muted:e.other||e.unknown})).filter(x => x.v != null).sort((a,b)=>b.v-a.v);
+  const rowH = 22, W = 380, nameW = 132, valW = 58, top = 6;
+  const H = items.length*rowH + top*2;
+  const max = Math.max(...items.map(x=>Math.abs(x.v)), 1e-9);
+  const x0 = nameW + (W - nameW - valW)/2, half = (W - nameW - valW)/2 - 4;
+  const bars = items.map((it,i) => {
+    const y = top + i*rowH, len = Math.abs(it.v)/max*half, x = it.v >= 0 ? x0 : x0 - len;
+    const col = it.muted ? "var(--other)" : it.v >= 0 ? "var(--up)" : "var(--down)";
+    return `<g class="sbar" data-name="${esc(it.name)}" style="cursor:pointer">
+      <rect x="0" y="${y}" width="${W}" height="${rowH}" fill="${it.sel ? "var(--accent-soft)" : "transparent"}"/>
+      <text x="4" y="${y+rowH/2+4}" font-size="12.5" fill="var(--ink)" font-weight="${it.sel?600:400}">${esc(it.name.length>19?it.name.slice(0,18)+"…":it.name)}</text>
+      <rect x="${x.toFixed(1)}" y="${y+5}" width="${Math.max(len,1).toFixed(1)}" height="${rowH-10}" rx="2" fill="${col}"/>
+      <text x="${W-4}" y="${y+rowH/2+4}" font-size="12.5" text-anchor="end" fill="${it.muted?"var(--muted)":col}">${sfmt(it.v,dec)}</text>
+      <title>${esc(it.name)}: ${sfmt(it.v,dec)} ${unit}</title></g>`;
+  }).join("");
+  $("shift").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Change by ${DIMS[state.dim]} between first and last period"><line x1="${x0}" x2="${x0}" y1="0" y2="${H}" stroke="var(--rule)"/>${bars}</svg>`;
+}
+$("shift").addEventListener("click", e => { const g = e.target.closest("g.sbar"); if (g){ state.sel = g.dataset.name; render(); } });
+
+function renderDetail(rows, model, P){
+  const selRow = model.rows.find(r => r.name === state.sel);
+  const others = Object.keys(DIMS).filter(k => k !== state.dim);
+  if (!others.includes(state.bdim)) state.bdim = others[0];
+  $("bdim").innerHTML = others.map(k => `<option value="${k}"${k===state.bdim?" selected":""}>${DIMS[k]}</option>`).join("");
+  const named = !selRow.other && !selRow.unknown;
+  $("selName").textContent = (named && state.dim === "d" ? "Into " : named && (state.dim === "p" || state.dim === "t") ? "From " : "") + state.sel;
+
+  const key = state.dim;
+  const sub = rows.filter(r => selRow.other ? selRow.members.has(r[key]) : r[key] === state.sel);
+  const dm = build(sub, state.bdim, P, 9);
+  const mix = state.dmode === "mix", dec = mix ? 1 : 0;
+  const colorOf = (e,i) => e.unknown ? "var(--unk)" : e.other ? "var(--other)" : PALETTE[i % PALETTE.length];
+  dm.rows.forEach((e,i) => e.color = colorOf(e,i));
+
+  // stacked bars
+  const W = 600, H = 270, ml = 46, mr = 8, mt = 10, mb = 30, pw = W-ml-mr, ph = H-mt-mb;
+  const shown = dm.rows.filter(e => !(mix && e.share.every(x=>x==null)));
+  const colTot = P.map((p,i) => shown.reduce((s,e)=>s + (mix ? (e.share[i]||0) : e.kbd[i]), 0));
+  let ymax = mix ? 100 : Math.max(...colTot, 1);
+  let ticks;
+  if (mix) ticks = [0,25,50,75,100];
+  else { const step = niceStep(ymax/4); ymax = Math.ceil(ymax/step)*step; ticks = []; for (let t=0; t<=ymax+1e-9; t+=step) ticks.push(t); }
+  const y = v => mt + ph - v/ymax*ph;
+  const slot = pw / P.length, bw = Math.min(64, slot*.64);
+  let svg = ticks.map(t => `<line x1="${ml}" x2="${W-mr}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--rule)" stroke-width="${t===0?1:.6}"/><text x="${ml-6}" y="${(y(t)+4).toFixed(1)}" font-size="11.5" text-anchor="end" fill="var(--muted)">${fmt(t,0)}${mix?"%":""}</text>`).join("");
+  P.forEach((p,i) => {
+    const cx = ml + slot*i + slot/2; let acc = 0;
+    shown.forEach(e => {
+      const v = mix ? (e.share[i]||0) : e.kbd[i]; if (v <= 0) return;
+      const y1 = y(acc + v), h = y(acc) - y1; acc += v;
+      svg += `<rect x="${(cx-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,0).toFixed(1)}" fill="${e.color}" stroke="var(--surface)" stroke-width=".8"><title>${esc(e.name)}, ${esc(p.label)}: ${mix ? fmt(v,1)+"%" : fmt(v,0)+" kb/d"}</title></rect>`;
+      if (h > 15 && bw > 30) svg += `<text x="${cx.toFixed(1)}" y="${(y1+h/2+4).toFixed(1)}" font-size="11" text-anchor="middle" fill="#fff" pointer-events="none">${mix ? fmt(v,0) : fmt(v,0)}</text>`;
+    });
+    const lab = P.length > 8 && i % Math.ceil(P.length/8) ? "" : p.label;
+    svg += `<text x="${cx.toFixed(1)}" y="${H-10}" font-size="11.5" text-anchor="middle" fill="var(--muted)">${esc(lab)}</text>`;
+  });
+  $("dchart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(state.sel)} by ${DIMS[state.bdim]} per period">${svg}</svg>`;
+  $("legend").innerHTML = shown.map(e => `<span><span class="swatch" style="background:${e.color}"></span>${esc(e.name)}</span>`).join("");
+
+  // table
+  const head = `<thead><tr><th>${DIMCAP[state.bdim]}</th>${P.map(p=>`<th class="n">${esc(p.label)}</th>`).join("")}<th>Trend</th><th class="n">${P.length>1?"Change":""}</th></tr></thead>`;
+  const body = dm.rows.map(e => {
+    const s = mix ? e.share : e.kbd;
+    const ch = P.length > 1 && s[0] != null && s[s.length-1] != null ? s[s.length-1]-s[0] : null;
+    return `<tr class="${e.unknown||e.other?"muted":""}"><td class="name" title="${esc(e.name)}"><span class="swatch" style="background:${e.color}"></span>${esc(e.name)}</td>${s.map(v=>`<td class="n">${fmt(v,dec)}</td>`).join("")}<td class="spark">${s.every(x=>x==null)?"":spark(s)}</td><td class="n ${tone(ch,dec)}">${ch==null?"–":sfmt(ch,dec)}</td></tr>`;
+  }).join("");
+  const tk = dm.totKbd;
+  const foot = `<tfoot><tr><td>Total kb/d</td>${tk.map(v=>`<td class="n">${fmt(v,0)}</td>`).join("")}<td class="spark">${spark(tk)}</td><td class="n ${tone(tk[tk.length-1]-tk[0],0)}">${P.length>1?sfmt(tk[tk.length-1]-tk[0],0):""}</td></tr></tfoot>`;
+  $("dtable").innerHTML = head + `<tbody>${body}</tbody>` + foot;
+}
+
+function niceStep(raw){
+  const p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+
+loadEmbed();
+</script>
+</body>
+</html>

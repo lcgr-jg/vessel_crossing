@@ -8,7 +8,7 @@ import pandas as pd
 from IPython.display import display
 
 from paths import BASE, OUTPUT
-from soh_morning.crossings import PeriodContext, SNAPSHOT_DIR
+from soh_morning.crossings import PeriodContext, SNAPSHOT_DIR, parse_dmy
 
 BACKFILL_CSV = BASE / "backfilled.csv"
 
@@ -51,8 +51,9 @@ def show_retro_adds(ctx: PeriodContext | None = None) -> pd.DataFrame:
                 else pd.read_pickle(prev_path)
             )
             key = ["IMO", "Crossing Date", "Direction"]
+            # Crossing dates are DMY strings (same as soh_crossing_hist / backfilled.csv)
             for frame in (prev, ctx.crossings):
-                frame["Crossing Date"] = pd.to_datetime(frame["Crossing Date"])
+                frame["Crossing Date"] = parse_dmy(frame["Crossing Date"])
             prev_keys = prev.drop_duplicates(key).set_index(key).index
             cur = ctx.crossings.drop_duplicates(key)
             cur_idx = cur.set_index(key).index
@@ -77,7 +78,7 @@ def show_retro_adds(ctx: PeriodContext | None = None) -> pd.DataFrame:
     cols = [c for c in SHOW_COLS if c in df.columns]
     show = df[cols].copy() if cols else df
     if "Crossing Date" in show.columns:
-        show["Crossing Date"] = pd.to_datetime(show["Crossing Date"])
+        show["Crossing Date"] = parse_dmy(show["Crossing Date"])
         show = show.sort_values("Crossing Date", ascending=False)
     display(show)
     return show

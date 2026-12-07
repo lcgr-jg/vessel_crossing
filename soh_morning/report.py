@@ -50,6 +50,7 @@ def run_morning_summary(
     refresh_kpler: bool = False,
     ensure_combined_desk: bool = True,
     include_jask_in_east_ma: bool = False,
+    mtd_as_of: date | None = None,
 ) -> MorningSummary:
     """
     Produce the auto Summary block from report_morning_soh.docx:
@@ -85,6 +86,7 @@ def run_morning_summary(
         load_manual_hz=loadings.load_manual_hz,
         realized_loads=loadings.realized_loads,
         include_jask=include_jask_in_east_ma,
+        as_of=mtd_as_of,
     )
 
     print("\n=== Manual adjustments ===")
